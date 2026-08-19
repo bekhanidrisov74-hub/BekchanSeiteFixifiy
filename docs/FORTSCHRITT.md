@@ -69,3 +69,41 @@ p3-menue-375.png.
 **Offen aus dieser Sektion:** nichts. (`_ctatest` meldet erwartungsgemäß noch
 „0 Handlungsgruppen ≥4" — die weiteren Gruppen entstehen mit Hero/Formular in
 Prompt 4/5; kein Prompt-3-Pflichtskript.)
+
+---
+
+## Sektion 4 — Hero und Anfrageformular · FERTIG (1 Runde + H1-Nachbesserung)
+
+**Gebaut:** `src/hooks/useRequestForm.ts` (1:1 aus dem alten Projekt kopiert —
+Verhaltensreferenz), `src/components/ui/phone-input.tsx` (Verhalten 1:1, Stil
+neu: Pillen-Felder, ✓ in cyanDark auf Weiß), `src/components/Anfrage.tsx`
+(Formular als gehobene Karte, eingefrorene err-*-Ids via neuem `fehlerId`-Prop
+in `Feld.tsx`), `src/components/Hero.tsx` (Zweispalter ab lg, Formular rechts
+über beide Reihen), Fortschrittsbalken-CSS (Transition nur bei
+no-preference).
+
+**Prüfungen grün (Runde 1):** build · `_formtest` (21/21) · `_reibungstest`
+(alle außer 2 SKIPs für `#leistungen` → Prompt 5) · `_phonetest` (31/31) ·
+`_erstblick` (alle 3 Viewports, alle 4 Fragen) · `_seriositaet` ·
+`_overflowtest` · `_a11ytest` (nur Gold-Altlast) · `_hydrationtest`
+(Formular nach Hydration OK; FAILs nur für noch nicht gebaute Sektionstexte).
+
+**Nachbesserung:** H1 brach bei 1440 in der Zweispalten-Aufteilung hässlich um
+(die 110px-Stufe passt nicht neben die Formularkarte) → eigener lg-Deckel
+`clamp(3.25rem, 5.2vw, 4.75rem)`; erstblick/overflow danach erneut grün.
+
+**Screenshots:** docs/fortschritt/p4-hero-{1440,375}.png, p4-form-{leer,
+fehler,hinweis,erfolg}-{1440,375}.png.
+
+**Entscheidungen:**
+1. Illustration + Bildunterschrift des Hero entfallen VORERST — CONTENT_SOURCE
+   B.2 markiert beide als `[PRÜFEN]`/neu zu schreiben, die Bildsprache entsteht
+   erst in Prompt 11. Kein Alt-Text erfunden.
+2. Erfolgszustand ohne GSAP-Einstandsanimation (statisch, role=status) —
+   MOTION.md sieht für Zustandswechsel keine Bewegung vor, plakathaft.
+3. Kontakt-Umschalter als Pillen-Segmentgruppe (aktiv = Tinte/Weiß), Verhalten
+   wie alt (Wechsel verwirft nur unpassende Werte).
+4. Trust-Zeilen als drei Spalten mit 2px-Deckstrich, auf Desktop unter der
+   Hero-Copy (Grid row 2), mobil nach dem Formular (Pflicht B.2).
+5. Hero-CTA-Gruppe: „Jetzt anrufen" primär (Orange), „Anliegen schildern →"
+   sekundär — Wortlaut und Rangfolge aus B.2.

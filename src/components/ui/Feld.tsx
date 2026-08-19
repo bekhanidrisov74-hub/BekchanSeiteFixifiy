@@ -17,11 +17,13 @@ export type FeldRahmenProps = {
   optional?: boolean
   hilfe?: ReactNode
   fehler?: string
+  /** Id des Fehlertexts — das Anfrageformular nutzt die eingefrorenen `err-*`-Ids */
+  fehlerId?: string
   className?: string
 }
 
-function beschreibungIds({ id, hilfe, fehler }: Pick<FeldRahmenProps, 'id' | 'hilfe' | 'fehler'>) {
-  const ids = [hilfe ? `${id}-hilfe` : null, fehler ? `${id}-fehler` : null].filter(Boolean)
+function beschreibungIds({ id, hilfe, fehler, fehlerId }: Pick<FeldRahmenProps, 'id' | 'hilfe' | 'fehler' | 'fehlerId'>) {
+  const ids = [hilfe ? `${id}-hilfe` : null, fehler ? (fehlerId ?? `${id}-fehler`) : null].filter(Boolean)
   return ids.length ? ids.join(' ') : undefined
 }
 
@@ -31,6 +33,7 @@ function FeldRahmen({
   optional,
   hilfe,
   fehler,
+  fehlerId,
   className,
   children,
 }: FeldRahmenProps & { children: ReactNode }) {
@@ -47,7 +50,7 @@ function FeldRahmen({
         </p>
       )}
       {fehler && (
-        <p id={`${id}-fehler`} role="alert" className="flex items-start gap-2 text-caption font-bold">
+        <p id={fehlerId ?? `${id}-fehler`} role="alert" className="flex items-start gap-2 text-caption font-bold">
           <span className="plakette" aria-hidden="true">
             !
           </span>
@@ -70,17 +73,18 @@ export function TextFeld({
   optional,
   hilfe,
   fehler,
+  fehlerId,
   rahmenClassName,
   className,
   ...rest
 }: GemeinsameProps & InputHTMLAttributes<HTMLInputElement>) {
   return (
-    <FeldRahmen id={id} label={label} optional={optional} hilfe={hilfe} fehler={fehler} className={rahmenClassName}>
+    <FeldRahmen id={id} label={label} optional={optional} hilfe={hilfe} fehler={fehler} fehlerId={fehlerId} className={rahmenClassName}>
       <input
         id={id}
         className={cn('feld', className)}
         aria-invalid={fehler ? true : undefined}
-        aria-describedby={beschreibungIds({ id, hilfe, fehler })}
+        aria-describedby={beschreibungIds({ id, hilfe, fehler, fehlerId })}
         {...rest}
       />
     </FeldRahmen>
@@ -93,19 +97,20 @@ export function AuswahlFeld({
   optional,
   hilfe,
   fehler,
+  fehlerId,
   rahmenClassName,
   className,
   children,
   ...rest
 }: GemeinsameProps & SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <FeldRahmen id={id} label={label} optional={optional} hilfe={hilfe} fehler={fehler} className={rahmenClassName}>
+    <FeldRahmen id={id} label={label} optional={optional} hilfe={hilfe} fehler={fehler} fehlerId={fehlerId} className={rahmenClassName}>
       <span className="relative block">
         <select
           id={id}
           className={cn('feld', className)}
           aria-invalid={fehler ? true : undefined}
-          aria-describedby={beschreibungIds({ id, hilfe, fehler })}
+          aria-describedby={beschreibungIds({ id, hilfe, fehler, fehlerId })}
           {...rest}
         >
           {children}
@@ -123,17 +128,18 @@ export function TextBereich({
   optional,
   hilfe,
   fehler,
+  fehlerId,
   rahmenClassName,
   className,
   ...rest
 }: GemeinsameProps & TextareaHTMLAttributes<HTMLTextAreaElement>) {
   return (
-    <FeldRahmen id={id} label={label} optional={optional} hilfe={hilfe} fehler={fehler} className={rahmenClassName}>
+    <FeldRahmen id={id} label={label} optional={optional} hilfe={hilfe} fehler={fehler} fehlerId={fehlerId} className={rahmenClassName}>
       <textarea
         id={id}
         className={cn('feld', className)}
         aria-invalid={fehler ? true : undefined}
-        aria-describedby={beschreibungIds({ id, hilfe, fehler })}
+        aria-describedby={beschreibungIds({ id, hilfe, fehler, fehlerId })}
         {...rest}
       />
     </FeldRahmen>

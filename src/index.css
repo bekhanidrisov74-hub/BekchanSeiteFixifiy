@@ -559,6 +559,13 @@
     border: 1px solid var(--color-ink); /* B2a: bedeutungstragende Kante */
   }
 
+  /* ---- Fortschrittsbalken des Formulars ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .fortschritt-balken {
+      transition: width 450ms cubic-bezier(0.4, 0, 0.2, 1);
+    }
+  }
+
   /* ---- Sektionsrahmen ---- */
   .sektion {
     padding-block: 5rem; /* 80px, ab lg 120px */
