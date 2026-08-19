@@ -1,12 +1,15 @@
 import { SkipLink } from '@/components/SkipLink'
+import { Kopf } from '@/components/Kopf'
 import { TextLink } from '@/components/ui/Knopf'
 
 /* Platzhalter-Gerüst (A6) — die Abschnitte aus CONTENT_SOURCE Teil C folgen
-   in einem späteren Prompt. Keine Rechtstexte erfinden. */
+   in einem späteren Prompt. Keine Rechtstexte erfinden.
+   Kopfzeile identisch zur Startseite, Anker zeigen zurück (Teil A); kein Dock. */
 export function Impressum() {
   return (
     <>
       <SkipLink />
+      <Kopf praefix="/" />
       <main id="hauptinhalt" className="wrap sektion">
         <p className="randmarke">Rechtliches — Impressum</p>
         <h1 className="font-display text-display-fluid mt-6">Impressum</h1>

@@ -1,12 +1,15 @@
 import { SkipLink } from '@/components/SkipLink'
+import { Kopf } from '@/components/Kopf'
 import { TextLink } from '@/components/ui/Knopf'
 
 /* Platzhalter-Gerüst (A6) — die Abschnitte aus CONTENT_SOURCE Teil D folgen
-   in einem späteren Prompt. Keine Datenschutztexte erfinden, auch keine „üblichen". */
+   in einem späteren Prompt. Keine Datenschutztexte erfinden, auch keine „üblichen".
+   Kopfzeile identisch zur Startseite, Anker zeigen zurück (Teil A); kein Dock. */
 export function Datenschutz() {
   return (
     <>
       <SkipLink />
+      <Kopf praefix="/" />
       <main id="hauptinhalt" className="wrap sektion">
         <p className="randmarke">Rechtliches — Datenschutz</p>
         {/* hyphens:auto — „Datenschutzerklärung" ist untrennbar und liefe bei 320px

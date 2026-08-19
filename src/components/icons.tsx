@@ -88,6 +88,64 @@ export function IconTherme(props: IconProps) {
   )
 }
 
+/** Telefonhörer — der Anruf-Weg (Kopfzeile, Notfall-Leiste, Dock) */
+export function IconTelefon(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <path d="M6.6 3.2c.5-.5 1.3-.5 1.8 0l2 2c.5.5.5 1.3 0 1.8l-1 1a14 14 0 0 0 6.6 6.6l1-1c.5-.5 1.3-.5 1.8 0l2 2c.5.5.5 1.3 0 1.8l-1.2 1.2c-.8.8-2 1.1-3.1.7-5.1-1.9-9.1-5.9-11-11-.4-1.1-.1-2.3.7-3.1z" />
+    </Basis>
+  )
+}
+
+/** Formblatt — der Weg zum Anfrageformular */
+export function IconFormular(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <rect x="5" y="3.5" width="14" height="17" rx="2" />
+      <path d="M9 8.5h6M9 12h6M9 15.5h3.5" />
+    </Basis>
+  )
+}
+
+/** Preisschild — Richtpreise */
+export function IconPreis(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <path d="M3.5 5.5v6.2c0 .5.2 1 .6 1.4l7.3 7.3c.8.8 2 .8 2.8 0l4.4-4.4c.8-.8.8-2 0-2.8l-7.3-7.3a2 2 0 0 0-1.4-.6H5.5a2 2 0 0 0-2 2z" />
+      <circle cx="8" cy="8" r="1.3" />
+    </Basis>
+  )
+}
+
+/** Fragezeichen im Kreis — FAQ */
+export function IconFrage(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.6 9.2a2.6 2.6 0 0 1 4.4 1.4c0 1.6-2 1.9-2 3.4" />
+      <path d="M12 17h.01" />
+    </Basis>
+  )
+}
+
+/** Drei Striche — Burger-Knopf des mobilen Menüs */
+export function IconMenue(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </Basis>
+  )
+}
+
+/** ×-Kreuz — Menü schließen (erlaubtes Zeichen, als Linien-Icon gezeichnet) */
+export function IconX(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <path d="m6 6 12 12M18 6 6 18" />
+    </Basis>
+  )
+}
+
 /** Gefüllter Icon-Kreis (Textla-Muster: Linien-Icon in farbiger Kreisfläche,
     Kante immer mit Tintenrahmen — B2a/b). */
 export function IconKreis({
