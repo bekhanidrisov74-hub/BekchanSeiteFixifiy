@@ -1,0 +1,511 @@
+/* ============================================================================
+   Fixify Designsystem — Tokens und Bausteine nach Textla-Referenz
+   (styles.refero.design/style/fb812ddb…), Farben aus docs/DESIGNRICHTUNG.md.
+
+   Regeln, die hier STRUKTURELL verankert sind (nicht pro Einzelfall):
+   B2a/b  Orange- und Cyan-Flächen tragen immer einen 1px-Tintenrahmen
+          (Bestandteil von .btn-primaer, .pille-orange, .pille-cyan, .plakette).
+   B2c    cyanDark nur als Text auf Karte/Weiß — dafür gibt es genau eine
+          Klasse (.text-akzent-auf-karte); Orange/Cyan sind nirgends Textfarbe.
+   B2d    Das Karten-Token ist unteilbar: Füllung + Rahmen + Versatzschatten
+          stehen zusammen in .karte. Eine Karte ohne Rahmen/Schatten existiert
+          nicht. Versatzschatten nie auf Knöpfen, Eingaben, Serienelementen.
+   1.6    Fokusring global, zuerst gebaut: 3px Tinte mit 2px Abstand auf jedem
+          interaktiven Element; auf dunklen Bändern Cyan. Nie outline: none.
+   ========================================================================= */
+
+@import 'tailwindcss';
+
+/* ---- Schriften: selbst gehostet, kein CDN (Datenschutz-Zusage) --------------
+   Variable Fonts von Google Fonts heruntergeladen und lokal ausgeliefert;
+   Subsets latin + latin-ext, echte gezeichnete Gewichte (keine Synthese). */
+@font-face {
+  font-family: 'Antonio';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/antonio-var-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Antonio';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/antonio-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('/fonts/manrope-var-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('/fonts/manrope-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ---- Tokens ---------------------------------------------------------------- */
+@theme {
+  /* Die Standard-Palette wird abgeschaltet: es gibt NUR die Fixify-Töne.
+     Rohe Hex-Werte oder bg-red-500 sind damit in Komponenten unmöglich. */
+  --color-*: initial;
+  --color-canvas: #f6f2ea; /* Seitenfläche „Warmes Papier" */
+  --color-card: #fcfaf4; /* Kartenfläche, eine Stufe heller */
+  --color-ink: #0a3338; /* die einzige Tinte: Text, Rahmen, Icons, Schatten */
+  --color-ink-hover: #08292d; /* Knopf Hover (dunkle Knöpfe) */
+  --color-ink-press: #062124; /* Knopf gedrückt */
+  --color-snow: #ffffff; /* Text auf dunklen Flächen, Feld-Füllung */
+  --color-orange: #f97316; /* Akzent, Haupt-CTA — nie Text, nie Fokusring */
+  --color-orange-deep: #ff6b00; /* Orange-Variante (Hover des Haupt-CTA) */
+  --color-cyan: #33c4d1; /* Zweitakzent Technik — nie Text, nie Fokusring */
+  --color-cyan-dark: #0b7d88; /* Akzent als Text: NUR auf Karte/Weiß (B2c) */
+  --color-grad-mid: #124c54; /* Verlaufsmitte, ausschließlich dunkle Bänder */
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-display: 'Antonio', 'Arial Narrow', 'Franklin Gothic Medium', sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+
+  /* Typo-Skala (Textla-Stufen; Displaystufen mit 0.8er-Zeilenhöhe).
+     Die Displayschrift steht nie unter 20px. */
+  --text-caption: 1rem; /* 16 */
+  --text-caption--line-height: 1.5rem;
+  --text-body: 1.125rem; /* 18/28 */
+  --text-body--line-height: 1.75rem;
+  --text-subheading: 1.25rem; /* 20/32 */
+  --text-subheading--line-height: 2rem;
+  --text-heading-sm: 1.5rem; /* 24/30 */
+  --text-heading-sm--line-height: 1.875rem;
+  --text-heading: 2rem; /* 32/38 */
+  --text-heading--line-height: 2.375rem;
+  --text-heading-lg: 3.5rem; /* 56/62 */
+  --text-heading-lg--line-height: 3.875rem;
+  --text-display: 5.375rem; /* 86/70 */
+  --text-display--line-height: 4.375rem;
+  --text-display-xl: 11.25rem; /* 180/144 — der 8×-Kennzahl vorbehalten */
+  --text-display-xl--line-height: 9rem;
+
+  /* Fluide Displaystufen für deutsche Zeilen auf schmalen Viewports —
+     VERBINDLICH seit dem Antonio-Härtetest (Prompt 2, gemessen bei 375/390/1440):
+     · die starre 86px-Stufe läuft bei 375/390 über (535px Inhalt in 341px) →
+       display-fluid ersetzt sie überall, wo die Breite nicht garantiert
+       ≥ 720px ist.
+     · h1-fluid deckelt bei 110px — „Ein Ansprechpartner." misst dort 820px,
+       passt also einzeilig ins 1200er-Raster.
+     · heading-lg fest (56px) reißt bei 375 („Haushaltsgeräte-" = 351px in 341)
+       → für Zeilen mit langen Komposita unter 390px die fluide Variante nehmen. */
+  --text-display-fluid: clamp(2.5rem, 0.94rem + 6.67vw, 5.375rem); /* 40 → 86 */
+  --text-display-fluid--line-height: 0.82;
+  --text-h1-fluid: clamp(2.75rem, 0.65rem + 8.96vw, 6.875rem); /* 44 → 110 */
+  --text-h1-fluid--line-height: 0.85;
+  --text-heading-lg-fluid: clamp(2.75rem, 2rem + 3.2vw, 3.5rem); /* 44 → 56 */
+  --text-heading-lg-fluid--line-height: 1.1;
+
+  /* Radien: Minimum 16px, nie 0. Knöpfe/Eingaben/Badges volle Pille,
+     Karten/Bilder 40px, Navigation 16px, mehrzeilige Eingabe 24px. */
+  --radius-*: initial;
+  --radius-pille: 90rem;
+  --radius-karte: 2.5rem;
+  --radius-nav: 1rem;
+  --radius-weich: 1.5rem;
+
+  /* Der einzige Schatten des Systems: hart, ohne Blur, in der Tinte.
+     Nur auf gehobenen Karten — nie auf Knöpfen, Eingaben, Serienelementen. */
+  --shadow-*: initial;
+  --shadow-versatz: 8px 8px 0 0 var(--color-ink);
+
+  /* Rasterbreite */
+  --container-raster: 75rem; /* 1200px */
+
+  /* Abgemischte Tinte für Platzhalter/Nebentexte auf Weiß (≈5,3:1, AA) */
+  --color-ink-70: color-mix(in srgb, var(--color-ink) 70%, var(--color-snow));
+  /* Haarlinien in Karten (Tabellen-Zeilentrenner) */
+  --color-ink-25: color-mix(in srgb, var(--color-ink) 25%, var(--color-card));
+}
+
+/* ---- Basis ------------------------------------------------------------------ */
+@layer base {
+  html {
+    /* Fehlt ein Schnitt, wird er NICHT synthetisiert (B3) */
+    font-synthesis-weight: none;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    /* Manrope läuft nie unter Gewicht 600 (Textla-Vorgabe) */
+    font-weight: 600;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-ink);
+    color: var(--color-snow);
+  }
+
+  /* FOKUS ZUERST: sichtbarer Ring auf ALLEM Interaktiven, nie outline:none.
+     3px Tinte mit 2px Abstand (13,6:1 auf Papier); auf dunklen Bändern Cyan
+     (6,45:1 auf Tinte — Textlas „focused UI"-Rolle). Orange/Cyan sind auf
+     heller Fläche nie Fokusring (Kontrastregel 2). */
+  :focus-visible,
+  [data-zustand='fokus'] {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  [data-surface='dark'] :focus-visible,
+  [data-surface='dark'] [data-zustand='fokus'] {
+    outline-color: var(--color-cyan);
+  }
+}
+
+/* ---- Displayschrift: −0.03em in ALLEN Größen, strukturell verankert -------- */
+@utility font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+/* ---- Bausteine ----------------------------------------------------------------
+   Zustände laufen über :where(Pseudoklasse, [data-zustand=…]) — derselbe Stil
+   gilt für den echten Zustand und für seine statische Schau im Styleguide.
+   ----------------------------------------------------------------------------- */
+@layer components {
+  /* Rasterspalte */
+  .wrap {
+    max-width: var(--container-raster);
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 40rem) {
+    .wrap {
+      padding-inline: 1.5rem;
+    }
+  }
+
+  /* ---- Knopf: Grundform Pille, Trefferfläche ≥ 44px, kein Schatten ---- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 3rem; /* 48px ≥ 44px Touch-Target */
+    padding: 0.75rem 1.75rem;
+    border-radius: var(--radius-pille);
+    font-family: var(--font-body);
+    font-size: var(--text-caption); /* 16px */
+    line-height: 1.25;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    /* B2a: Der 1px-Tintenrahmen ist Teil des Knopf-Tokens, keine Zutat. */
+    border: 1px solid var(--color-ink);
+    transition:
+      background-color 150ms ease-out,
+      transform 150ms ease-out;
+  }
+  .btn:where(:disabled, [aria-disabled='true']) {
+    opacity: 0.45;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+  .btn:where(:active, [data-zustand='aktiv']) {
+    transform: translateY(1px);
+  }
+
+  /* Primär: Orange-Fläche, Schrift in der TINTE (Weiß fiele mit 2,80:1 durch) */
+  .btn-primaer {
+    background: var(--color-orange);
+    color: var(--color-ink);
+  }
+  .btn-primaer:where(:hover, [data-zustand='hover']) {
+    background: var(--color-orange-deep);
+  }
+
+  /* Sekundär: Tinten-Fläche, Weiß darauf (13,61:1) */
+  .btn-sekundaer {
+    background: var(--color-ink);
+    color: var(--color-snow);
+  }
+  .btn-sekundaer:where(:hover, [data-zustand='hover']) {
+    background: var(--color-ink-hover);
+  }
+  .btn-sekundaer:where(:active, [data-zustand='aktiv']) {
+    background: var(--color-ink-press);
+  }
+
+  /* Auf dunklen Bändern: heller Knopf */
+  .btn-hell {
+    background: var(--color-snow);
+    color: var(--color-ink);
+  }
+  .btn-hell:where(:hover, [data-zustand='hover']) {
+    background: var(--color-card);
+  }
+
+  /* Ladend: Ring-Spinner in currentColor; bei reduzierter Bewegung steht er
+     still als offener Ring — der Zustand bleibt über aria-busy angesagt. */
+  .btn[aria-busy='true'] {
+    pointer-events: none;
+  }
+  .btn[aria-busy='true']::before {
+    content: '';
+    width: 1em;
+    height: 1em;
+    flex: none;
+    border-radius: var(--radius-pille);
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .btn[aria-busy='true']::before {
+      animation: btn-kreisel 700ms linear infinite;
+    }
+  }
+  @keyframes btn-kreisel {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Textlink mit Pfeil — der Partner jedes gefüllten Knopfs (Textla-Muster) */
+  .textlink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    min-height: 2.75rem; /* 44px Trefferfläche auch als Textlink */
+    color: var(--color-ink);
+    font-weight: 800;
+    font-size: var(--text-caption);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+    text-decoration-thickness: 1.5px;
+    border-radius: var(--radius-nav);
+  }
+  .textlink:where(:hover, [data-zustand='hover']) {
+    text-decoration-thickness: 3px;
+  }
+  .textlink > [aria-hidden] {
+    transition: transform 150ms ease-out;
+  }
+  .textlink:where(:hover, [data-zustand='hover']) > [aria-hidden] {
+    transform: translateX(0.25em);
+  }
+
+  /* ---- Karte: UNTEILBAR — Füllung + Rahmen + Versatzschatten (B2d) ----
+     Karte gegen Fläche sind 1,07:1; ohne Rahmen und Schatten wäre sie
+     unsichtbar. Deshalb gibt es keine Karte ohne beides. */
+  .karte {
+    background: var(--color-card);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-karte);
+    box-shadow: var(--shadow-versatz);
+  }
+  /* Listenzeile: card-Füllung OHNE Schatten (Serienelemente tragen keinen),
+     der 1px-Tintenrahmen bleibt Pflicht — eine card-Fläche ohne Rahmen
+     existiert nirgends (Kontrastregel 5). */
+  .listenzeile {
+    background: var(--color-card);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-weich);
+  }
+
+  /* ---- Formularfelder: Pille, weiße Füllung, 16px (iOS-Zoom-Grenze) ---- */
+  .feld {
+    display: block;
+    width: 100%;
+    background: var(--color-snow);
+    color: var(--color-ink);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-pille);
+    padding: 0.8125rem 1.375rem; /* 13px/22px → ≥48px Trefferhöhe */
+    font-family: var(--font-body);
+    font-size: var(--text-caption); /* nie unter 16px */
+    line-height: 1.375rem;
+    font-weight: 600;
+  }
+  .feld::placeholder {
+    color: var(--color-ink-70); /* ≈5,3:1 auf Weiß, AA gewahrt */
+    font-weight: 600;
+    opacity: 1;
+  }
+  /* Fehlerzustand: NIE Farbe allein (die Palette hat kein Rot) —
+     Signal 1: Rahmen 1px → 2px. Signale 2+3 (!‑Plakette, Fehlertext in
+     16px/700) setzt der Feld-Baustein daneben. */
+  .feld[aria-invalid='true'],
+  .feld[data-zustand='fehler'] {
+    border-width: 2px;
+    /* Padding gleicht den dickeren Rahmen aus — kein Springen des Layouts */
+    padding: 0.75rem 1.3125rem;
+  }
+  .feld:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    background: var(--color-card);
+  }
+  textarea.feld {
+    border-radius: var(--radius-weich); /* die eine Pill-Ausnahme: mehrzeilig */
+    min-height: 7rem;
+    resize: vertical;
+    line-height: var(--text-caption--line-height);
+  }
+  select.feld {
+    appearance: none;
+    padding-right: 3.25rem; /* Platz fürs eigene Chevron-Icon in der Tinte */
+  }
+  select.feld[aria-invalid='true'],
+  select.feld[data-zustand='fehler'] {
+    padding-right: 3.1875rem;
+  }
+
+  /* !‑Plakette: rund, Orange-Fläche mit Tinten-Glyphe UND Tintenrahmen (B2a) */
+  .plakette {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    flex: none;
+    border-radius: var(--radius-pille);
+    background: var(--color-orange);
+    border: 1px solid var(--color-ink);
+    color: var(--color-ink);
+    font-weight: 800;
+    font-size: var(--text-caption);
+    line-height: 1;
+  }
+
+  /* ---- Pillen-Badges (Chips, Gruppenmarker) — immer mit Tintenrahmen ---- */
+  .pille {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-pille);
+    padding: 0.375rem 1rem;
+    font-size: var(--text-caption);
+    font-weight: 700;
+    color: var(--color-ink);
+  }
+  .pille-orange {
+    background: var(--color-orange);
+  }
+  .pille-cyan {
+    background: var(--color-cyan);
+  }
+  .pille-papier {
+    background: var(--color-card);
+  }
+
+  /* ---- Icon-Kreis: Linien-Icon in gefüllter Kreisfläche (Textla-Muster) ---- */
+  .icon-kreis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.5rem;
+    height: 3.5rem;
+    flex: none;
+    border-radius: var(--radius-pille);
+    border: 1px solid var(--color-ink); /* B2a/b: bedeutungstragende Kante */
+    color: var(--color-ink);
+  }
+  .icon-kreis-orange {
+    background: var(--color-orange);
+  }
+  .icon-kreis-cyan {
+    background: var(--color-cyan);
+  }
+
+  /* ---- Dunkles Band: der einzige Ort des Verlaufs ---- */
+  .band-dunkel {
+    background: linear-gradient(
+      160deg,
+      var(--color-ink) 0%,
+      var(--color-grad-mid) 55%,
+      var(--color-ink) 100%
+    );
+    color: var(--color-snow);
+  }
+
+  /* ---- Aufklapper (FAQ): details/summary, ohne JS bedienbar ---- */
+  .aufklapper {
+    background: var(--color-card);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-weich);
+  }
+  .aufklapper > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    min-height: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    font-size: var(--text-subheading);
+    line-height: 1.4;
+    border-radius: var(--radius-weich);
+  }
+  .aufklapper > summary::-webkit-details-marker {
+    display: none;
+  }
+  /* Aufklapp-Zeichen + / − (erlaubte Zeichen, keine Emoji) */
+  .aufklapper > summary > [data-marke]::before {
+    content: '+';
+  }
+  .aufklapper[open] > summary > [data-marke]::before {
+    content: '−';
+  }
+  .aufklapper > summary > [data-marke] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    flex: none;
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-pille);
+    font-weight: 700;
+    font-size: var(--text-subheading);
+  }
+  .aufklapper > div {
+    padding: 0 1.5rem 1.25rem;
+  }
+
+  /* ---- Sektionsrahmen ---- */
+  .sektion {
+    padding-block: 5rem; /* 80px, ab lg 120px */
+  }
+  @media (min-width: 64rem) {
+    .sektion {
+      padding-block: 7.5rem;
+    }
+  }
+  .randmarke {
+    display: inline-block;
+    font-size: var(--text-caption);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Haarlinie in Karten (Tabellen-Trenner) */
+  .haarlinie {
+    border-color: var(--color-ink-25);
+  }
+}

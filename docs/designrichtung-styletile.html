@@ -1,0 +1,539 @@
+<!doctype html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fixify — Designrichtung, Style Tile (Prompt 1)</title>
+<style>
+  /* ============================================================
+     STYLE TILE — Prompt 1. Kein Website-Code.
+     Schrift-Vorschau: Bahnschrift Condensed (lokal, Windows) als
+     Stellvertreter. Im Build: Antonio (Display) + Manrope (Body),
+     selbst gehostet, kein CDN.
+     ============================================================ */
+  :root{
+    --ink:        #0A3338;
+    --ink-hover:  #08292D;
+    --ink-press:  #062124;
+    --grad-mid:   #124C54;
+    --snow:       #FFFFFF;
+    --orange:     #F97316;
+    --cyan:       #33C4D1;
+    --cyan-dark:  #0B7D88;
+
+    /* Kandidat A ist die Demo-Fläche der Abschnitte 1–3 */
+    --canvas-a:   #F6F2EA;  --card-a: #FCFAF4;
+    --canvas-b:   #F4EFD9;  --card-b: #FBF8E9;
+    --canvas-c:   #F9EFE2;  --card-c: #FEF9F1;
+
+    --shadow: 8px 8px 0 0 var(--ink);
+    --r-card: 40px;
+    --r-pill: 1440px;
+
+    --display: 'Bahnschrift Condensed','Bahnschrift SemiCondensed','Bahnschrift','Arial Narrow',sans-serif;
+    --body: 'Segoe UI', system-ui, sans-serif;
+  }
+  *{ box-sizing:border-box; margin:0; }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    background:#E9E6E0; /* neutraler Prüfgrund, damit die drei Flächen fair wirken */
+    color:var(--ink);
+    font-family:var(--body);
+    font-weight:600;
+    font-size:18px;
+    line-height:1.55;
+    padding:40px 24px 120px;
+  }
+  .wrap{ max-width:1360px; margin:0 auto; }
+
+  h1,h2,h3,.disp{
+    font-family:var(--display);
+    letter-spacing:-0.03em;
+    font-weight:700;
+    line-height:0.95;
+  }
+  .kicker{
+    display:inline-block; font-size:14px; font-weight:700;
+    letter-spacing:0.08em; text-transform:uppercase;
+    border:1px solid var(--ink); border-radius:var(--r-pill);
+    padding:4px 14px; margin-bottom:16px; background:var(--snow);
+  }
+  .meta{ font-size:15px; max-width:72ch; }
+  section{ margin-top:80px; }
+  section > h2{ font-size:44px; margin-bottom:8px; }
+  section > .lead{ max-width:72ch; margin-bottom:32px; font-size:17px; }
+  .note{
+    font-size:15px; background:var(--snow); border:1px solid var(--ink);
+    border-radius:16px; padding:12px 16px; max-width:860px; margin-top:16px;
+  }
+  .note b{ font-weight:800; }
+
+  /* ---------- 0 · Seitenflächen ---------- */
+  .swatches{ display:grid; grid-template-columns:repeat(auto-fit,minmax(340px,1fr)); gap:32px; }
+  .swatch-label{ padding:0 4px 12px; }
+  .swatch-label h3{ font-size:30px; line-height:1; }
+  .swatch-label .hex{ font-size:14px; font-weight:700; letter-spacing:0.02em; }
+  .swatch-label .verdict{ font-size:14px; margin-top:4px; }
+  .tile{
+    border:1px solid var(--ink); border-radius:24px; overflow:hidden;
+    display:flex; flex-direction:column;
+  }
+  .tile .page{ padding:32px 28px 36px; flex:1; }
+  .eyebrow{ font-size:13px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:14px; }
+  .eyebrow::before{ content:""; display:inline-block; width:28px; height:2px; background:var(--ink); vertical-align:middle; margin-right:10px; }
+  .tile h4{
+    font-family:var(--display); letter-spacing:-0.03em; font-weight:700;
+    font-size:52px; line-height:0.85; margin-bottom:16px;
+  }
+  .tile p.body{ font-size:16px; margin-bottom:22px; max-width:42ch; }
+  .cta-row{ display:flex; align-items:center; gap:20px; flex-wrap:wrap; margin-bottom:28px; }
+  .btn{
+    display:inline-block; border-radius:var(--r-pill); padding:13px 28px;
+    font-family:var(--body); font-size:16px; font-weight:700; line-height:1;
+    text-decoration:none; cursor:pointer; border:1px solid var(--ink);
+  }
+  .btn-orange{ background:var(--orange); color:var(--ink); }
+  .btn-dark{ background:var(--ink); color:var(--snow); }
+  .ghost{ font-size:16px; font-weight:700; color:var(--ink); text-decoration:none; white-space:nowrap; }
+  .ghost::after{ content:" →"; }
+
+  .mini-card{
+    border:1px solid var(--ink); border-radius:var(--r-card);
+    box-shadow:var(--shadow); padding:24px 26px; max-width:360px;
+  }
+  .chip{
+    display:inline-block; background:var(--ink); border-radius:var(--r-pill);
+    font-size:13px; font-weight:700; padding:4px 12px; margin-bottom:10px;
+  }
+  .mini-card .name{ font-family:var(--display); letter-spacing:-0.03em; font-weight:700; font-size:27px; line-height:0.9; }
+  .mini-card .sub{ font-size:15px; margin:4px 0 14px; }
+  .facts{ font-size:15px; font-weight:700; display:flex; gap:18px; flex-wrap:wrap; border-top:1px solid var(--ink); padding-top:12px; }
+
+  .band{
+    color:var(--snow); padding:22px 28px;
+    background:linear-gradient(120deg, var(--ink) 0%, var(--grad-mid) 60%, var(--ink) 100%);
+  }
+  .band .disp{ font-size:26px; line-height:0.95; color:var(--snow); }
+  .band .tag{
+    display:inline-block; margin-top:12px; border:1.5px solid var(--cyan); color:var(--snow);
+    border-radius:var(--r-pill); font-size:13px; font-weight:700; padding:4px 14px;
+  }
+
+  /* Tile A/B/C Einfärbung */
+  .t-a .page{ background:var(--canvas-a); } .t-a .mini-card{ background:var(--card-a); } .t-a .chip{ color:var(--canvas-a); }
+  .t-b .page{ background:var(--canvas-b); } .t-b .mini-card{ background:var(--card-b); } .t-b .chip{ color:var(--canvas-b); }
+  .t-c .page{ background:var(--canvas-c); } .t-c .mini-card{ background:var(--card-c); } .t-c .chip{ color:var(--canvas-c); }
+
+  /* ---------- Demo-Fläche für Abschnitte 1–3 ---------- */
+  .demo{
+    background:var(--canvas-a); border:1px solid var(--ink); border-radius:24px;
+    padding:48px 40px;
+  }
+  @media (max-width:720px){ .demo{ padding:32px 20px; } }
+
+  /* ---------- 1 · Preistabelle ---------- */
+  .table-card{
+    background:var(--card-a); border:1px solid var(--ink); border-radius:var(--r-card);
+    box-shadow:var(--shadow); overflow:hidden; max-width:900px;
+  }
+  .table-card .thead, .table-card .row{
+    display:grid; grid-template-columns:1.6fr 1fr 0.8fr; gap:16px;
+    padding:16px 32px; align-items:baseline;
+  }
+  .table-card .thead{
+    border-bottom:2px solid var(--ink); font-size:14px; font-weight:800;
+    letter-spacing:0.05em; text-transform:uppercase; padding-top:24px;
+  }
+  .table-card .row{ border-bottom:1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+  .table-card .row:last-child{ border-bottom:none; }
+  .table-card .name{ font-family:var(--display); letter-spacing:-0.03em; font-weight:700; font-size:24px; line-height:0.95; }
+  .table-card .sub{ font-size:14px; font-weight:600; }
+  .table-card .num{ font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; text-align:right; }
+  .table-card .more{ padding:18px 32px 26px; font-size:15px; font-style:italic; }
+
+  .pricecards{ max-width:340px; display:flex; flex-direction:column; gap:16px; }
+  .pricecard{
+    background:var(--card-a); border:1px solid var(--ink); border-radius:24px; padding:20px 22px;
+  }
+  .pricecard .name{ font-family:var(--display); letter-spacing:-0.03em; font-weight:700; font-size:24px; line-height:0.95; }
+  .pricecard .sub{ font-size:14px; margin:2px 0 12px; }
+  .pricecard dl{ display:grid; grid-template-columns:auto 1fr; gap:4px 16px; border-top:1px solid var(--ink); padding-top:10px; font-size:15px; }
+  .pricecard dt{ font-weight:600; }
+  .pricecard dd{ font-weight:800; text-align:right; font-variant-numeric:tabular-nums; }
+
+  .split{ display:grid; grid-template-columns:1fr auto; gap:48px; align-items:start; }
+  @media (max-width:980px){ .split{ grid-template-columns:1fr; } }
+  .colhead{ font-size:14px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:14px; }
+
+  /* ---------- 2 · Rechtstext ---------- */
+  .legal h3{ font-size:40px; margin-bottom:20px; }
+  .legal{ max-width:68ch; }
+  .legal p{ font-size:18px; line-height:1.6; margin-bottom:20px; }
+  .legal b{ font-weight:800; }
+  .legal .rule{ border:none; border-top:2px solid var(--ink); width:72px; margin:0 0 24px; }
+
+  /* ---------- 3 · Formularfeld ---------- */
+  .states{ display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:28px; max-width:1240px; }
+  .state h5{ font-size:14px; font-weight:800; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:14px; }
+  .field label{ display:block; font-size:16px; font-weight:700; margin-bottom:8px; }
+  .field label .opt{ font-weight:600; }
+  .input{
+    width:100%; font-family:var(--body); font-size:16px; font-weight:600; color:var(--ink);
+    background:var(--snow); border:1px solid var(--ink); border-radius:var(--r-pill);
+    padding:13px 22px; outline:none;
+  }
+  .input::placeholder{ color:color-mix(in srgb, var(--ink) 70%, var(--snow)); } /* ≈5,3:1 auf Weiß */
+  .input.focus{ outline:3px solid var(--ink); outline-offset:2px; }
+  .input.error{ border-width:2px; padding:12px 21px; }
+  .errline{ display:flex; gap:10px; align-items:flex-start; margin-top:10px; }
+  .plaque{
+    flex:none; width:22px; height:22px; border-radius:50%; background:var(--orange);
+    border:1px solid var(--ink); color:var(--ink); font-weight:800; font-size:14px;
+    display:flex; align-items:center; justify-content:center; margin-top:2px;
+  }
+  .errtext{ font-size:16px; font-weight:700; }
+  .help{ font-size:15px; font-weight:600; margin-top:8px; }
+  .area{
+    width:100%; font-family:var(--body); font-size:16px; font-weight:600; color:var(--ink);
+    background:var(--snow); border:1px solid var(--ink); border-radius:24px;
+    padding:14px 22px; min-height:96px; resize:none;
+  }
+
+  /* ---------- 4 · Cyan-Frage ---------- */
+  .variants{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:32px; max-width:1100px; }
+  .variant{ background:var(--canvas-a); border:1px solid var(--ink); border-radius:24px; padding:28px; }
+  .variant h4{ font-family:var(--display); letter-spacing:-0.03em; font-size:26px; line-height:1; margin-bottom:16px; }
+  .vrow{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+  .vpill{
+    display:inline-flex; align-items:center; gap:8px;
+    border:1px solid var(--ink); border-radius:var(--r-pill);
+    background:var(--card-a); font-size:15px; font-weight:700; padding:8px 16px;
+  }
+  .dot{ width:12px; height:12px; border-radius:50%; border:1px solid var(--ink); }
+  .dot-ink{ background:var(--ink); } .dot-orange{ background:var(--orange); } .dot-cyan{ background:var(--cyan); }
+  .variant p{ font-size:15px; margin-top:8px; }
+
+  /* ---------- Typo-Härtetest ---------- */
+  .typotest{ background:var(--canvas-a); border:1px solid var(--ink); border-radius:24px; padding:48px 40px; overflow-x:auto; }
+  .typotest .h1test{ font-size:clamp(56px,8vw,110px); line-height:0.85; margin-bottom:32px; }
+  .typotest .h2test{ font-size:clamp(40px,6vw,86px); line-height:0.85; margin-bottom:32px; max-width:14em; }
+  .typotest .cardtest{ font-size:24px; line-height:0.95; }
+  .narrowbox{ max-width:280px; border:1px dashed var(--ink); border-radius:16px; padding:16px; }
+  .sizetag{ font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:6px; display:block; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <span class="kicker">Prompt 1 · Designrichtung · Style Tile — noch kein Website-Code</span>
+  <h1 style="font-size:clamp(40px,6vw,72px); line-height:0.85;">Fixify × Textla</h1>
+  <p class="meta" style="margin-top:16px;">
+    Das Textla-System mit den Fixify-Farben. <b>Schrift-Vorschau: Bahnschrift Condensed
+    (lokal auf Windows) + Segoe UI</b> als Stellvertreter — im Build kommen
+    <b>Antonio</b> (Display) und <b>Manrope</b> (Body), selbst gehostet als woff2, kein CDN.
+    Laufweite −0.03em und die 0.8er-Zeilenhöhen sind hier bereits aktiv.
+  </p>
+
+  <!-- ============ 0 · SEITENFLÄCHE ============ -->
+  <section id="flaeche">
+    <h2>0 · Welche Seitenfläche?</h2>
+    <p class="lead">Drei Kandidaten, jeweils mit Überschrift, Fließtext, Orange-Knopf
+    (Teal-Schrift, 4,85:1) samt Textlink-Partner, einer Karte mit 8px-Versatzschatten
+    und einem dunklen Band. Alle drei tragen die Tinte mit ≈12:1 (AAA).</p>
+
+    <div class="swatches">
+
+      <!-- A -->
+      <div>
+        <div class="swatch-label">
+          <h3>A — Warmes Papier <span style="font-size:16px;">(Empfehlung)</span></h3>
+          <div class="hex">Fläche #F6F2EA · Karte #FCFAF4</div>
+          <div class="verdict">Ruhig und seriös. Warm ohne Gelbstich, das Orange leuchtet am klarsten. Der Wert aus PROMPTS.md.</div>
+        </div>
+        <div class="tile t-a">
+          <div class="page">
+            <div class="eyebrow">Reparatur · Montage · Notfälle — in ganz Österreich</div>
+            <h4>Ein Ansprechpartner.<br>Für alles im Haus.</h4>
+            <p class="body">Von der verstopften Leitung bis zur Montage: Sagen Sie uns kurz, worum es geht – Fixify kümmert sich um den Rest.</p>
+            <div class="cta-row">
+              <a class="btn btn-orange" href="#">Jetzt anrufen</a>
+              <a class="ghost" href="#">Anliegen schildern</a>
+            </div>
+            <div class="mini-card">
+              <span class="chip">Auch kurzfristig</span>
+              <div class="name">Installateur</div>
+              <div class="sub">Sanitär, Heizung &amp; Gas</div>
+              <div class="facts"><span>Richtwert 75–130 €/Std.</span><span>Anfahrt Wien 39,90 €</span></div>
+            </div>
+          </div>
+          <div class="band">
+            <div class="disp">Verlässlich. Nachvollziehbar.<br>Ohne Überraschungen.</div>
+            <span class="tag">Acht Belege</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- B -->
+      <div>
+        <div class="swatch-label">
+          <h3>B — Buttermilch</h3>
+          <div class="hex">Fläche #F4EFD9 · Karte #FBF8E9</div>
+          <div class="verdict">Am nächsten an Textlas Gelb-Charakter, der plakativste der drei. Orange und Gelbcreme liegen nah beieinander.</div>
+        </div>
+        <div class="tile t-b">
+          <div class="page">
+            <div class="eyebrow">Reparatur · Montage · Notfälle — in ganz Österreich</div>
+            <h4>Ein Ansprechpartner.<br>Für alles im Haus.</h4>
+            <p class="body">Von der verstopften Leitung bis zur Montage: Sagen Sie uns kurz, worum es geht – Fixify kümmert sich um den Rest.</p>
+            <div class="cta-row">
+              <a class="btn btn-orange" href="#">Jetzt anrufen</a>
+              <a class="ghost" href="#">Anliegen schildern</a>
+            </div>
+            <div class="mini-card">
+              <span class="chip">Auch kurzfristig</span>
+              <div class="name">Installateur</div>
+              <div class="sub">Sanitär, Heizung &amp; Gas</div>
+              <div class="facts"><span>Richtwert 75–130 €/Std.</span><span>Anfahrt Wien 39,90 €</span></div>
+            </div>
+          </div>
+          <div class="band">
+            <div class="disp">Verlässlich. Nachvollziehbar.<br>Ohne Überraschungen.</div>
+            <span class="tag">Acht Belege</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- C -->
+      <div>
+        <div class="swatch-label">
+          <h3>C — Aprikose</h3>
+          <div class="hex">Fläche #F9EFE2 · Karte #FEF9F1</div>
+          <div class="verdict">Pfirsichwarm, harmoniert mit dem Orange — nimmt dem CTA dafür etwas Kontrastwirkung.</div>
+        </div>
+        <div class="tile t-c">
+          <div class="page">
+            <div class="eyebrow">Reparatur · Montage · Notfälle — in ganz Österreich</div>
+            <h4>Ein Ansprechpartner.<br>Für alles im Haus.</h4>
+            <p class="body">Von der verstopften Leitung bis zur Montage: Sagen Sie uns kurz, worum es geht – Fixify kümmert sich um den Rest.</p>
+            <div class="cta-row">
+              <a class="btn btn-orange" href="#">Jetzt anrufen</a>
+              <a class="ghost" href="#">Anliegen schildern</a>
+            </div>
+            <div class="mini-card">
+              <span class="chip">Auch kurzfristig</span>
+              <div class="name">Installateur</div>
+              <div class="sub">Sanitär, Heizung &amp; Gas</div>
+              <div class="facts"><span>Richtwert 75–130 €/Std.</span><span>Anfahrt Wien 39,90 €</span></div>
+            </div>
+          </div>
+          <div class="band">
+            <div class="disp">Verlässlich. Nachvollziehbar.<br>Ohne Überraschungen.</div>
+            <span class="tag">Acht Belege</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Zwei Kontrast-Folgen, in allen drei Kandidaten schon eingebaut:</b>
+      (1) Der Orange-Knopf trägt einen 1px-Tintenrahmen — Orange allein erreicht auf
+      der Fläche nur ≈2,5:1, mit Rahmen erfüllt der Knopf die 3:1-Anforderung für
+      Bedienelemente aus CLAUDE.md 1.6. (2) cyanDark #0B7D88 fällt auf allen drei
+      Flächen knapp unter AA (4,2–4,4:1) — als Fließtext-Akzent darf es nur auf der
+      Kartenfläche oder Weiß stehen, auf der Seitenfläche nur ab Großtext (3:1).
+      <br><br>
+      PROMPTS.md nennt auch den kühlen Weg #EDF3F3 — er widerspricht der geforderten
+      warmen Haltung des Systems und ist deshalb hier nicht angetreten. Sag Bescheid,
+      falls du ihn doch sehen willst.
+    </div>
+  </section>
+
+  <!-- ============ 1 · PREISTABELLE ============ -->
+  <section id="preistabelle">
+    <h2>1 · Die Preistabelle — 13 Zeilen im Plakat-System</h2>
+    <p class="lead">Lösung: <b>Eine</b> Karte trägt die ganze Tabelle. Der 40px-Radius
+    und der 8px-Versatzschatten sitzen am Container, nicht an den Zeilen — innen
+    arbeiten Haarlinien in der Tinte. So bleibt das System plakathaft, ohne dass 13
+    Zeilen zu 13 schreienden Karten werden. Unter 720px wird jede Zeile eine flache
+    Karte mit 24px Radius, 1px Rahmen und <b>ohne</b> Schatten — der Versatzschatten
+    ist ein Auszeichnungsmittel, kein Zeilenstil. Gezeigt: 5 von 13 Zeilen, echte Werte.</p>
+
+    <div class="demo">
+      <div class="split">
+        <div>
+          <div class="colhead">Ab 720px — eine Tabellen-Karte</div>
+          <div class="table-card" role="presentation">
+            <div class="thead"><span>Berufsgruppe</span><span class="num" style="text-align:right;">Fixify-Richtwert / Stunde</span><span class="num">Anfahrt Wien</span></div>
+            <div class="row"><span><span class="name">Installateur</span><br><span class="sub">Sanitär, Heizung &amp; Gas</span></span><span class="num">75–130 €</span><span class="num">39,90 €</span></div>
+            <div class="row"><span><span class="name">Elektrotechniker</span><br><span class="sub">Strom, Leitungen &amp; Anlagen</span></span><span class="num">80–140 €</span><span class="num">39,90 €</span></div>
+            <div class="row"><span><span class="name">Rohrreinigung</span><br><span class="sub">Abfluss &amp; Kanal</span></span><span class="num">85–150 €</span><span class="num">39,90 €</span></div>
+            <div class="row"><span><span class="name">Schlüsseldienst</span><br><span class="sub">Türöffnung &amp; Schlösser</span></span><span class="num">70–120 €</span><span class="num">19,90 €</span></div>
+            <div class="row"><span><span class="name">Maler</span><br><span class="sub">Innen &amp; Außen</span></span><span class="num">55–90 €</span><span class="num">39,90 €</span></div>
+            <div class="more">… im Build alle 13 Zeilen aus services.ts, in Tabellen-Reihenfolge.</div>
+          </div>
+        </div>
+        <div>
+          <div class="colhead">Unter 720px — Kartenliste (Rollen bleiben Tabelle)</div>
+          <div class="pricecards">
+            <div class="pricecard">
+              <div class="name">Installateur</div>
+              <div class="sub">Sanitär, Heizung &amp; Gas</div>
+              <dl>
+                <dt>Richtwert/Std.</dt><dd>75–130 €</dd>
+                <dt>Anfahrt Wien</dt><dd>39,90 €</dd>
+              </dl>
+            </div>
+            <div class="pricecard">
+              <div class="name">Schlüsseldienst</div>
+              <div class="sub">Türöffnung &amp; Schlösser</div>
+              <dl>
+                <dt>Richtwert/Std.</dt><dd>70–120 €</dd>
+                <dt>Anfahrt Wien</dt><dd>19,90 €</dd>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 2 · RECHTSTEXT ============ -->
+  <section id="rechtstext">
+    <h2>2 · Der Rechtstext — fünf Absätze in Lesegröße</h2>
+    <p class="lead">Kein Kasten, kein Aufklapper, kein Kleingedrucktes: Der Text steht
+    direkt auf der Seitenfläche, 18px/1.6 auf maximal 68 Zeichen Zeilenlänge — dieselbe
+    Type wie jeder andere Fließtext der Seite. Die Riesenüberschrift darüber und die
+    fetten Absatzanfänge geben ihm die Plakat-Hierarchie; ein kurzer 2px-Strich in der
+    Tinte trennt ihn von der Tabelle, mehr Inszenierung bekommt er nicht. Wortlaut
+    vollständig und eingefroren:</p>
+
+    <div class="demo">
+      <div class="legal">
+        <h3>Was diese Werte bedeuten</h3>
+        <hr class="rule">
+        <p><b>Richtpreise.</b> Fixify-Richtpreise dienen ausschließlich der Orientierung. Die tatsächlichen Kosten können abhängig von Auftrag, Aufwand, Qualifikation, Material, Zeitpunkt und Fachbetrieb abweichen.</p>
+        <p><b>Maler-, Fliesenleger-, Bodenleger- und Montagearbeiten.</b> Die Abrechnung erfolgt je nach Leistung grundsätzlich nach m² (Quadratmeter) oder lfm (laufendem Meter). In vielen Fällen wird jedoch bereits vor Arbeitsbeginn ein individueller Pauschalpreis auf Basis des Aufwands und der Gegebenheiten vor Ort vereinbart.</p>
+        <p><b>Anfahrt.</b> Anfahrt innerhalb Wiens: 19,90 € beim Schlüsseldienst, 39,90 € bei allen anderen Fixify-Leistungen. Für andere Bundesländer können abweichende Anfahrtskosten gelten.</p>
+        <p><b>Zuschläge.</b> Außerhalb üblicher Geschäftszeiten können zusätzliche Zuschläge anfallen. Diese werden vor Arbeitsbeginn transparent kommuniziert.</p>
+        <p><b>Diagnose und Besichtigung.</b> Je nach Leistung und Aufwand. Falls eine kostenpflichtige Diagnose oder Besichtigung erforderlich ist, wird der Preis vor Beginn der Leistung transparent kommuniziert.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3 · FORMULARFELD ============ -->
+  <section id="formular">
+    <h2>3 · Das Formularfeld — vier Zustände</h2>
+    <p class="lead">Pill-Felder (voller Radius), weiße Füllung auf der Kartenfläche des
+    Formulars, 1px Tintenrahmen, 16px Schrift (iOS-Zoom-Grenze). Labels stehen
+    <b>über</b> dem Feld, Hilfetexte und Fehler darunter — nie im Label. Fokus: 3px
+    Teal-Ring mit 2px Abstand, nie Orange oder Cyan. Fehler läuft über <b>drei</b>
+    Signale statt Farbe: Rahmen wird 2px, davor die runde !‑Plakette, daneben der
+    eingefrorene Fehlertext. Einzige Pill-Ausnahme: das Textfeld „Kurz zum Anliegen"
+    bekommt 24px Radius — eine mehrzeilige Pille gibt es nicht.</p>
+
+    <div class="demo">
+      <div class="states">
+        <div class="state">
+          <h5>Ruhe</h5>
+          <div class="field">
+            <label>Postleitzahl</label>
+            <input class="input" placeholder="z. B. 1010" aria-label="Postleitzahl, Ruhezustand">
+          </div>
+        </div>
+        <div class="state">
+          <h5>Fokus</h5>
+          <div class="field">
+            <label>Postleitzahl</label>
+            <input class="input focus" placeholder="z. B. 1010" aria-label="Postleitzahl, Fokuszustand">
+          </div>
+        </div>
+        <div class="state">
+          <h5>Fehler</h5>
+          <div class="field">
+            <label>Postleitzahl</label>
+            <input class="input error" value="10" aria-label="Postleitzahl, Fehlerzustand">
+            <div class="errline">
+              <span class="plaque">!</span>
+              <span class="errtext">Bitte geben Sie eine vierstellige Postleitzahl ein, z. B. 1010.</span>
+            </div>
+          </div>
+        </div>
+        <div class="state">
+          <h5>Ausgefüllt</h5>
+          <div class="field">
+            <label>Postleitzahl</label>
+            <input class="input" value="1010" aria-label="Postleitzahl, ausgefüllt">
+          </div>
+        </div>
+      </div>
+
+      <div style="max-width:520px; margin-top:40px;">
+        <div class="colhead">Hilfetext-Muster (Kontaktfeld) und die Textfeld-Ausnahme</div>
+        <div class="field" style="margin-bottom:24px;">
+          <label>E-Mail oder Telefon</label>
+          <input class="input" placeholder="name@beispiel.at" aria-label="Kontakt">
+          <div class="help">Eines von beidem genügt – damit wir uns bei Ihnen melden können.</div>
+        </div>
+        <div class="field">
+          <label>Kurz zum Anliegen <span class="opt">(optional)</span></label>
+          <textarea class="area" placeholder="Ein Satz genügt, z. B. „Abfluss in der Küche verstopft“." aria-label="Anliegen"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 4 · CYAN-FRAGE ============ -->
+  <section id="cyan">
+    <h2>4 · Deine Entscheidung: Was ist das Cyan?</h2>
+    <p class="lead">Das entscheide ich nicht — es wäre eine Aussage über die
+    Leistungen, keine Dekoration. Zwei Möglichkeiten zur Ansicht:</p>
+    <div class="variants">
+      <div class="variant">
+        <h4>Variante 1 — Cyan ist nur Zweitakzent</h4>
+        <div class="vrow">
+          <span class="vpill"><span class="dot dot-ink"></span>Installateur</span>
+          <span class="vpill"><span class="dot dot-ink"></span>Maler</span>
+          <span class="vpill"><span class="dot dot-ink"></span>IT- / Netzwerktechniker</span>
+          <span class="vpill"><span class="dot dot-ink"></span>Smart-Home-Techniker</span>
+        </div>
+        <p>Alle 13 Gewerke gleichwertig in der Tinte. Cyan bleibt frei für Umrisse,
+        Tags und Akzente auf dunklen Bändern — ohne inhaltliche Bedeutung.</p>
+      </div>
+      <div class="variant">
+        <h4>Variante 2 — Farbgruppen: Handwerk / Technik</h4>
+        <div class="vrow">
+          <span class="vpill"><span class="dot dot-orange"></span>Installateur</span>
+          <span class="vpill"><span class="dot dot-orange"></span>Maler</span>
+          <span class="vpill"><span class="dot dot-cyan"></span>IT- / Netzwerktechniker</span>
+          <span class="vpill"><span class="dot dot-cyan"></span>Smart-Home-Techniker</span>
+        </div>
+        <p>Handwerk trägt Orange, Technik trägt Cyan — als Fläche/Punkt, nie als
+        Text. Die Zuordnung jeder der 13 Leistungen müsstest du festlegen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TYPO-HÄRTETEST ============ -->
+  <section id="typotest">
+    <h2>Anhang · Typo-Härtetest, deutsche Wörter</h2>
+    <p class="lead">Die zwei geforderten Teststrings in den größten vorgesehenen
+    Stufen — hier in Bahnschrift Condensed; die Skala gilt als <b>vorläufig, bis der
+    Test mit Antonio wiederholt ist</b> (Prompt 2). Konsequenz jetzt schon sichtbar:
+    Die 180px-Stufe des Systems ist für deutsche H1-Zeilen unbrauchbar — sie bleibt
+    der 8×-Kennzahl vorbehalten. Die H1 läuft fluid bis ≈110px.</p>
+    <div class="typotest">
+      <span class="sizetag">H1 · fluid bis ≈110px · Zeilenhöhe 0.85</span>
+      <div class="disp h1test">Ein Ansprechpartner.<br>Für alles im Haus.</div>
+      <span class="sizetag">H2 · Display 86px · Zeilenhöhe 0.85</span>
+      <div class="disp h2test">Verlässlich. Nachvollziehbar. Ohne Überraschungen.</div>
+      <span class="sizetag">Kartentitel · 24px in einer 280px-Zelle (schmalster Fall)</span>
+      <div class="narrowbox">
+        <div class="disp cardtest">Haushaltsgeräte-Techniker</div>
+        <div style="font-size:14px; margin-top:8px;">Waschen, Kochen &amp; Kühlen</div>
+      </div>
+    </div>
+  </section>
+
+</div>
+</body>
+</html>
