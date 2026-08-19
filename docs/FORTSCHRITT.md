@@ -107,3 +107,39 @@ fehler,hinweis,erfolg}-{1440,375}.png.
    Hero-Copy (Grid row 2), mobil nach dem Formular (Pflicht B.2).
 5. Hero-CTA-Gruppe: „Jetzt anrufen" primär (Orange), „Anliegen schildern →"
    sekundär — Wortlaut und Rangfolge aus B.2.
+
+---
+
+## Sektion 5 — Vertrauensleiste und Leistungsraster · FERTIG (2 Runden)
+
+**Gebaut:** `src/components/Vertrauensleiste.tsx` (dunkles Band, 4 Zeilen,
+dekorative Icons in Orange-Kreisen; neue Icons Person + Schild),
+`src/components/Leistungsraster.tsx` (Sektion `#leistungen`: Filter-Checkbox
+„Nur kurzfristig verfügbare Leistungen" mit aria-live-Zähler, 13 Zellen nach
+gridPos aus services.ts, GruppenMarker Handwerk/Technik).
+
+**Prüfungen grün (Runde 2):** build · `_seriositaet` · `_reibungstest` jetzt
+komplett (Rasterklick belegt vor, spart eine Eingabe, ohne JS auf #anfrage) ·
+`_overflowtest` · `_a11ytest` (nur Gold-Altlast) · `_ctatest` (alle Gruppen,
+Daumen-Test/Dock mobil grün; SKIPs nur künftige Sektionen).
+
+**Runde-2-Fix:** `data-cta-gruppe` und `data-cta="primaer"` lagen bei der
+Notfall-Leiste auf DEMSELBEN Element — querySelectorAll zählt nur Nachfahren →
+Gruppe auf den Band-Container verschoben.
+
+**Screenshots:** docs/fortschritt/p5-raster-{1440,375}.png,
+p5-raster-gefiltert-*.png, p5-vertrauensleiste-*.png.
+
+**Entscheidungen:**
+1. Rein typografische Rasterzellen, KEINE 13 Bilder (Prompt 5 nennt das
+   ausdrücklich als vollwertige Antwort; Bildsprache folgt in Prompt 11 im
+   Negativraum). `services.ts` bleibt ohne Bildfeld.
+2. Jede Zelle ist EIN Link auf `#anfrage` (ohne JS funktionsfähig), Vorbelegung
+   per `waehleLeistung`-Fensterereignis obendrauf; Zellen als `.listenzeile`
+   (kein Versatzschatten auf Serienelementen, Kontrastregel 5).
+3. GruppenMarker steht VOR dem Leistungsnamen — hält „Schlüsseldienst" und
+   „19,90 €" im ±90-Zeichen-Fenster der Seriositäts-Prüfung zusammen.
+4. Faktenzeile einheitlich in der „breiten" Form „Anfahrt Wien {Wert}" —
+   der Wien-Bezug der Anfahrt ist inhaltlich wichtig und die Zellen sind
+   breit genug.
+5. Nummern bleiben bei aktivem Filter die Originalnummern (01–13).

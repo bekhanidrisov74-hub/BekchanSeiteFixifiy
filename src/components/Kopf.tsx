@@ -135,11 +135,10 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
             Dunkles Band statt Orange-Fläche: hebt sich von der hellen Kopfzeile
             und vom orangen Telefon-Knopf ab (Textla-Muster „helle Fläche /
             dunkle Bänder"); Fokusring darauf Cyan (data-surface). */}
-        <div data-surface="dark" className="band-dunkel border-b border-ink">
+        <div data-surface="dark" data-cta-gruppe="notfall" className="band-dunkel border-b border-ink">
           <a
             href={TEL_HREF}
             aria-label={`Fixify im Notfall anrufen: ${TELEFON}`}
-            data-cta-gruppe="notfall"
             data-cta="primaer"
             className="text-caption flex min-h-11 items-center justify-center no-underline"
           >

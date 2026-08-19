@@ -128,6 +128,26 @@ export function IconFrage(props: IconProps) {
   )
 }
 
+/** Person — „Ein Ansprechpartner" (Vertrauensleiste) */
+export function IconPerson(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <circle cx="12" cy="8" r="3.5" />
+      <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
+    </Basis>
+  )
+}
+
+/** Schild mit Haken — „Qualität geprüft" */
+export function IconSchild(props: IconProps) {
+  return (
+    <Basis {...props}>
+      <path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.6 7 9.3 4.1-1.7 7-5 7-9.3V5.8z" />
+      <path d="m9 11.8 2.2 2.2 3.8-4" />
+    </Basis>
+  )
+}
+
 /** Drei Striche — Burger-Knopf des mobilen Menüs */
 export function IconMenue(props: IconProps) {
   return (
