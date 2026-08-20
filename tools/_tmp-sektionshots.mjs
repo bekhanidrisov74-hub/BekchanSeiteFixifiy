@@ -34,7 +34,7 @@ for (const [w, h, name] of [[1440, 900, '1440'], [375, 812, '375']]) {
       console.log(`WARN ${datei}: ${selektor} nicht gefunden @${name}`)
       continue
     }
-    await p.waitForTimeout(1600)
+    await p.waitForTimeout(2800)
     await p.screenshot({ path: `docs/fortschritt/r4-${datei}-${name}.png` })
   }
   await p.close()

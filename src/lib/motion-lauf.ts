@@ -30,7 +30,7 @@ export function starteSektionMotion(el: HTMLElement) {
           y: 0,
           duration: 0.5,
           ease: 'power2.out',
-          stagger: 0.08,
+          stagger: 0.05,
           scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         })
       }
@@ -55,7 +55,7 @@ export function starteSektionMotion(el: HTMLElement) {
           scaleX: 1,
           duration: 0.7,
           ease: 'power2.inOut',
-          stagger: 0.08,
+          stagger: 0.05,
           scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         })
       }
