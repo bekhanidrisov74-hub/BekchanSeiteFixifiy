@@ -31,21 +31,18 @@ Skript endet mit der Zeile „N Prüfungen übersprungen: <Liste>".
 | `_erstblick.mjs` | Braucht den Hero (Leistungswörter, Richtwert, tel:-Ziel, `#anfrage`-Ziel im ersten Viewport). |
 | `_seccmp.mjs` | Erzeugt Sektions-Screenshots; meldet MISS je fehlender Sektion. Zusätzlich referenziert die Proto-Seite `design_handoff/_preview.html` aus dem ALTEN Projekt (alte Gestaltung, bewusst nicht kopiert) — die Proto-Hälfte bleibt dauerhaft MISS. |
 
-## Übersprungen (SKIP), bis die zugehörige Sektion existiert
+## Stand nach Prompts 3–10 (2026-08-20): SKIP-Zähler überall 0
 
-Diese Skripte brachen früher ab; seit der A5-Ausnahme laufen sie vollständig
-durch und melden die fehlenden Ziele als SKIP:
+Alle Sektionen existieren; der Gesamtlauf gegen den finalen Build meldet:
+`_seriositaet` · `_overflowtest` · `_formtest` · `_reibungstest` ·
+`_phonetest` · `_erstblick` · `_ctatest` · `_routestest` · `_hydrationtest`
+**ALLE GRÜN, 0 übersprungen**. `_lighthouse`: mobil 99/100/100/100,
+Desktop 100/100/100/100 (ein einzelner Desktop-SEO-91-Lauf war ein
+flüchtiger robots.txt-Fetch-Fehler des Audits — robots.txt ist valide,
+Wiederholung grün). Übrig sind genau die zwei Palette-Altlasten unten.
 
-| Skript | Übersprungen, solange fehlt |
-|---|---|
-| `_a11ytest.mjs` | Preistabelle `#preise` (8 Strukturprüfungen), Dock. Axe über alle Routen läuft immer. |
-| `_formtest.mjs` | Anfrageformular (`<form>`) — alle 7 Prüfblöcke. |
-| `_reibungstest.mjs` | Anfrageformular + Leistungsraster `#leistungen`. |
-| `_phonetest.mjs` | Formular mit Telefon-Umschalter, Kontaktfeld `#kontakt`. |
-| `_faqtest.mjs` | FAQ-Sektion `#faq`. |
-| `_hydrationtest.mjs` | Formular (`#leistung`, `[data-progress-bar]`), `#faq`. Der reine Hydration-Check läuft immer. |
-| `_ctatest.mjs` | Sektionsabdeckung (`#leistungen` … `#ablauf`), Daumen-Test (Dock), Hero-Knöpfe. |
-| `_routestest.mjs` | Footer-/Formular-Verlinkung, Klickweg ins Impressum, Header-Anker. |
+Die Skip-Mechanik bleibt in den Skripten (Bedingung der A5-Ausnahme:
+Abnahme nur bei Zähler 0 — aktuell erfüllt).
 
 ## Merkposten
 
