@@ -386,3 +386,36 @@ index.html; mobil zurück auf 96.
 
 **Offen (Handprüfung Auftraggeber):** Scrollen auf einem echten Telefon
 (ruckelt nichts, wird nichts heiß) — hier nicht prüfbar.
+
+## Kritikerrunde 2 + Dichtepass (2026-08-20, Abschluss)
+
+13 frische Kritiker gegen den umgesetzten Stand. Crop-Artefakte aussortiert
+(Hero-Kritiker sah Szene/Horizont unterhalb seines Ausschnitts nicht).
+**Umgesetzte echte Befunde:** (1) Kante Kontaktband→Footer war der letzte
+ungezeichnete Flächenwechsel → Dächerlinie als hellere Bandstufe am Bandfuß,
+FigurWinkt steht darauf (Textla-Schlussstellung). (2) Mobile Dichte: Hero-
+Szene mobil unter den Trusts, FigurTelefon mobil im Band, 4 statt 2
+Taktzeichen im Raster + WerkzeugRuhe auch mobil, Ablauf-Wolke mobil,
+FigurCheckliste als Fluss-Element < xl, Uhr mobil neben der Rechtstext-
+Überschrift, FigurTelefon im mobilen FAQ-CTA, Klemmbrett/Schloss mobil.
+(3) Leisten-Randzeichen vergrößert; verlorener Schraubenkopf im Band
+entfernt. Fixes: TS-Import, Impressum-Overflow @320 (Klemmbrett w-11).
+
+**Bewusst NICHT umgesetzt (mit Begründung, für den Auftraggeber):**
+- Dächerlinien an Papier-zu-Papier-Nähten (Raster→Ablauf→Qualität→Preise→
+  Rechtstext): bar.md Mechanismus 2 gilt Flächenwechseln; die Referenz trennt
+  gleiche Flächen ebenfalls nur mit Weißraum. Horizont-Inflation würde das
+  Signaturmotiv entwerten.
+- Kantenüberlappende Elemente an der STICKY Notfall-Leiste (hingen beim
+  Scrollen über dem Inhalt).
+- Kritik „Icon-Kreisen fehlt der Tintenrahmen": Rahmen ist vorhanden (B2a),
+  auf Dunkelband nur kontrastarm sichtbar.
+
+**Endstand Prüfungen:** alle 12 Skripte grün bis auf die zwei dokumentierten
+Skript-Altlasten (Gold-Fokusring, Lime-mark; SKIP-Zähler überall 0).
+Lighthouse: Desktop stabil 100/100/100/100; mobil pendelt messbedingt 94–96
+(Median 95, LCP=H1 ~2,2–2,4 s simuliert, CLS 0, TBT-Score 0,92) — echte
+Reserve wäre Code-Splitting der GSAP/React-Hydration, nicht Teil dieser Runde.
+Ohne JS: 56 Illustrationen sichtbar, 0 ungezeichnete Striche. Reduced motion:
+alles sofort, nichts läuft; Tropfen-Schleife pausiert außerhalb des Sichtfelds.
+**Generierungen: 10 Bilder, 0 Videos** (Guthaben nach Lauf: ~1930 Credits).
