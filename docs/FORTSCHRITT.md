@@ -271,3 +271,25 @@ ausschließlich die Rechtsseiten-Platzhaltertexte → Prompt 10) · `_a11ytest`
    übernommen — Umbenennung ist Auftraggeber-Entscheidung.
 3. Footer-Spalten als drei getrennte nav-Landmarks mit unterscheidenden
    aria-Labels (technisches Beiwerk, kein Inhalt).
+
+---
+
+## Sektion 10 — Rechtsseiten · FERTIG (1 Runde)
+
+**Gebaut:** `src/components/Rechtsseite.tsx` (PlatzhalterBalken, Rücklink,
+nummerierte Abschnitte, dl-Feldzeilen, Hinweis) + `src/pages/Impressum.tsx`
+(Abschnitte 01–06, Teil C) + `src/pages/Datenschutz.tsx` (Abschnitte 01–05,
+Teil D). Alle eckigen Klammern bleiben unbefüllte Platzhalter; kein Rechtstext
+erfunden. max-w 52rem/68ch für Zeilenlänge; Telefon/E-Mail nur aus contact.ts.
+Die No-CDN-Zusage aus Datenschutz-Abschnitt 02 stimmt mit dem Build überein
+(Schriften/GSAP selbst gehostet) — kein Widerspruch zu melden.
+
+**Prüfungen grün (Runde 1):** build · `_routestest` KOMPLETT (alle
+Platzhalter-Textproben, Verlinkung, noindex, 0 SKIPs) · `_overflowtest` ·
+`_a11ytest` (nur Gold-Altlast) · `_seriositaet`.
+
+**Screenshots:** p10-{impressum,datenschutz}-{1440,375}.png,
+gesamtseite-{1440,375}.png (Ganzseite für den Abschlussbericht).
+
+**Damit sind Prompts 3–10 abgeschlossen. Prompt 11 (Bildsprache und
+Bewegung) wird NICHT begonnen — Entscheidung des Auftraggebers.**

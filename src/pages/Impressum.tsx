@@ -1,25 +1,89 @@
 import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
 import { Fussbereich } from '@/components/Fussbereich'
-import { TextLink } from '@/components/ui/Knopf'
+import { Feldzeile, Hinweis, PlatzhalterBalken, RechtsAbschnitt, ZurueckLink } from '@/components/Rechtsseite'
+import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 
-/* Platzhalter-Gerüst (A6) — die Abschnitte aus CONTENT_SOURCE Teil C folgen
-   in einem späteren Prompt. Keine Rechtstexte erfinden.
-   Kopfzeile identisch zur Startseite, Anker zeigen zurück (Teil A); kein Dock. */
+/* Impressum (CONTENT_SOURCE Teil C) — Gerüst ohne Rechtstext, noindex.
+   Alle eckigen Klammern sind unbefüllte Platzhalter: Inhalte kommen vom
+   Auftraggeber (§ 5 ECG, § 25 MedienG). KEINE Rechtstexte erfinden. */
 export function Impressum() {
   return (
     <>
       <SkipLink />
       <Kopf praefix="/" />
-      <main id="hauptinhalt" className="wrap sektion">
-        <p className="randmarke">Rechtliches — Impressum</p>
-        <h1 className="font-display text-display-fluid mt-6">Impressum</h1>
-        <p className="mt-8 max-w-[36rem]">
-          Platzhalter — die Inhalte dieser Seite werden in einem späteren Schritt aus
-          CONTENT_SOURCE.md übernommen.
+      <main id="hauptinhalt" className="wrap sektion max-w-[52rem]">
+        <PlatzhalterBalken />
+        <p className="mt-5">
+          <ZurueckLink />
         </p>
-        <p className="mt-6">
-          <TextLink href="/">Zurück zur Startseite</TextLink>
+
+        <header className="mt-10">
+          <p className="randmarke">Rechtliches — Impressum</p>
+          <h1 className="font-display text-display-fluid mt-4">Impressum</h1>
+          <p className="mt-5 max-w-[68ch]">
+            Offenlegung und Anbieterkennzeichnung. Die Felder werden mit den Unternehmensdaten
+            befüllt, sobald sie vorliegen.
+          </p>
+        </header>
+
+        <div className="mt-12 grid gap-10">
+          <RechtsAbschnitt nr="01" titel="Medieninhaber und Diensteanbieter">
+            <dl className="grid gap-3">
+              <Feldzeile label="Firmenwortlaut">[FIRMENWORTLAUT]</Feldzeile>
+              <Feldzeile label="Rechtsform">[RECHTSFORM]</Feldzeile>
+            </dl>
+          </RechtsAbschnitt>
+
+          <RechtsAbschnitt nr="02" titel="Anschrift">
+            <dl className="grid gap-3">
+              <Feldzeile label="Sitz">[ADRESSE]</Feldzeile>
+            </dl>
+          </RechtsAbschnitt>
+
+          <RechtsAbschnitt nr="03" titel="Kontakt">
+            <dl className="grid gap-3">
+              <Feldzeile label="Telefon">
+                <a href={TEL_HREF} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                  {TELEFON}
+                </a>
+              </Feldzeile>
+              <Feldzeile label="E-Mail">
+                <a href={MAIL_HREF} className="inline-flex min-h-11 items-center break-all underline underline-offset-4">
+                  {EMAIL}
+                </a>
+              </Feldzeile>
+            </dl>
+            <Hinweis>
+              Die E-Mail-Adresse steht zentral in der Projektkonfiguration und erscheint nach dem
+              Eintragen automatisch an allen Stellen der Website.
+            </Hinweis>
+          </RechtsAbschnitt>
+
+          <RechtsAbschnitt nr="04" titel="Register und Gewerbeberechtigung">
+            <dl className="grid gap-3">
+              <Feldzeile label="GISA-Zahl / FN">[GISA/FN]</Feldzeile>
+            </dl>
+          </RechtsAbschnitt>
+
+          <RechtsAbschnitt nr="05" titel="Aufsicht und Kammerzugehörigkeit">
+            <dl className="grid gap-3">
+              <Feldzeile label="Behörde / Kammer">[AUFSICHTSBEHÖRDE/KAMMER]</Feldzeile>
+            </dl>
+          </RechtsAbschnitt>
+
+          <RechtsAbschnitt nr="06" titel="Noch zu ergänzen">
+            <Hinweis>
+              Weitere Pflichtangaben — etwa Unternehmensgegenstand, anwendbare Rechtsvorschriften
+              und Hinweise zur Streitbeilegung — gehören hierher, sobald sie rechtlich geprüft
+              vorliegen. Dieser Abschnitt bleibt bis dahin bewusst leer: Es wird kein Rechtstext
+              vorformuliert.
+            </Hinweis>
+          </RechtsAbschnitt>
+        </div>
+
+        <p className="border-ink/25 mt-12 border-t pt-6">
+          <ZurueckLink />
         </p>
       </main>
       <Fussbereich praefix="/" />
