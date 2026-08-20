@@ -3,7 +3,8 @@ import { TEL_HREF } from '@/data/contact'
 import { Knopf, TextLink } from '@/components/ui/Knopf'
 import { Anfrage } from '@/components/Anfrage'
 import { IconTelefon } from '@/components/icons'
-import { IlluDaecher, IlluSiphonSzene, IlluTropfen, IlluWolke } from '@/components/illustrationen'
+import { IlluGSiphonMitTropfen } from '@/components/illustrationen'
+import { IlluGDaecherlinie, IlluGTropfen, IlluGWolke } from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* Hero (CONTENT_SOURCE B.2): links die Ansprache, rechts das Anfrageformular
@@ -28,9 +29,9 @@ export function Hero() {
     <section id="start" ref={scope} className="relative">
       {/* Himmel-Vokabular im Negativraum — geclippt, nie über den Viewport hinaus */}
       <div className="illu-ebene" aria-hidden="true">
-        <IlluWolke className="absolute top-4 left-[50%] hidden w-16 lg:block" />
-        <IlluWolke className="absolute top-24 left-[44%] hidden w-9 lg:block" />
-        <IlluTropfen className="absolute top-6 right-5 h-7 lg:hidden" />
+        <IlluGWolke className="absolute top-4 left-[50%] hidden w-16 lg:block" />
+        <IlluGWolke className="absolute top-24 left-[44%] hidden w-9 lg:block" />
+        <IlluGTropfen className="absolute top-6 right-5 h-7 lg:hidden" />
       </div>
 
       <div className="wrap pt-8 pb-0 lg:grid lg:grid-cols-[1fr_minmax(420px,31rem)] lg:grid-rows-[auto_auto] lg:gap-x-16 lg:pt-14">
@@ -79,9 +80,12 @@ export function Hero() {
             darunter die Trust-Zeilen — mobil NACH dem Formular (Pflicht B.2);
             die Szene folgt mobil nach den Trusts, damit der Weg zum Formular
             kurz bleibt */}
-        <div className="lg:col-start-1 lg:row-start-2 lg:self-end">
+        {/* lg:pb-24: die generierte Dächerlinie füllt ihren Streifen viel höher
+            als die alte schmale Silhouette — ohne die Luft stünden die
+            Trust-Zeilen in den Dachgiebeln */}
+        <div className="lg:col-start-1 lg:row-start-2 lg:self-end lg:pb-24">
           <div className="hidden lg:block" aria-hidden="true">
-            <IlluSiphonSzene className="w-[26rem] max-w-full" />
+            <IlluGSiphonMitTropfen className="w-[24rem] max-w-full" />
           </div>
           <ul className="mt-10 grid gap-4 min-[520px]:grid-cols-3 lg:mt-6">
             {TRUST.map(([titel, text]) => (
@@ -92,7 +96,7 @@ export function Hero() {
             ))}
           </ul>
           <div className="mt-8 flex justify-center lg:hidden" aria-hidden="true">
-            <IlluSiphonSzene className="w-72 max-w-full" />
+            <IlluGSiphonMitTropfen className="w-64 max-w-full" />
           </div>
         </div>
       </div>
@@ -100,7 +104,7 @@ export function Hero() {
       {/* Der gezeichnete Übergang: Wiener Dächerlinie läuft unter der
           Formularkarte durch auf die Kante zur dunklen Vertrauensleiste */}
       <div aria-hidden="true" className="relative mt-10 lg:-mt-6">
-        <IlluDaecher className="block h-20 w-full sm:h-24 lg:h-28" />
+        <IlluGDaecherlinie className="block h-20 w-full sm:h-24 lg:h-28" />
       </div>
     </section>
   )

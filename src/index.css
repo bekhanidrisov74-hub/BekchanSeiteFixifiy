@@ -733,14 +733,18 @@
     overflow: clip;
     pointer-events: none;
   }
-  /* Strichzeichnungen: eine Tinte, eine Strichstärke (2px auf jeder Größe) */
+  /* Strichzeichnungen: eine Tinte, eine Strichstärke (2px auf jeder Größe).
+     --illu-papier: Innen-Aussparungen der generierten (füllungsbasierten)
+     Zeichnungen — auf Papier unsichtbar deckend, auf Dunkelband Bandton. */
   .illu {
     color: var(--color-ink);
     --illu-flaeche: var(--color-ink-10);
+    --illu-papier: var(--color-canvas);
   }
   [data-surface='dark'] .illu {
     color: var(--color-snow);
     --illu-flaeche: var(--color-band-stufe);
+    --illu-papier: var(--color-grad-mid);
   }
   .illu :is(path, line, polyline, circle, rect, ellipse) {
     vector-effect: non-scaling-stroke;

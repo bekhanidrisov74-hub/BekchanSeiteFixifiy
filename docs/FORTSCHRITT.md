@@ -449,6 +449,66 @@ Figur auf dem Dach, zwei Wolken — reiner Satz + vorhandene Zeichnung,
 
 **Offen bleibt nur:** Handprüfung echtes Telefon (Auftraggeber). Danach
 Prompt 12.
+
+---
+
+# Kurswechsel Illustrationen: generierte Vektoren statt Nachzeichnung (2026-08-20)
+
+**Auftrag:** Qualität der Zeichnung vor Animationstechnik. Die generierten
+Recraft-SVGs kommen selbst in die Seite (zerlegt, ohne Grund, Tokens, SVGO,
+inline); das Selbstzeichnen weicht einem Aufdeck-Effekt. Vorgehen in 4 Runden,
+Auswahl des Auftraggebers vor der Verteilung (Runde 4).
+
+**Generierungs-Rezeptur (aus der Anbieter-Historie gesichert, für alle
+weiteren Stapel):** Modell `recraft_v4_1`, `model_type: "vector"`, 1k;
+Prompt-Vorspann „Hand-drawn flat monoline line illustration, single dark teal
+ink on plain warm cream background, uniform 2px stroke, rounded line caps, no
+shading, (no hatching,) no gradients, vintage field-guide style, no text, (no
+letters,) no watermark."; `colors: ["#0A3338"]` (+`"#F97316"` nur bei
+Orange-Akzent), `background_color: "#F6F2EA"`; Figuren-Baukasten wörtlich in
+jedem Figuren-Prompt: „work overalls with tool belt, round head with two dot
+eyes, no detailed face … small flat orange fill only on the tool belt pouch".
+
+**Runde 1 — erweitertes Motivblatt (WARTET AUF AUSWAHL):** 14 neue Läufe (B1–
+B14: Figurenstudie 2, Figur am Telefon, gehend, Schlüsseldienst-, Thermen-,
+Montage-, Rohrreinigungs-Szene, Wasserwaage, Kartenkante, präsentierend,
+Haushaltsgeräte-, Bad-, Zeichen-, Kommunikations-Reihe) + 1 Nachlauf B15
+(flache Dächerlinie, Gewichtsvergleich — bleibt Vorlage, nicht im Bundle).
+Vorlagen: docs/fortschritt/motive-vorlagen-2/ · Blatt:
+docs/fortschritt/motivblatt-erweitert.html (+PNG 1440/375).
+
+**Runde 2 — Aufbereitung (Pipeline steht):** tools/_illu-aufbereitung.mjs
+(manifestgetrieben): Hintergrund-Erkennung (papierfarben ≥90 % Fläche → weg),
+Zerlegen per Crop-Rect + Bbox-Mitte, Farb-Snapping auf Tokens (Tinte →
+currentColor · Aussparung → var(--illu-papier), NEU in index.css · Akzent →
+var(--color-orange) · Silhouette → var(--illu-flaeche)), SVGO (floatPrecision
+1), Emission als React-Komponenten nach src/components/illu-g.tsx (generiert).
+Erste Assets: SiphonSzene 11 KB · Tropfen/Uhr/Wolke ≤1,8 KB · Daecherlinie
+30 KB (A4 mit `nurGrossFlaeche`: 550 Ziegel-Textur-Pfade getilgt, 71→30 KB,
+optisch identisch). Vergleich: docs/fortschritt/aufbereitung-vergleich.html.
+Gelernt: leere Attribute überleben SVGO nicht (removeEmptyAttrs) → Tags mit
+Wert „1"; var() in fill-Attributen funktioniert (SVG2-Presentation-Attrs).
+
+**Runde 3 — Aufdecken, am Hero vorgeführt:** MOTION.md neu (V1 = Aufdecken
+per clipPath-Rechteck, nur transform; V3-Häkchen → gestaffeltes Aufdecken;
+V5-Erfolgs-✓ bleibt Stroke-Glyph-Selbstzeichnen; Schleife = unterster Tropfen
+der generierten Szene). motion-lauf.ts: Aufdeck-Zweig für svg[data-illu-g]
+(Deckel ohne JS auf voller viewBox, gsap.set zieht zu), Tropfen-Loop auf
+NodeList. Hero umgestellt (IlluGSiphonMitTropfen, IlluGWolke/Tropfen,
+IlluGDaecherlinie); lg:pb-24 an der linken Spalte, weil die generierte
+Skyline ihren Streifen voll füllt (Giebel standen sonst in den Trust-Zeilen).
+Geprüft am Build: ohne JS alle 6 illu-g voll sichtbar (deckel=none) ·
+reduced-motion sofort Endzustand, Tropfen steht · Konsole leer (keine
+Hydration-Warnung) · seriositaet/overflow/a11y ALLE GRÜN · **Lighthouse mobil
+97/100/100/100, Desktop 100/100/100/100** (Screenshots r3-hero-*.png).
+
+**Zähler: 15 neue Generierungen (14 Stapel B + 1 Dächer-Nachlauf), 0 Videos.
+Gesamt jetzt 25 Bilder. Credits: 1904,59 → Stand nach Lauf siehe Bericht.**
+
+**Nächster Schritt (nach Auswahl):** Runde 4 — Zerlege-Manifest für die
+gewählten Motive erweitern, alle Sektionen umstellen, nachgezeichnete Figuren
+aus illustrationen.tsx entfernen, volle Prüfliste + Ohne-JS/Reduced-Motion-
+Handprüfung.
 Lighthouse: Desktop stabil 100/100/100/100; mobil pendelt messbedingt 94–96
 (Median 95, LCP=H1 ~2,2–2,4 s simuliert, CLS 0, TBT-Score 0,92) — echte
 Reserve wäre Code-Splitting der GSAP/React-Hydration, nicht Teil dieser Runde.

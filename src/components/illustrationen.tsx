@@ -2,6 +2,7 @@ import type { SVGProps } from 'react'
 import { useEffect, useRef } from 'react'
 import { cn } from '@/lib/cn'
 import { ladeMotion } from '@/lib/motion'
+import { IlluGSiphonSzene } from '@/components/illu-g'
 
 /* Die Zeichensprache der Seite (Prompt 11, Handschrift freigegeben):
    handgezeichnete flache Linien in EINER Tinte, 2px auf jeder Größe
@@ -66,6 +67,25 @@ export function IlluDaecher({ className, ...rest }: IlluProps) {
       <path d="M1089,120 v15" />
     </Illu>
   )
+}
+
+/* ---- Hero-Szene (generierter Vektor) mit der EINEN Endlosschleife ---------
+   Die drei getaggten Tropfen ([data-tropfen-loop]) der generierten Szene
+   fallen alle ~4 s; Logik unverändert im nachgeladenen Motion-Chunk. */
+export function IlluGSiphonMitTropfen(props: IlluProps) {
+  const ref = useRef<SVGSVGElement>(null)
+  useEffect(() => {
+    let aktiv = true
+    let aufraeumen: (() => void) | undefined
+    ladeMotion().then((m) => {
+      if (aktiv && ref.current) aufraeumen = m.starteTropfenLoop(ref.current)
+    })
+    return () => {
+      aktiv = false
+      aufraeumen?.()
+    }
+  }, [])
+  return <IlluGSiphonSzene ref={ref} {...props} />
 }
 
 /* ---- Hero-Szene: Techniker repariert den Siphon --------------------------- */

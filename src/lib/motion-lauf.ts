@@ -12,7 +12,12 @@ gsap.registerPlugin(ScrollTrigger)
 
 const OHNE_REDUKTION = '(prefers-reduced-motion: no-preference)'
 
-/** V1 + V2: Sektionseintritt + Selbstzeichnen aller svg[data-illu] im Scope. */
+/** V1 + V2: Sektionseintritt + Entstehen aller Illustrationen im Scope.
+    V1 „Aufdecken" (svg[data-illu-g], gefüllte generierte Vektoren): der
+    Clip-Rechteck-Deckel steht ohne JavaScript auf voller viewBox — erst hier
+    wird er per gsap.set zugezogen und beim Eintritt seitlich aufgezogen
+    (nur transform, GPU). Übergangsweise zeichnen sich verbliebene
+    Strich-Assets (svg[data-illu]) weiter selbst. */
 export function starteSektionMotion(el: HTMLElement) {
   const ctx = gsap.context(() => {
     const mm = gsap.matchMedia()
@@ -29,6 +34,17 @@ export function starteSektionMotion(el: HTMLElement) {
           scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         })
       }
+      el.querySelectorAll<SVGSVGElement>('svg[data-illu-g]').forEach((svg) => {
+        const deckel = svg.querySelector('[data-aufdeck]')
+        if (!deckel) return
+        gsap.set(deckel, { scaleX: 0, transformOrigin: 'left center' })
+        gsap.to(deckel, {
+          scaleX: 1,
+          duration: 0.7,
+          ease: 'power2.inOut',
+          scrollTrigger: { trigger: svg, start: 'top 78%', once: true },
+        })
+      })
       el.querySelectorAll<SVGSVGElement>('svg[data-illu]').forEach((svg) => {
         const striche = [
           ...svg.querySelectorAll<SVGGeometryElement>(
@@ -104,8 +120,11 @@ export function starteTropfenLoop(svg: SVGSVGElement) {
   const ctx = gsap.context(() => {
     const mm = gsap.matchMedia()
     mm.add(OHNE_REDUKTION, () => {
-      const tropfen = svg.querySelector('[data-tropfen-loop]')
-      if (!tropfen) return
+      /* Generierte Szene: die Tropfen sind mehrere Pfade (Umriss + Aussparung
+         je Tropfen) — sie fallen als EINE Schleife, leicht gestaffelt.
+         y in viewBox-Einheiten (1098 breit), daher größer als früher. */
+      const tropfen = svg.querySelectorAll('[data-tropfen-loop]')
+      if (!tropfen.length) return
       const tl = gsap.timeline({
         repeat: -1,
         repeatDelay: 3.2,
@@ -116,9 +135,9 @@ export function starteTropfenLoop(svg: SVGSVGElement) {
           toggleActions: 'play pause resume pause',
         },
       })
-      tl.fromTo(tropfen, { y: 0, opacity: 0 }, { opacity: 1, duration: 0.15 })
-        .to(tropfen, { y: 30, duration: 0.75, ease: 'power1.in' }, 0)
-        .to(tropfen, { opacity: 0, duration: 0.15 }, 0.62)
+      tl.fromTo(tropfen, { y: 0, opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.12 })
+        .to(tropfen, { y: 70, duration: 0.75, ease: 'power1.in', stagger: 0.12 }, 0)
+        .to(tropfen, { opacity: 0, duration: 0.15, stagger: 0.12 }, 0.62)
     })
   })
   return () => ctx.revert()

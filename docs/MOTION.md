@@ -1,26 +1,38 @@
-# Bewegungsvokabular — Fixify (Prompt 11, ersetzt das Konzept aus Prompt 2)
+# Bewegungsvokabular — Fixify (Stand: generierte Vektoren)
 
-Die Bewegung ist aus der Zeichnung abgeleitet: Der natürliche Bewegungsgedanke
-einer Linienzeichnung ist das ZEICHNEN. Striche ziehen sich beim Erscheinen
-selbst — das ist die Signatur der Seite. Wenige Bewegungsarten, überall gleich
-angewandt; jede Bewegung hat einen Grund.
+Die Illustrationen sind die generierten, füllungsbasierten Vektoren
+(docs/fortschritt/motive-vorlagen{,-2}, aufbereitet via
+tools/_illu-aufbereitung.mjs). Gefüllte Formen können sich nicht selbst
+zeichnen — die Entstehungs-Vokabel ist deshalb das **Aufdecken**: ein
+gerichteter Clip-Wipe, der der Zeichenbewegung ähnlich sieht, aber nur
+`transform` animiert. Die Priorität ist entschieden: Qualität der Zeichnung
+vor Animationstechnik. Wenige Bewegungsarten, überall gleich angewandt.
 
 ## Die fünf Vokabeln
 
 | # | Vokabel | Was passiert | Werte |
 |---|---|---|---|
-| V1 | **Selbstzeichnen** | Jede Strichillustration zeichnet sich beim ersten Erscheinen: `stroke-dashoffset` Pfadlänge → 0, Pfade in Zeichenreihenfolge (Hauptform → Details), danach blenden Akzentfüllungen ein | je Pfad 0,5 s, Stagger 70 ms, `power1.inOut`; Füllungen: opacity 0→1, 250 ms, nach den Linien; ScrollTrigger `top 78%`, once |
+| V1 | **Aufdecken** | Jede Illustration (`svg[data-illu-g]`) entsteht beim ersten Erscheinen: ein `<clipPath>`-Rechteck (`[data-aufdeck]`) wird von links aufgezogen (scaleX 0 → 1, transform-origin links). Besteht eine Zeichnung aus mehreren getrennten SVGs, dürfen sie gestaffelt aufdecken | 700 ms, `power2.inOut`; ScrollTrigger `top 78%`, once |
 | V2 | **Sektionseintritt** | `[data-reveal]`-Kinder einer Sektion treten gestaffelt an (opacity 0→1, y 24→0) | 500 ms, `power2.out`, Stagger 80 ms, ScrollTrigger `top 75%`, once |
-| V3 | **Figur bei der Arbeit** (scrollgebunden) | Genau zwei Stellen: Im ABLAUF wandert die gehende Figur mit dem Scroll auf der Bodenlinie von Station 01 zu 04 (scrub, nur x-transform). In der QUALITÄT haken sich die Checklisten-Striche synchron zum 8×-Zähler | scrub 0,5; Häkchen je 200 ms nacheinander |
-| V4 | **Hover** | Wie bisher: Knöpfe/Links per CSS 150 ms (Farbe, 1px-Druck, Pfeilversatz). NEU: Rasterzellen schieben ihr →, sonst nichts — Illustrationen reagieren nicht auf Hover | 150 ms ease-out |
-| V5 | **Zustandsmomente** | Erfolgszustand des Formulars: das große ✓ zeichnet sich (V1, einmalig, 400 ms), die Zeilen treten mit V2 an. Die 8×-Zahl zählt einmal 0→8 hoch (800 ms, `power1.inOut`) | einmalig, nie in Schleife |
+| V3 | **Figur bei der Arbeit** (scrollgebunden) | Im ABLAUF wandert die gehende Figur mit dem Scroll auf der Bodenlinie von Station 01 zu 04 (scrub, nur x-transform). In der QUALITÄT erscheinen die Belege der Checkliste gestaffelt zum 8×-Zähler (Aufdecken statt Strich-Haken — die Checkliste ist ein gefüllter Vektor) | scrub 0,5; Stagger 200 ms |
+| V4 | **Hover** | Wie bisher: Knöpfe/Links per CSS 150 ms (Farbe, 1px-Druck, Pfeilversatz). Rasterzellen schieben ihr →, sonst nichts — Illustrationen reagieren nicht auf Hover | 150 ms ease-out |
+| V5 | **Zustandsmomente** | Erfolgszustand des Formulars: das große ✓ zeichnet sich (einmalig, 400 ms) — es ist ein handgesetztes Stroke-UI-Glyph, KEIN generiertes Asset; für Stroke-Glyphen bleibt das Selbstzeichnen erlaubt. Die Zeilen treten mit V2 an. Die 8×-Zahl zählt einmal 0→8 hoch (800 ms, `power1.inOut`) | einmalig, nie in Schleife |
 
 ## Die eine Endlosschleife
 
-Genau EINE auf der ganzen Seite: der **Wassertropfen am Siphon der Hero-Szene**
-löst sich alle ~4 s (transform/opacity, 900 ms). Sie pausiert, sobald die Szene
-das Sichtfeld verlässt (ScrollTrigger toggleActions), und existiert bei
-reduzierter Bewegung nicht. Keine zweite Schleife, kein Puls, nichts Zappelndes.
+Genau EINE auf der ganzen Seite: die **drei Wassertropfen der generierten
+Siphon-Szene** (`[data-tropfen-loop]`) fallen alle ~4 s leicht gestaffelt
+(transform/opacity, 900 ms). Sie pausiert, sobald die Szene das Sichtfeld
+verlässt (ScrollTrigger toggleActions), und existiert bei reduzierter Bewegung
+nicht. Keine zweite Schleife, kein Puls, nichts Zappelndes.
+
+## Der Fallstrick beim Aufdecken (Pflichtprüfung)
+
+Ohne JavaScript muss jede Illustration VOLLSTÄNDIG sichtbar sein. Das
+Clip-Rechteck deckt im Markup deshalb immer die GANZE viewBox — verdeckt wird
+ausschließlich per `gsap.set()` im Motion-Chunk (analog zur opacity-Regel:
+nie im CSS oder Markup verstecken). Nach jeder Änderung mit deaktiviertem
+JavaScript am Build prüfen.
 
 ## Harte Grenzen (eingefroren, CLAUDE.md 1.6 + Prompt 11)
 
@@ -28,7 +40,8 @@ reduzierter Bewegung nicht. Keine zweite Schleife, kein Puls, nichts Zappelndes.
   bei reduzierter Bewegung stehen alle Endzustände sofort, nichts läuft.
 - Startzustände NUR per `gsap.set()`, nie CSS `opacity:0` — ohne JavaScript ist
   jede Zeichnung und jeder Text sofort vollständig sichtbar.
-- Animiert werden nur `transform`, `opacity`, `stroke-dashoffset`.
+- Animiert werden nur `transform`, `opacity`, `stroke-dashoffset`
+  (Letzteres nur noch für Stroke-UI-Glyphen wie das Erfolgs-✓).
 - Nichts Bewegtes im Anfrageformular während der Eingabe; die Karte bleibt Bühne-frei.
 - Illustrationen sind dekorativ (`aria-hidden`), liegen im Negativraum, nie in
   Karten, und stecken in einer clippenden `illu-ebene` (kein Überlauf bei 320px).
@@ -37,8 +50,10 @@ reduzierter Bewegung nicht. Keine zweite Schleife, kein Puls, nichts Zappelndes.
 ## Umsetzung
 
 `src/lib/motion.ts`: `useSektionMotion()` — EIN Hook je Sektion, der V1 + V2
-gemeinsam orchestriert (erst Reveal der Textkinder, parallel das Zeichnen der
-Illustrationen der Sektion). Sonderfälle (Wander-Figur, Häkchen, Tropfen,
-8×) leben in ihren Komponenten, nutzen aber dieselben Dauern/Kurven.
-Alle Illustrationen: `stroke="currentColor"`, `vector-effect:
-non-scaling-stroke` (2px auf jeder Größe — eine Strichstärke, eine Handschrift).
+gemeinsam orchestriert (Reveal der Textkinder, parallel das Aufdecken der
+Illustrationen der Sektion). Sonderfälle (Wander-Figur, Tropfen, 8×) leben in
+ihren Komponenten, nutzen aber dieselben Dauern/Kurven.
+Alle Illustrationen: generierte füllungsbasierte Vektoren als Inline-SVG,
+Tinte = `currentColor`, Aussparungen = `var(--illu-papier)`, Akzente =
+`var(--color-orange)`, Silhouetten = `var(--illu-flaeche)` — die Farbe erbt
+vom Elternelement und stimmt auch auf dunklen Bändern.
