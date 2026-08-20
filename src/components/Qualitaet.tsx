@@ -1,14 +1,9 @@
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef } from 'react'
 import { Sektion } from '@/components/ui/Sektion'
 import { Karte } from '@/components/ui/Karte'
 import { Knopf } from '@/components/ui/Knopf'
 import { IlluFigurCheckliste, IlluFunke, IlluSchraubenkopf } from '@/components/illustrationen'
-import { useSektionMotion } from '@/lib/motion'
-
-gsap.registerPlugin(ScrollTrigger)
+import { ladeMotion, useSektionMotion } from '@/lib/motion'
 
 /* Qualität (CONTENT_SOURCE B.7): Belegliste (8), Prüfkasten, Kennzahl-Kachel.
    Die 8× steht im Markup fertig ausgeschrieben — ohne JavaScript und bei
@@ -33,27 +28,17 @@ export function Qualitaet() {
   const scope = useSektionMotion<HTMLElement>()
   const zahlRef = useRef<HTMLSpanElement>(null)
 
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const el = zahlRef.current
-      if (!el) return
-      const stand = { n: 8 }
-      gsap.fromTo(
-        stand,
-        { n: 0 },
-        {
-          n: 8,
-          duration: 0.8,
-          ease: 'power1.inOut',
-          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
-          onUpdate: () => {
-            el.textContent = `${Math.round(stand.n)}×`
-          },
-        },
-      )
+  useEffect(() => {
+    let aktiv = true
+    let aufraeumen: (() => void) | undefined
+    ladeMotion().then((m) => {
+      if (aktiv && zahlRef.current) aufraeumen = m.starteZaehler(zahlRef.current)
     })
-  })
+    return () => {
+      aktiv = false
+      aufraeumen?.()
+    }
+  }, [])
 
   return (
     <Sektion

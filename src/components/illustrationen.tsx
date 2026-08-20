@@ -1,11 +1,7 @@
 import type { SVGProps } from 'react'
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef } from 'react'
 import { cn } from '@/lib/cn'
-
-gsap.registerPlugin(ScrollTrigger)
+import { ladeMotion } from '@/lib/motion'
 
 /* Die Zeichensprache der Seite (Prompt 11, Handschrift freigegeben):
    handgezeichnete flache Linien in EINER Tinte, 2px auf jeder Größe
@@ -78,28 +74,18 @@ export function IlluSiphonSzene({ className, ...rest }: IlluProps) {
 
   /* Die EINE Endlosschleife der Seite: ein Tropfen löst sich alle ~4 s vom
      Siphon. Pausiert außerhalb des Sichtfelds, existiert nur ohne
-     reduced-motion (docs/MOTION.md). */
-  useGSAP(() => {
-    const mm = gsap.matchMedia()
-    mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const svg = ref.current
-      const tropfen = svg?.querySelector('[data-tropfen-loop]')
-      if (!svg || !tropfen) return
-      const tl = gsap.timeline({
-        repeat: -1,
-        repeatDelay: 3.2,
-        scrollTrigger: {
-          trigger: svg,
-          start: 'top bottom',
-          end: 'bottom top',
-          toggleActions: 'play pause resume pause',
-        },
-      })
-      tl.fromTo(tropfen, { y: 0, opacity: 0 }, { opacity: 1, duration: 0.15 })
-        .to(tropfen, { y: 30, duration: 0.75, ease: 'power1.in' }, 0)
-        .to(tropfen, { opacity: 0, duration: 0.15 }, 0.62)
+     reduced-motion (docs/MOTION.md) — Logik im nachgeladenen Motion-Chunk. */
+  useEffect(() => {
+    let aktiv = true
+    let aufraeumen: (() => void) | undefined
+    ladeMotion().then((m) => {
+      if (aktiv && ref.current) aufraeumen = m.starteTropfenLoop(ref.current)
     })
-  })
+    return () => {
+      aktiv = false
+      aufraeumen?.()
+    }
+  }, [])
 
   return (
     <Illu ref={ref} viewBox="0 0 440 250" className={className} {...rest}>

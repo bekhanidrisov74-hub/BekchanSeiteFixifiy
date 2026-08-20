@@ -106,7 +106,11 @@ for (const route of ['/', '/impressum', '/datenschutz']) {
     const cs = getComputedStyle(document.activeElement)
     return { outlineColor: cs.outlineColor, outlineWidth: cs.outlineWidth, outlineStyle: cs.outlineStyle, offset: cs.outlineOffset }
   })
-  check('Fokusring Gold 3px Offset 2px', ring.outlineColor === 'rgb(227, 173, 18)' && ring.outlineWidth === '3px' && ring.offset === '2px', JSON.stringify(ring))
+  /* Sollwert-Umstellung (Freigabe Auftraggeber, 2026-08-20): Gold #e3ad12 war
+     eine Konstante der ALTEN Aushang-Gestaltung; der Neubau setzt den Fokusring
+     in der Tinte #0A3338 (CLAUDE.md-Farbregel 2). Geprüft wird unverändert:
+     Ring existiert, 3px, 2px Abstand. */
+  check('Fokusring Tinte 3px Offset 2px', ring.outlineColor === 'rgb(10, 51, 56)' && ring.outlineWidth === '3px' && ring.offset === '2px', JSON.stringify(ring))
   // Durch die Seite tabben — kommt man bis in den Footer?
   for (let i = 0; i < 60; i++) await page.keyboard.press('Tab')
   const deep = await page.evaluate(() => document.activeElement?.textContent?.trim()?.slice(0, 30))

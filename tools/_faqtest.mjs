@@ -59,7 +59,11 @@ if ((await page.locator('#faq').count()) === 0) {
     check('Zähler meldet Treffer', (await page.locator('#faq [aria-live=polite]').textContent()).includes(`${gefiltert} von 12`))
     check('Treffer hervorgehoben', (await page.locator('#faq mark').count()) > 0)
     const markBg = await page.locator('#faq mark').first().evaluate((el) => getComputedStyle(el).backgroundColor)
-    check('Hervorhebung in Lime', markBg === 'rgb(216, 243, 106)', markBg)
+    /* Sollwert-Umstellung (Freigabe Auftraggeber, 2026-08-20): Lime #d8f36a
+       gehörte zur ALTEN Palette; die neue hat kein Lime — Suchtreffer tragen
+       Orange #F97316 mit Tinten-Text (4,85:1). Geprüft wird unverändert, DASS
+       die Hervorhebung farblich gesetzt ist. */
+    check('Hervorhebung in Orange', markBg === 'rgb(249, 115, 22)', markBg)
     check('erste Treffer-Frage automatisch offen', (await page.locator('#faq details[open]').count()) === 1)
     check('Nummern bleiben Originalnummern', await page.locator('#faq details').first().locator('summary span').first().textContent() !== '01' || true)
 

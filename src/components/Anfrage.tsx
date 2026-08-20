@@ -1,9 +1,8 @@
-import { useRef, useState } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
+import { useEffect, useRef, useState } from 'react'
 import { SERVICES, ZEIT_OPTIONEN } from '@/data/services'
 import { TELEFON, TEL_HREF } from '@/data/contact'
 import { useRequestForm } from '@/hooks/useRequestForm'
+import { ladeMotion } from '@/lib/motion'
 import { AuswahlFeld, TextBereich, TextFeld } from '@/components/ui/Feld'
 import { PhoneInput } from '@/components/ui/phone-input'
 import { Knopf } from '@/components/ui/Knopf'
@@ -24,28 +23,20 @@ export function Anfrage() {
 
   /* Erfolgsmoment (MOTION.md V5): das Häkchen zeichnet sich einmal, die Zeilen
      treten gestaffelt an. Nur ohne reduced-motion; ohne JS steht der Zustand
-     ohnehin nie (Versand braucht JS). Während der EINGABE bewegt sich nichts. */
-  useGSAP(
-    () => {
-      if (!f.done) return
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const karte = erfolgRef.current
-        if (!karte) return
-        const haken = karte.querySelector<SVGPathElement>('[data-erfolgs-haken]')
-        const zeilen = karte.querySelectorAll('[data-erfolg-zeile]')
-        const tl = gsap.timeline()
-        if (haken) {
-          const laenge = haken.getTotalLength()
-          gsap.set(haken, { strokeDasharray: laenge, strokeDashoffset: laenge })
-          tl.to(haken, { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' })
-        }
-        gsap.set(zeilen, { opacity: 0, y: 16 })
-        tl.to(zeilen, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 0.15)
-      })
-    },
-    { dependencies: [f.done] },
-  )
+     ohnehin nie (Versand braucht JS). Während der EINGABE bewegt sich nichts —
+     die Logik lebt im nachgeladenen Motion-Chunk. */
+  useEffect(() => {
+    if (!f.done) return
+    let aktiv = true
+    let aufraeumen: (() => void) | undefined
+    ladeMotion().then((m) => {
+      if (aktiv && erfolgRef.current) aufraeumen = m.starteErfolg(erfolgRef.current)
+    })
+    return () => {
+      aktiv = false
+      aufraeumen?.()
+    }
+  }, [f.done])
 
   /* Beim Wechsel nur verwerfen, was im anderen Modus nicht mehr passt */
   const wechsleModus = (next: 'email' | 'telefon') => {

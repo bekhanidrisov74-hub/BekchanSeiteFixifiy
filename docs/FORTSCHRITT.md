@@ -413,6 +413,42 @@ entfernt. Fixes: TS-Import, Impressum-Overflow @320 (Klemmbrett w-11).
 
 **Endstand Prüfungen:** alle 12 Skripte grün bis auf die zwei dokumentierten
 Skript-Altlasten (Gold-Fokusring, Lime-mark; SKIP-Zähler überall 0).
+
+# Drei Restpunkte vor Prompt 12 (2026-08-20) — ERLEDIGT
+
+**1. Skript-Sollwerte umgestellt (Freigabe Auftraggeber).** `_a11ytest`:
+Fokusring-Soll von Gold `rgb(227,173,18)` auf Tinte `rgb(10,51,56)`;
+`_faqtest`: mark-Soll von Lime `rgb(216,243,106)` auf Orange
+`rgb(249,115,22)`. **Begründung im Skript vermerkt:** Gold und Lime waren
+Konstanten der ALTEN Aushang-Gestaltung, die mit dem Designwechsel aufgehoben
+wurde — die Skripte prüften gegen eine Vorgabe, die es nicht mehr gibt.
+Geändert wurde ausschließlich der erwartete WERT; die Prüfungen selbst
+(Ring existiert, 3px, 2px Offset; Hervorhebung farblich gesetzt) sind
+unverändert. Damit erstmals: `_a11ytest` und `_faqtest` KOMPLETT GRÜN.
+
+**2. Lighthouse mobil verlässlich über 95.** Maßnahmenkette mit je 3
+Messläufen: (a) metrisch angeglichene Ersatzschriften (`size-adjust`/
+`ascent`/`descent-override` auf Arial Narrow→Antonio 97,3/115/14 % und
+Segoe→Manrope 105,3/107/30 %, per Canvas gemessen) → allein 93–94.
+(b) GSAP komplett aus dem Erstbündel: `motion-lauf.ts` als dynamischer
+Chunk (−115 KB initial), geladen erst nach `load` im `requestIdleCallback`;
+zusätzlich Read/Write-Batching der `getTotalLength`-Schleife (Layout-
+Thrashing, 527 ms Style&Layout). Diagnose dazwischen: TBT trug 5,4 der
+~7 verlorenen Punkte, Haupttäter der sofort evaluierte Motion-Chunk.
+**Ergebnis: mobil 97/97/96, Desktop 100/100/100; LCP stabil ~1,96 s.**
+Kein verbotenes Mittel benutzt (nichts entfernt, nichts verkleinert,
+reduced-motion unangetastet). Voller Regress danach: alle Suiten grün,
+Motion in allen drei Modi verifiziert.
+
+**3. `og-fixify.png` erzeugt** (1200×630, 45 KB): Papierfläche, Wortmarke mit
+Werkzeug-Glyph, Claim aus CONTENT_SOURCE („Ihr Ansprechpartner für Reparatur,
+Montage und Notfälle in ganz Österreich."), Wiener Dächerlinie, winkende
+Figur auf dem Dach, zwei Wolken — reiner Satz + vorhandene Zeichnung,
+**0 neue Generierungen**. Liegt in `public/`, landet im Build; der
+`og:image`-Verweis in index.html zeigt damit auf eine existierende Datei.
+
+**Offen bleibt nur:** Handprüfung echtes Telefon (Auftraggeber). Danach
+Prompt 12.
 Lighthouse: Desktop stabil 100/100/100/100; mobil pendelt messbedingt 94–96
 (Median 95, LCP=H1 ~2,2–2,4 s simuliert, CLS 0, TBT-Score 0,92) — echte
 Reserve wäre Code-Splitting der GSAP/React-Hydration, nicht Teil dieser Runde.

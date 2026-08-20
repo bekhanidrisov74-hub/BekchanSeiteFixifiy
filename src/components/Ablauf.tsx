@@ -1,12 +1,7 @@
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef } from 'react'
 import { Sektion } from '@/components/ui/Sektion'
 import { IlluFigurGehend, IlluWolke } from '@/components/illustrationen'
-import { useSektionMotion } from '@/lib/motion'
-
-gsap.registerPlugin(ScrollTrigger)
+import { ladeMotion, useSektionMotion } from '@/lib/motion'
 
 /* Ablauf (CONTENT_SOURCE B.6): vier Stationen, wortwörtlich. Bewusst OHNE
    eigenen Handlungsknopf — der Abschnitt mündet direkt in die Qualitätssektion.
@@ -26,26 +21,18 @@ export function Ablauf() {
   const spurRef = useRef<HTMLDivElement>(null)
   const figurRef = useRef<HTMLDivElement>(null)
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference) and (min-width: 64rem)', () => {
-        const spur = spurRef.current
-        const figur = figurRef.current
-        if (!spur || !figur) return
-        gsap.fromTo(
-          figur,
-          { x: 0 },
-          {
-            x: () => spur.offsetWidth - figur.offsetWidth,
-            ease: 'none',
-            scrollTrigger: { trigger: spur, start: 'top 95%', end: 'top 35%', scrub: 0.5 },
-          },
-        )
-      })
-    },
-    { scope },
-  )
+  useEffect(() => {
+    let aktiv = true
+    let aufraeumen: (() => void) | undefined
+    ladeMotion().then((m) => {
+      if (aktiv && spurRef.current && figurRef.current)
+        aufraeumen = m.starteWanderFigur(spurRef.current, figurRef.current)
+    })
+    return () => {
+      aktiv = false
+      aufraeumen?.()
+    }
+  }, [])
 
   return (
     <Sektion

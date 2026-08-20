@@ -1,83 +1,58 @@
-import { useRef } from 'react'
-import gsap from 'gsap'
-import { useGSAP } from '@gsap/react'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useEffect, useRef } from 'react'
 
-gsap.registerPlugin(ScrollTrigger)
+/* Fassade der Bewegungsschicht: GSAP und alle Tweens leben in motion-lauf.ts
+   und werden DYNAMISCH nachgeladen — nichts Bewegungsbezogenes steckt im
+   Erstbündel (Lighthouse-Freigabe Punkt 2b). Ohne JavaScript und bei
+   reduzierter Bewegung ist die Seite unverändert vollständig: die Hooks
+   setzen Startzustände erst, wenn das Modul da ist (docs/MOTION.md). */
 
-/* Bewegungsvokabular: docs/MOTION.md. Eingefrorene Regeln (CLAUDE.md 1.6):
-   - alles Bewegte in gsap.matchMedia('(prefers-reduced-motion: no-preference)')
-   - Startzustände NUR per gsap.set(), nie per CSS opacity:0 —
-     ohne JavaScript (und bei reduzierter Bewegung) steht sofort der Endzustand.
-   - animiert werden nur transform, opacity und stroke-dashoffset. */
+type MotionModul = typeof import('./motion-lauf')
 
-/** Einstands-Reveal: alle [data-reveal]-Kinder des Scopes treten einmal an
-    (opacity 0→1, y 24→0, 500 ms, power2.out, 80 ms Stagger). */
-export function useReveal<T extends HTMLElement>() {
+let versprochen: Promise<MotionModul> | null = null
+
+/* Erst wenn die Seite steht und der Hauptfaden frei ist: Der Motion-Chunk
+   wird nach dem load-Ereignis im Idle geholt, damit seine Auswertung nicht
+   ins TBT-Fenster fällt (Lighthouse-Freigabe 2b). */
+function wennBereit(): Promise<void> {
+  return new Promise((fertig) => {
+    const imLeerlauf = () =>
+      'requestIdleCallback' in window
+        ? requestIdleCallback(() => fertig(), { timeout: 1500 })
+        : setTimeout(fertig, 200)
+    if (document.readyState === 'complete') imLeerlauf()
+    else window.addEventListener('load', imLeerlauf, { once: true })
+  })
+}
+
+/** Lädt die Bewegungsschicht genau einmal (geteilter Chunk, im Leerlauf). */
+export function ladeMotion() {
+  versprochen ??= wennBereit().then(() => import('./motion-lauf'))
+  return versprochen
+}
+
+function nutzeMotion<T extends HTMLElement>(starte: (m: MotionModul, el: T) => () => void) {
   const scope = useRef<T>(null)
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const ziele = scope.current?.querySelectorAll('[data-reveal]')
-        if (!ziele?.length) return
-        gsap.set(ziele, { opacity: 0, y: 24 })
-        gsap.to(ziele, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08, delay: 0.1 })
-      })
-    },
-    { scope },
-  )
+  useEffect(() => {
+    let aktiv = true
+    let aufraeumen: (() => void) | undefined
+    ladeMotion().then((m) => {
+      if (aktiv && scope.current) aufraeumen = starte(m, scope.current)
+    })
+    return () => {
+      aktiv = false
+      aufraeumen?.()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
   return scope
 }
 
-/** V1 + V2 (docs/MOTION.md): EIN Hook je Sektion.
-    - [data-reveal]-Kinder treten beim Scroll-Eintritt gestaffelt an.
-    - Jede svg[data-illu] zeichnet sich selbst: Striche per stroke-dashoffset
-      in Markup-Reihenfolge, danach blenden [data-flaeche]/[data-akzent]/
-      [data-fuell] (Tonflächen, Akzentfüllungen, Punktaugen) ein. */
+/** V1 + V2 (docs/MOTION.md): EIN Hook je Sektion — Reveal + Selbstzeichnen. */
 export function useSektionMotion<T extends HTMLElement>() {
-  const scope = useRef<T>(null)
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia()
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        const el = scope.current
-        if (!el) return
-        const reveals = el.querySelectorAll('[data-reveal]')
-        if (reveals.length) {
-          gsap.set(reveals, { opacity: 0, y: 24 })
-          gsap.to(reveals, {
-            opacity: 1,
-            y: 0,
-            duration: 0.5,
-            ease: 'power2.out',
-            stagger: 0.08,
-            scrollTrigger: { trigger: el, start: 'top 75%', once: true },
-          })
-        }
-        el.querySelectorAll<SVGSVGElement>('svg[data-illu]').forEach((svg) => {
-          const striche = [
-            ...svg.querySelectorAll<SVGGeometryElement>(
-              'path:not([data-flaeche]):not([data-akzent]):not([data-fuell]), line, polyline, circle:not([data-fuell]), rect:not([data-akzent]), ellipse',
-            ),
-          ]
-          const flaechen = svg.querySelectorAll('[data-flaeche], [data-akzent], [data-fuell]')
-          const tl = gsap.timeline({
-            scrollTrigger: { trigger: svg, start: 'top 78%', once: true },
-          })
-          striche.forEach((p, i) => {
-            const laenge = p.getTotalLength()
-            gsap.set(p, { strokeDasharray: laenge, strokeDashoffset: laenge })
-            tl.to(p, { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut' }, i * 0.07)
-          })
-          if (flaechen.length) {
-            gsap.set(flaechen, { opacity: 0 })
-            tl.to(flaechen, { opacity: 1, duration: 0.25 }, striche.length ? '>-0.15' : 0)
-          }
-        })
-      })
-    },
-    { scope },
-  )
-  return scope
+  return nutzeMotion<T>((m, el) => m.starteSektionMotion(el))
+}
+
+/** Einstands-Reveal ohne Scroll-Bindung (Styleguide). */
+export function useReveal<T extends HTMLElement>() {
+  return nutzeMotion<T>((m, el) => m.starteReveal(el))
 }

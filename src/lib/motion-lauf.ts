@@ -1,0 +1,159 @@
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
+
+gsap.registerPlugin(ScrollTrigger)
+
+/* Die eigentliche Bewegungsschicht (docs/MOTION.md) — bewusst ein EIGENES,
+   dynamisch importiertes Modul: GSAP gehört nicht ins Erstbündel, denn die
+   Seite ist ohne JavaScript vollständig lesbar; Bewegung ist per Definition
+   nicht kritisch (Lighthouse-Freigabe Punkt 2b). Alle Regeln unverändert:
+   matchMedia(no-preference), Startzustände nur per gsap.set, nur
+   transform/opacity/stroke-dashoffset. Jede Funktion räumt sich selbst auf. */
+
+const OHNE_REDUKTION = '(prefers-reduced-motion: no-preference)'
+
+/** V1 + V2: Sektionseintritt + Selbstzeichnen aller svg[data-illu] im Scope. */
+export function starteSektionMotion(el: HTMLElement) {
+  const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add(OHNE_REDUKTION, () => {
+      const reveals = el.querySelectorAll('[data-reveal]')
+      if (reveals.length) {
+        gsap.set(reveals, { opacity: 0, y: 24 })
+        gsap.to(reveals, {
+          opacity: 1,
+          y: 0,
+          duration: 0.5,
+          ease: 'power2.out',
+          stagger: 0.08,
+          scrollTrigger: { trigger: el, start: 'top 75%', once: true },
+        })
+      }
+      el.querySelectorAll<SVGSVGElement>('svg[data-illu]').forEach((svg) => {
+        const striche = [
+          ...svg.querySelectorAll<SVGGeometryElement>(
+            'path:not([data-flaeche]):not([data-akzent]):not([data-fuell]), line, polyline, circle:not([data-fuell]), rect:not([data-akzent]), ellipse',
+          ),
+        ]
+        const flaechen = svg.querySelectorAll('[data-flaeche], [data-akzent], [data-fuell]')
+        const tl = gsap.timeline({
+          scrollTrigger: { trigger: svg, start: 'top 78%', once: true },
+        })
+        /* Erst ALLE Längen lesen, dann schreiben — die Wechselfolge
+           read/write erzwang pro Pfad ein Layout (TBT-Fresser) */
+        const laengen = striche.map((p) => p.getTotalLength())
+        striche.forEach((p, i) => {
+          gsap.set(p, { strokeDasharray: laengen[i], strokeDashoffset: laengen[i] })
+          tl.to(p, { strokeDashoffset: 0, duration: 0.5, ease: 'power1.inOut' }, i * 0.07)
+        })
+        if (flaechen.length) {
+          gsap.set(flaechen, { opacity: 0 })
+          tl.to(flaechen, { opacity: 1, duration: 0.25 }, striche.length ? '>-0.15' : 0)
+        }
+      })
+    })
+  })
+  return () => ctx.revert()
+}
+
+/** Einstands-Reveal ohne ScrollTrigger (Styleguide-Kopf). */
+export function starteReveal(el: HTMLElement) {
+  const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add(OHNE_REDUKTION, () => {
+      const ziele = el.querySelectorAll('[data-reveal]')
+      if (!ziele.length) return
+      gsap.set(ziele, { opacity: 0, y: 24 })
+      gsap.to(ziele, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08, delay: 0.1 })
+    })
+  })
+  return () => ctx.revert()
+}
+
+/** V5: die 8×-Kennzahl zählt einmal hoch (Markup steht statisch auf 8×). */
+export function starteZaehler(el: HTMLElement) {
+  const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add(OHNE_REDUKTION, () => {
+      const stand = { n: 8 }
+      gsap.fromTo(
+        stand,
+        { n: 0 },
+        {
+          n: 8,
+          duration: 0.8,
+          ease: 'power1.inOut',
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+          onUpdate: () => {
+            el.textContent = `${Math.round(stand.n)}×`
+          },
+        },
+      )
+    })
+  })
+  return () => ctx.revert()
+}
+
+/** V3: die Figur wandert scrollgebunden auf der Ablauf-Bodenlinie (nur ≥lg). */
+export function starteWanderFigur(spur: HTMLElement, figur: HTMLElement) {
+  const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add(`${OHNE_REDUKTION} and (min-width: 64rem)`, () => {
+      gsap.fromTo(
+        figur,
+        { x: 0 },
+        {
+          x: () => spur.offsetWidth - figur.offsetWidth,
+          ease: 'none',
+          scrollTrigger: { trigger: spur, start: 'top 95%', end: 'top 35%', scrub: 0.5 },
+        },
+      )
+    })
+  })
+  return () => ctx.revert()
+}
+
+/** Die EINE Endlosschleife: Tropfen am Siphon, pausiert außerhalb des Sichtfelds. */
+export function starteTropfenLoop(svg: SVGSVGElement) {
+  const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add(OHNE_REDUKTION, () => {
+      const tropfen = svg.querySelector('[data-tropfen-loop]')
+      if (!tropfen) return
+      const tl = gsap.timeline({
+        repeat: -1,
+        repeatDelay: 3.2,
+        scrollTrigger: {
+          trigger: svg,
+          start: 'top bottom',
+          end: 'bottom top',
+          toggleActions: 'play pause resume pause',
+        },
+      })
+      tl.fromTo(tropfen, { y: 0, opacity: 0 }, { opacity: 1, duration: 0.15 })
+        .to(tropfen, { y: 30, duration: 0.75, ease: 'power1.in' }, 0)
+        .to(tropfen, { opacity: 0, duration: 0.15 }, 0.62)
+    })
+  })
+  return () => ctx.revert()
+}
+
+/** V5: Erfolgsmoment des Formulars — Häkchen zeichnet sich, Zeilen treten an. */
+export function starteErfolg(karte: HTMLElement) {
+  const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia()
+    mm.add(OHNE_REDUKTION, () => {
+      const haken = karte.querySelector<SVGPathElement>('[data-erfolgs-haken]')
+      const zeilen = karte.querySelectorAll('[data-erfolg-zeile]')
+      const tl = gsap.timeline()
+      if (haken) {
+        const laenge = haken.getTotalLength()
+        gsap.set(haken, { strokeDasharray: laenge, strokeDashoffset: laenge })
+        tl.to(haken, { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' })
+      }
+      gsap.set(zeilen, { opacity: 0, y: 16 })
+      tl.to(zeilen, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 0.15)
+    })
+  })
+  return () => ctx.revert()
+}

@@ -52,6 +52,27 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Metrisch angeglichene Ersatzschriften: Größe/Ober-/Unterlängen der lokalen
+   Fallbacks werden auf Antonio bzw. Manrope eingestellt (per Canvas gemessen,
+   Teststring 100px) — der Wechsel zur geladenen Schrift kostet damit keinen
+   Umbruch mehr (LCP-/CLS-Hebel, Freigabe Punkt 2a). */
+@font-face {
+  font-family: 'Antonio Ersatz';
+  src: local('Arial Narrow'), local('Franklin Gothic Medium');
+  size-adjust: 97.3%;
+  ascent-override: 115%;
+  descent-override: 14%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Manrope Ersatz';
+  src: local('Segoe UI'), local('Roboto'), local('Helvetica Neue'), local('Arial');
+  size-adjust: 105.3%;
+  ascent-override: 107%;
+  descent-override: 30%;
+  line-gap-override: 0%;
+}
+
 /* ---- Tokens ---------------------------------------------------------------- */
 @theme {
   /* Die Standard-Palette wird abgeschaltet: es gibt NUR die Fixify-Töne.
@@ -71,8 +92,8 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --font-display: 'Antonio', 'Arial Narrow', 'Franklin Gothic Medium', sans-serif;
-  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Antonio', 'Antonio Ersatz', 'Arial Narrow', sans-serif;
+  --font-body: 'Manrope', 'Manrope Ersatz', 'Segoe UI', system-ui, sans-serif;
 
   /* Typo-Skala (Textla-Stufen; Displaystufen mit 0.8er-Zeilenhöhe).
      Die Displayschrift steht nie unter 20px. */
