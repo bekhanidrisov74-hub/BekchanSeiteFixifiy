@@ -7,14 +7,13 @@ bleiben, wie sie sind — die sind erprobt und gut.
 
 ## ▶ WO STEHE ICH GERADE?
 
-> **Erledigt:** Prompt 1 (Designrichtung) und Prompt 0 (Gerüst, Daten, Prüfskripte,
-> Tokens, Schriften, Bausteine, Styleguide). Alles geprüft.
+> **Erledigt:** Prompt 1 (Designrichtung), Prompt 0 (Gerüst, Daten, Prüfskripte,
+> Tokens, Schriften, Bausteine, Styleguide), die Schleife 3–10 (alle Sektionen) und
+> Prompt 11 (Bildsprache und Bewegung).
 >
-> **Als Nächstes: die Schleife** — Prompt 3 bis 10 laufen autonom durch, ein
-> einziges Einfügen statt acht. Siehe „Prompt 3–10 als Schleife".
+> **Vor der Abnahme sind noch drei Dinge zu klären** — siehe „Vor Prompt 12" unten.
 >
-> **Danach:** Prompt 11 (Bildsprache und Bewegung — braucht deine Entscheidungen),
-> dann Prompt 12 (Abnahme).
+> **Dann: Prompt 12** — die Abnahme. Danach ist die Website fertig.
 
 **Ein Prompt = eine frische Session.** Immer im Ordner `We Made it` öffnen. Nach
 jedem Schritt hier nachsehen, welcher als Nächstes dran ist — nichts auswendig merken.
@@ -22,7 +21,19 @@ jedem Schritt hier nachsehen, welcher als Nächstes dran ist — nichts auswendi
 Die Reihenfolge ist **nicht** die Nummernfolge, weil Prompt 1 vorgezogen wurde und
 Prompt 2 in Prompt 0 aufgegangen ist. Verbindlich ist diese Kette:
 
-`1 ✅ → 0 ✅ → [Schleife: 3 → 10] → 11 → 12`
+`1 ✅ → 0 ✅ → [Schleife: 3 → 10] ✅ → 11 ✅ → [Restpunkte] → 12`
+
+### Vor Prompt 12 — drei Restpunkte
+
+1. **Zwei Prüfskripte tragen noch die Sollwerte der ALTEN Gestaltung**
+   (Fokusring Gold `#e3ad12`, `mark` Lime `#d8f36a`). Diese Farben wurden mit dem
+   Designwechsel aufgehoben. **Freigabe erteilt:** Sollwerte auf Tinte `#0A3338`
+   bzw. Orange `#F97316` umstellen. Die Prüfungen selbst bleiben unverändert
+   bestehen — geändert wird nur der erwartete Wert, nie die Frage, ob geprüft wird.
+2. **Lighthouse mobil liegt mit Median 95 genau auf der Schwelle.** Vor der Abnahme
+   auf verlässlich über 95 bringen, sonst wird das Abnahme-Tor zum Münzwurf.
+3. **`og-fixify.png` fehlt weiterhin.** Jetzt, wo die Zeichensprache existiert, kann
+   es daraus entstehen. Sonst zeigt `og:image` in `index.html` auf eine 404.
 
 ---
 
