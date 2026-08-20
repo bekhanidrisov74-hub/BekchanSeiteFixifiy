@@ -1,5 +1,5 @@
 import { IconKreis, IconPerson, IconPreis, IconSchild, IconTelefon } from '@/components/icons'
-import { IlluFigurTelefon, IlluFunke } from '@/components/illustrationen'
+import { IlluGFigurTelefon, IlluGFunke } from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* Vertrauensleiste (CONTENT_SOURCE B.4): vier Zeilen unter dem Hero.
@@ -20,9 +20,9 @@ export function Vertrauensleiste() {
   return (
     <div ref={scope} className="band-dunkel relative" data-surface="dark">
       <div className="illu-ebene" aria-hidden="true">
-        <IlluFigurTelefon className="absolute right-[3%] bottom-0 hidden w-24 xl:block" />
-        <IlluFigurTelefon className="absolute right-1 bottom-0 w-16 min-[520px]:hidden" />
-        <IlluFunke className="absolute top-6 left-[4%] hidden w-5 lg:block" />
+        <IlluGFigurTelefon className="absolute right-[3%] bottom-0 hidden w-20 xl:block" />
+        <IlluGFigurTelefon className="absolute right-1 bottom-0 w-14 min-[520px]:hidden" />
+        <IlluGFunke className="absolute top-6 left-[4%] hidden w-5 lg:block" />
       </div>
       <ul className="wrap grid gap-x-8 gap-y-6 py-10 pr-20 min-[520px]:grid-cols-2 min-[520px]:pr-4 lg:grid-cols-4 lg:py-12 xl:pr-32">
         {ZEILEN.map(([titel, subline, Icon]) => (

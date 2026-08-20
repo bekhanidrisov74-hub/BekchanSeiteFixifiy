@@ -1,7 +1,16 @@
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 import { Knopf } from '@/components/ui/Knopf'
 import { IconTelefon, IconWerkzeug } from '@/components/icons'
-import { IlluDaecher, IlluFigurWinkt, IlluFunke, IlluSchraubenkopf, IlluWolke } from '@/components/illustrationen'
+import {
+  IlluGDaecherlinie,
+  IlluGDaecherlinieDef,
+  IlluGFigurWinkend,
+  IlluGFigurWinkendDef,
+  IlluGFunke,
+  IlluGKuvert,
+  IlluGSchraubenkopf,
+  IlluGWolke,
+} from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* Kontaktabschluss + Footer (CONTENT_SOURCE A.6 / B.10) — auf allen drei
@@ -32,22 +41,26 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
   const scope = useSektionMotion<HTMLElement>()
   return (
     <>
+      {/* Die Dächerlinien- und Wink-Figur-Pfade EINMAL je Seite — alle
+          Instanzen (Hero-Kante, hier, Bandfuß) referenzieren sie per <use> */}
+      <IlluGDaecherlinieDef />
+      <IlluGFigurWinkendDef />
       {/* Der gezeichnete Übergang: die Dächerlinie steht auf der Kante zum
           dunklen Band — auf allen drei Seiten */}
       <div aria-hidden="true" className="-mb-px">
-        <IlluDaecher className="block h-20 w-full sm:h-24" />
+        <IlluGDaecherlinie className="block h-20 w-full sm:h-24" />
       </div>
       {/* Schluss-CTA — dunkles Band als plakatige Schlussklammer */}
       <section id="kontakt-bereich" ref={scope} className="band-dunkel sektion relative pb-24 lg:pb-32" data-surface="dark">
         <div className="illu-ebene" aria-hidden="true">
-          <IlluWolke gefuellt className="absolute top-16 right-[10%] hidden w-14 lg:block" />
-          <IlluFunke className="absolute top-40 right-[24%] hidden w-5 xl:block" />
+          <IlluGWolke className="absolute top-16 right-[10%] hidden w-14 lg:block" />
+          <IlluGFunke className="absolute top-40 right-[24%] hidden w-5 xl:block" />
           {/* Der Schlusshorizont: die Dächerlinie steht als hellere Bandstufe
               auf der Unterkante des Dunkelbands (Flächenwechsel zum Footer),
-              die Figur steht darauf und grüßt — Koffer abgestellt: erledigt. */}
-          <IlluDaecher className="absolute right-0 bottom-0 left-0 h-16 w-full sm:h-20" />
-          <IlluFigurWinkt className="absolute right-[6%] bottom-2 hidden w-40 lg:block" />
-          <IlluFigurWinkt className="absolute right-3 bottom-1 w-28 lg:hidden" />
+              die Figur steht darauf und grüßt: erledigt. */}
+          <IlluGDaecherlinie className="absolute right-0 bottom-0 left-0 h-16 w-full sm:h-20" />
+          <IlluGFigurWinkend className="absolute right-[6%] bottom-2 hidden w-28 lg:block" />
+          <IlluGFigurWinkend className="absolute right-3 bottom-1 w-20 lg:hidden" />
         </div>
         <div className="wrap">
           <p className="randmarke">07 — Kontakt</p>
@@ -98,8 +111,9 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
                 {EMAIL}
               </a>
             </p>
-            <p className="text-caption mt-3 max-w-[24rem]">
-              Telefon, Nachricht oder Formular – Sie erreichen immer dieselbe Stelle.
+            <p className="text-caption mt-3 flex max-w-[24rem] items-start gap-3">
+              <IlluGKuvert aria-hidden="true" className="mt-1 w-7 shrink-0" />
+              <span>Telefon, Nachricht oder Formular – Sie erreichen immer dieselbe Stelle.</span>
             </p>
           </div>
           <nav aria-label="Fußnavigation Fixify">
@@ -159,7 +173,7 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
             </p>
             <p className="text-caption flex flex-wrap items-center gap-x-6 gap-y-1">
               <span>© 2026 Fixify. Alle Rechte vorbehalten.</span>
-              <IlluSchraubenkopf className="h-4 w-4" aria-hidden="true" />
+              <IlluGSchraubenkopf className="h-4 w-4" aria-hidden="true" />
               <span>Sicher · Transparent · Österreichweit</span>
             </p>
           </div>

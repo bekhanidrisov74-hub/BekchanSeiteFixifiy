@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Sektion } from '@/components/ui/Sektion'
-import { IlluFigurGehend, IlluWolke } from '@/components/illustrationen'
+import { IlluGFigurGehend, IlluGFigurGehendDef, IlluGWolke } from '@/components/illu-g'
 import { ladeMotion, useSektionMotion } from '@/lib/motion'
 
 /* Ablauf (CONTENT_SOURCE B.6): vier Stationen, wortwörtlich. Bewusst OHNE
@@ -43,8 +43,8 @@ export function Ablauf() {
       lead="Sie sagen uns, worum es geht. Wir kümmern uns um alles Weitere. Vier Stationen – und an jeder steht, was Sie bekommen."
       deko={
         <>
-          <IlluWolke className="absolute top-24 right-[10%] hidden w-14 lg:block" />
-          <IlluWolke className="absolute top-16 right-4 w-10 lg:hidden" />
+          <IlluGWolke className="absolute top-24 right-[10%] hidden w-14 lg:block" />
+          <IlluGWolke className="absolute top-16 right-4 w-10 lg:hidden" />
         </>
       }
     >
@@ -63,13 +63,14 @@ export function Ablauf() {
 
       {/* Bodenlinie mit wandernder Figur — der Weg durch die vier Stationen.
           Mobil steht die Figur ruhig am Ende des Weges. */}
+      <IlluGFigurGehendDef />
       <div ref={spurRef} aria-hidden="true" className="relative mt-14 hidden border-b-2 border-ink lg:block">
         <div ref={figurRef} className="inline-block will-change-transform">
-          <IlluFigurGehend className="mb-[-3px] block w-24" />
+          <IlluGFigurGehend className="mb-[-2px] block w-16" />
         </div>
       </div>
       <div aria-hidden="true" className="mt-10 flex justify-end border-b-2 border-ink pr-4 lg:hidden">
-        <IlluFigurGehend className="mb-[-3px] block w-20" />
+        <IlluGFigurGehend className="mb-[-2px] block w-14" />
       </div>
     </Sektion>
   )

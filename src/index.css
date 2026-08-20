@@ -749,6 +749,13 @@
   .illu :is(path, line, polyline, circle, rect, ellipse) {
     vector-effect: non-scaling-stroke;
   }
+  /* Symbol-Defs der Mehrfach-Instanzen (<use>): ein <symbol> etabliert IMMER
+     einen eigenen Viewport (100 % ab 0,0) und würde unsere absichtlich
+     unverschobenen Koordinaten (viewBox-Ursprung ≠ 0,0) daran clippen —
+     sichtbar als hart abgeschnittene Zeichnung. Deshalb: nie clippen. */
+  symbol {
+    overflow: visible;
+  }
 
   /* ---- Sektionsrahmen ---- */
   .sektion {

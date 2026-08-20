@@ -34,17 +34,28 @@ export function starteSektionMotion(el: HTMLElement) {
           scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         })
       }
-      el.querySelectorAll<SVGSVGElement>('svg[data-illu-g]').forEach((svg) => {
-        const deckel = svg.querySelector('[data-aufdeck]')
-        if (!deckel) return
-        gsap.set(deckel, { scaleX: 0, transformOrigin: 'left center' })
-        gsap.to(deckel, {
-          scaleX: 1,
-          duration: 0.7,
-          ease: 'power2.inOut',
-          scrollTrigger: { trigger: svg, start: 'top 78%', once: true },
+      /* Erst ALLE Deckel zuziehen, dann die Trigger. Der Ursprung (links,
+         vertikal mittig) kommt als svgOrigin aus den Rect-ATTRIBUTEN —
+         gsap braucht dann kein getBBox je Element (Reflow-Hebel: die
+         Read/Write-Wechselfolge über ~50 Deckel kostete Blockierzeit). */
+      const deckel = [...el.querySelectorAll<SVGSVGElement>('svg[data-illu-g]')]
+        .map((svg) => svg.querySelector<SVGRectElement>('[data-aufdeck]'))
+        .filter((r): r is SVGRectElement => r !== null)
+      if (deckel.length) {
+        gsap.set(deckel, {
+          scaleX: 0,
+          svgOrigin: (_i: number, d: SVGRectElement) =>
+            `${d.getAttribute('x')} ${Number(d.getAttribute('y')) + Number(d.getAttribute('height')) / 2}`,
         })
-      })
+        deckel.forEach((d) => {
+          gsap.to(d, {
+            scaleX: 1,
+            duration: 0.7,
+            ease: 'power2.inOut',
+            scrollTrigger: { trigger: d.closest('svg'), start: 'top 78%', once: true },
+          })
+        })
+      }
       el.querySelectorAll<SVGSVGElement>('svg[data-illu]').forEach((svg) => {
         const striche = [
           ...svg.querySelectorAll<SVGGeometryElement>(
@@ -115,29 +126,37 @@ export function starteWanderFigur(spur: HTMLElement, figur: HTMLElement) {
   return () => ctx.revert()
 }
 
-/** Die EINE Endlosschleife: Tropfen am Siphon, pausiert außerhalb des Sichtfelds. */
-export function starteTropfenLoop(svg: SVGSVGElement) {
+/** Die EINE Endlosschleife: Tropfen am Siphon, pausiert außerhalb des Sichtfelds.
+    Nimmt die SEKTION als Wurzel: die Szene liegt als <symbol> einmal je Seite
+    vor, die getaggten Tropfen-Pfade leben im Def — alle <use>-Instanzen
+    (Desktop/Mobil) tropfen gemeinsam, sichtbar ist je Breakpoint nur eine. */
+export function starteTropfenLoop(wurzel: Element) {
   const ctx = gsap.context(() => {
     const mm = gsap.matchMedia()
     mm.add(OHNE_REDUKTION, () => {
-      /* Generierte Szene: die Tropfen sind mehrere Pfade (Umriss + Aussparung
-         je Tropfen) — sie fallen als EINE Schleife, leicht gestaffelt.
-         y in viewBox-Einheiten (1098 breit), daher größer als früher. */
-      const tropfen = svg.querySelectorAll('[data-tropfen-loop]')
-      if (!tropfen.length) return
+      /* Drei Tropfen ([data-tropfen-loop="1|2|3"], je Umriss + Aussparung)
+         fallen als EINE Tropffolge auf EINER Zeitleiste — oben, mitte, unten
+         nacheinander; y in viewBox-Einheiten (1098 breit). */
+      const gruppen = ['1', '2', '3']
+        .map((wert) => wurzel.querySelectorAll(`[data-tropfen-loop="${wert}"]`))
+        .filter((g) => g.length)
+      if (!gruppen.length) return
       const tl = gsap.timeline({
         repeat: -1,
-        repeatDelay: 3.2,
+        repeatDelay: 1.8,
         scrollTrigger: {
-          trigger: svg,
+          trigger: wurzel,
           start: 'top bottom',
           end: 'bottom top',
           toggleActions: 'play pause resume pause',
         },
       })
-      tl.fromTo(tropfen, { y: 0, opacity: 0 }, { opacity: 1, duration: 0.15, stagger: 0.12 })
-        .to(tropfen, { y: 70, duration: 0.75, ease: 'power1.in', stagger: 0.12 }, 0)
-        .to(tropfen, { opacity: 0, duration: 0.15, stagger: 0.12 }, 0.62)
+      gruppen.forEach((g, i) => {
+        const start = i * 0.55
+        tl.fromTo(g, { y: 0, opacity: 0 }, { opacity: 1, duration: 0.15 }, start)
+          .to(g, { y: 70, duration: 0.75, ease: 'power1.in' }, start)
+          .to(g, { opacity: 0, duration: 0.15 }, start + 0.62)
+      })
     })
   })
   return () => ctx.revert()

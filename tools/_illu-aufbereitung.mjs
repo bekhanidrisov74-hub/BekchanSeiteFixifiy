@@ -35,29 +35,80 @@ const ORANGE = [249, 115, 22]
 /* ---- Auftragsliste ---------------------------------------------------------
    crop: [x0,y0,x1,y1] im Quell-viewBox — behalten wird, wessen Bbox-MITTE
    drinliegt; die finale viewBox wird danach eng auf den Inhalt gelegt.
-   tags: [{ attr, rect: [x0,x1,y0,y1] }] — Pfade mit Mitte im rect bekommen
-   das Attribut (Achtung: erst beide x, dann beide y). */
+   tags: [{ attr, wert?, rect: [x0,x1,y0,y1] }] — Pfade mit Mitte im rect
+   bekommen attr="wert" (Achtung: erst beide x, dann beide y).
+   loecher: [rects [x0,y0,x1,y1]] — Papier-Aussparungen mit Mitte im rect,
+   die vollständig in einem vorhergehenden Ein-Subpfad-Tintenpfad liegen,
+   werden dort als evenodd-Subpfad ECHT TRANSPARENT (Ringinneres,
+   Schlüsselloch, Fensteröffnung). Alle übrigen Aussparungen bleiben
+   deckend auf var(--illu-papier) (Figurenkörper, Geräteflächen).
+   ohneGroesste: n — die n flächengrößten Pfade fallen weg (gezeichnete
+   Paneele, die auf der Seite durch echte Karten ersetzt werden). */
+const A3 = join(V1, 'hf_20260820_080351_33e362d3-7fb9-4b2a-a21e-dc2359d83c8c.svg')
+const A6 = join(V1, 'hf_20260820_080351_477e56d2-e863-449b-97fd-552fdc0f506c.svg')
 const AUFTRAEGE = [
   {
     name: 'SiphonSzene',
+    alsSymbol: true, // 2 Instanzen im Hero (Desktop/Mobil)
     quelle: join(V1, 'hf_20260820_080351_79d61764-99f7-447e-ad66-411341984607.svg'),
-    // Von den drei Tropfen über dem Becken fällt nur der UNTERSTE in der
-    // EINEN Endlosschleife (die anderen zwei bleiben statisch sichtbar) —
-    // Bbox per Pfadanalyse: Umriss+Innenfläche bei x 926–961, y 183–243.
-    tags: [{ attr: 'data-tropfen-loop', rect: [900, 970, 170, 260] }],
+    // Die drei Tropfen bilden EINE Tropffolge (eine Zeitleiste, gestaffelt):
+    // oben → mitte → unten; Bbox-Werte per Pfadanalyse.
+    tags: [
+      { attr: 'data-tropfen-loop', wert: '1', rect: [970, 1030, 95, 175] },
+      { attr: 'data-tropfen-loop', wert: '2', rect: [900, 970, 170, 260] },
+      { attr: 'data-tropfen-loop', wert: '3', rect: [970, 1030, 215, 300] },
+    ],
   },
-  { name: 'Tropfen', quelle: join(V1, 'hf_20260820_080351_33e362d3-7fb9-4b2a-a21e-dc2359d83c8c.svg'), crop: [0, 0, 683, 503] },
-  { name: 'Uhr', quelle: join(V1, 'hf_20260820_080351_33e362d3-7fb9-4b2a-a21e-dc2359d83c8c.svg'), crop: [0, 503, 683, 1006] },
-  { name: 'Wolke', quelle: join(V1, 'hf_20260820_080351_33e362d3-7fb9-4b2a-a21e-dc2359d83c8c.svg'), crop: [0, 1006, 683, 1509] },
+  { name: 'Tropfen', quelle: A3, crop: [0, 0, 683, 503] },
+  { name: 'Uhr', quelle: A3, crop: [0, 503, 683, 1006] },
+  { name: 'Wolke', quelle: A3, crop: [0, 1006, 683, 1509] },
+  { name: 'Funke', quelle: A3, crop: [683, 0, 1366, 503] },
+  { name: 'Hoerer', quelle: A3, crop: [1366, 503, 2048, 1006] },
+  { name: 'Schluessel', quelle: A3, crop: [683, 503, 1366, 1006], loecher: [[683, 503, 1366, 1006]] },
   {
     name: 'Daecherlinie',
     quelle: join(V1, 'hf_20260820_080351_5fa7f732-e773-4160-8bc9-35e1a6be99bc.svg'),
     toneFlaeche: true,
     nurGrossFlaeche: true,
+    loecher: [[0, 0, 2048, 1152]], // Fensteröffnungen der Gauben
     attrs: { preserveAspectRatio: 'xMidYMax slice' },
+    // steht bis zu 3× auf einer Seite (28 KB!) — Pfade einmal je Seite als
+    // <symbol>, Instanzen referenzieren per <use> und clippen selbst
+    alsSymbol: true,
   },
   /* B15 (flache Skyline-Variante) bewusst NICHT im Bundle: A4 ohne
      Ziegel-Textur (nurGrossFlaeche) ist die feinere Zeichnung bei 30 KB. */
+  {
+    name: 'SchlossSchluessel',
+    quelle: join(V1, 'hf_20260820_080351_1be60382-a49a-4d7a-b217-15da1551c416.svg'),
+    crop: [640, 430, 1080, 800],
+    loecher: [[640, 430, 1080, 800]], // Schlüsselloch + Schlüsselreide
+    alsSymbol: true, // 2 Instanzen auf /datenschutz
+  },
+  { name: 'FigurKofferStehend', quelle: A6, crop: [180, 100, 640, 720] },
+  { name: 'FigurWinkend', quelle: A6, crop: [1400, 100, 1860, 720], alsSymbol: true },
+  {
+    name: 'KlemmbrettHaken',
+    quelle: join(V1, 'hf_20260820_080351_50605488-aacd-43e7-a807-dbc38c34bd88.svg'),
+    crop: [1550, 320, 1940, 820],
+  },
+  { name: 'FigurCheckliste', quelle: join(V1, 'hf_20260820_080351_3ac7d8e6-d0f4-45ec-8738-b9d9e273dc7c.svg'), alsSymbol: true },
+  { name: 'FigurTelefon', quelle: join(V2, 'b02-figur-telefon.svg'), alsSymbol: true },
+  { name: 'FigurGehend', quelle: join(V2, 'b03-figur-gehend.svg'), alsSymbol: true },
+  { name: 'SzeneTuerschloss', quelle: join(V2, 'b04-szene-tuerschloss.svg') },
+  { name: 'SzeneTherme', quelle: join(V2, 'b05-szene-therme.svg') },
+  { name: 'SzeneLeiterLampe', quelle: join(V2, 'b06-szene-leiter-lampe.svg') },
+  { name: 'SzeneRohrreinigung', quelle: join(V2, 'b07-szene-rohrreinigung.svg') },
+  { name: 'FigurWasserwaage', quelle: join(V2, 'b08-figur-wasserwaage.svg') },
+  /* B9 (Figur auf Kartenkante) NICHT aufbereitet: das gesamte Tintenwerk ist
+     EIN zusammenhängender Ein-Subpfad — Figur und gezeichnetes Paneel sind
+     nicht trennbar, und ein zweites gezeichnetes Paneel neben echten Karten
+     wäre doppelt. Bleibt Repertoire (ggf. später ohne Paneel nachgenerieren). */
+  { name: 'FigurZeigend', quelle: join(V2, 'b10-figur-zeigend.svg') },
+  { name: 'Waschmaschine', quelle: join(V2, 'b11-haushaltsgeraete.svg'), crop: [100, 380, 440, 820] },
+  { name: 'Hahn', quelle: join(V2, 'b12-bad.svg'), crop: [940, 400, 1230, 760] },
+  { name: 'Schraubenkopf', quelle: join(V2, 'b13-zeichen-2.svg'), crop: [190, 470, 400, 690] },
+  { name: 'Kuvert', quelle: join(V2, 'b14-kommunikation.svg'), crop: [540, 450, 880, 720] },
 ]
 
 /* ---- Quelle lesen ---------------------------------------------------------- */
@@ -127,6 +178,40 @@ function verarbeite(auftrag) {
     )[0]
     behalten = behalten.filter((p) => p === groesste || token(p.fill, auftrag.toneFlaeche) !== 'var(--illu-flaeche)')
   }
+  // ohneGroesste: gezeichnete Paneele weglassen (echte Karten übernehmen die Rolle)
+  if (auftrag.ohneGroesste) {
+    const groesse = (p) => (p.b.maxX - p.b.minX) * (p.b.maxY - p.b.minY)
+    const weg = new Set([...behalten].sort((a, b) => groesse(b) - groesse(a)).slice(0, auftrag.ohneGroesste))
+    behalten = behalten.filter((p) => !weg.has(p))
+  }
+  // loecher: echte Transparenz per evenodd — NUR wenn die Aussparung
+  // vollständig in einem vorhergehenden Ein-Subpfad-Tintenpfad liegt
+  // (evenodd auf Mehr-Subpfad-Ziele würde an jeder Überkreuzung Löcher
+  // stanzen — dann bleibt der deckende Token die richtige Wahl).
+  if (auftrag.loecher) {
+    const istDrin = (innen, aussen, r = 2) =>
+      innen.b.minX >= aussen.b.minX - r && innen.b.maxX <= aussen.b.maxX + r &&
+      innen.b.minY >= aussen.b.minY - r && innen.b.maxY <= aussen.b.maxY + r
+    const raus = new Set()
+    behalten.forEach((p, i) => {
+      if (token(p.fill, auftrag.toneFlaeche) !== 'var(--illu-papier)') return
+      const imRect = auftrag.loecher.some(
+        ([x0, y0, x1, y1]) => p.b.mx >= x0 && p.b.mx <= x1 && p.b.my >= y0 && p.b.my <= y1,
+      )
+      if (!imRect) return
+      for (let j = i - 1; j >= 0; j--) {
+        const q = behalten[j]
+        if (raus.has(q) || token(q.fill, auftrag.toneFlaeche) !== 'currentColor' || !istDrin(p, q)) continue
+        if ((q.d.match(/M/gi) ?? []).length !== 1 && !q.geloechert) break
+        q.d = `${q.d} ${p.d}`
+        q.evenodd = true
+        q.geloechert = true
+        raus.add(p)
+        break
+      }
+    })
+    behalten = behalten.filter((p) => !raus.has(p))
+  }
   // enge viewBox mit Polster
   const P = 12
   const minX = Math.max(0, Math.min(...behalten.map((p) => p.b.minX)) - P)
@@ -138,9 +223,10 @@ function verarbeite(auftrag) {
   const teile = behalten.map((p) => {
     const extra = (auftrag.tags ?? [])
       .filter((t) => p.b.mx >= t.rect[0] && p.b.mx <= t.rect[1] && p.b.my >= t.rect[2] && p.b.my <= t.rect[3])
-      .map((t) => ` ${t.attr}="1"`) /* nicht leer — removeEmptyAttrs würde es sonst streichen */
+      .map((t) => ` ${t.attr}="${t.wert ?? '1'}"`) /* nicht leer — removeEmptyAttrs würde es sonst streichen */
       .join('')
-    return `<path${extra} fill="${token(p.fill, auftrag.toneFlaeche)}" d="${p.d}"/>`
+    const regel = p.evenodd ? ' fill-rule="evenodd"' : ''
+    return `<path${extra}${regel} fill="${token(p.fill, auftrag.toneFlaeche)}" d="${p.d}"/>`
   })
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb.join(' ')}">${teile.join('')}</svg>`
 
@@ -149,20 +235,22 @@ function verarbeite(auftrag) {
     plugins: [
       {
         name: 'preset-default',
-        params: { overrides: { convertPathData: { floatPrecision: 1 } } },
+        /* Präzision 0 durchgehend: die Quell-viewBoxen sind 160–2048 Einheiten
+           breit und werden höchstens ~420 px groß dargestellt — 1 Einheit ist
+           am Zielort immer < 0,5 px, gerundet also unsichtbar. Gemessen am
+           Kontaktblatt: kein sichtbarer Unterschied, ~25 % weniger Bytes. */
+        params: { overrides: { convertPathData: { floatPrecision: 0 } } },
       },
     ],
   }).data
   return { vb, optimiert }
 }
 
-/* ---- TSX-Emission ---------------------------------------------------------- */
-function alsJsx(svgInnen) {
-  // Nur Pfade mit fill/d/data-Attributen — reicht für dieses Vokabular.
-  return svgInnen
-    .replace(/fill-rule/g, 'fillRule')
-    .replace(/clip-rule/g, 'clipRule')
-}
+/* ---- TSX-Emission ----------------------------------------------------------
+   Die Pfadlisten sind reine Daten — sie kommen als Markup-String per
+   dangerouslySetInnerHTML in die Komponenten: React legt dann KEINE Fiber je
+   <path> an und die Hydration überspringt die Zeichnungen komplett
+   (TBT-Hebel; die alte Element-Fassung kostete ~800 SVG-Knoten). */
 
 mkdirSync(AUS, { recursive: true })
 const komponenten = []
@@ -170,10 +258,26 @@ for (const auftrag of AUFTRAEGE) {
   const { vb, optimiert } = verarbeite(auftrag)
   writeFileSync(join(AUS, `${auftrag.name.toLowerCase()}.svg`), optimiert)
   const innen = optimiert.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '')
+  const innenKonst = `INNEN_${auftrag.name.toUpperCase()}`
   const extraAttrs = Object.entries(auftrag.attrs ?? {})
     .map(([k, v]) => ` ${k}="${v}"`)
     .join('')
-  komponenten.push(`export function IlluG${auftrag.name}({ className, ...rest }: IlluGProps) {
+  if (auftrag.alsSymbol) {
+    const symbolId = `illu-g-${auftrag.name.toLowerCase()}`
+    komponenten.push(`const ${innenKonst} = ${JSON.stringify(innen)}
+
+/** Einmal je Seite rendern (vor oder nach den Instanzen) — trägt die Pfade.
+    Bewusst OHNE eigene viewBox: die Koordinaten laufen unverändert in die
+    Instanz-viewBox durch (Symbol-viewBox würde auf 0,0 neu mappen). */
+export function IlluG${auftrag.name}Def() {
+  return (
+    <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
+      <symbol id="${symbolId}" dangerouslySetInnerHTML={{ __html: ${innenKonst} }} />
+    </svg>
+  )
+}
+
+export function IlluG${auftrag.name}({ className, ...rest }: IlluGProps) {
   const id = useId()
   return (
     <svg
@@ -188,8 +292,31 @@ for (const auftrag of AUFTRAEGE) {
         <rect data-aufdeck x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" />
       </clipPath>
       <g clipPath={\`url(#\${id})\`}>
-        ${alsJsx(innen)}
+        <use href="#${symbolId}" />
       </g>
+    </svg>
+  )
+}`)
+    console.log(`OK  ${auftrag.name}  viewBox ${vb.join(' ')}  ${optimiert.length} B  (als Symbol)`)
+    continue
+  }
+  komponenten.push(`const ${innenKonst} = ${JSON.stringify(innen)}
+
+export function IlluG${auftrag.name}({ className, ...rest }: IlluGProps) {
+  const id = useId()
+  return (
+    <svg
+      viewBox="${vb.join(' ')}"${extraAttrs}
+      aria-hidden="true"
+      focusable="false"
+      data-illu-g
+      className={cn('illu illu-g', className)}
+      {...rest}
+    >
+      <clipPath id={id}>
+        <rect data-aufdeck x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" />
+      </clipPath>
+      <g clipPath={\`url(#\${id})\`} dangerouslySetInnerHTML={{ __html: ${innenKonst} }} />
     </svg>
   )
 }`)

@@ -1,7 +1,16 @@
 import { SERVICES } from '@/data/services'
 import { Sektion } from '@/components/ui/Sektion'
 import { Knopf } from '@/components/ui/Knopf'
-import { IlluFigurWasserwaage, IlluSchraubenkopf, IlluTropfen, IlluUhr, IlluWolke } from '@/components/illustrationen'
+import {
+  IlluGFigurWasserwaage,
+  IlluGFigurZeigend,
+  IlluGHahn,
+  IlluGSchraubenkopf,
+  IlluGTropfen,
+  IlluGUhr,
+  IlluGWaschmaschine,
+  IlluGWolke,
+} from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* Richtpreise (CONTENT_SOURCE B.8): 13 Zeilen aus services.ts in
@@ -33,7 +42,15 @@ export function Richtpreise() {
       randmarke="05 — Richtpreise"
       titel="Richtpreise auf einen Blick"
       lead="Fixify-Richtwerte zur Orientierung. Sie erhalten vor Arbeitsbeginn eine nachvollziehbare Kostenübersicht."
-      deko={<IlluWolke className="absolute top-24 right-[8%] hidden w-14 lg:block" />}
+      deko={
+        <>
+          <IlluGWolke className="absolute top-24 right-[8%] hidden w-14 lg:block" />
+          {/* Die Preisliste bekommt Ränder aus der Gerätewelt (B11/B12):
+              links wäscht, rechts tropft es — beides Leistungen der Tabelle */}
+          <IlluGWaschmaschine className="absolute top-[38%] left-[1.5%] hidden w-20 min-[1360px]:block" />
+          <IlluGHahn className="absolute top-[58%] right-[2%] hidden w-16 min-[1360px]:block" />
+        </>
+      }
     >
       {/* Drei Rahmensätze — VOR der Tabelle (eingefroren) */}
       <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2">
@@ -48,8 +65,8 @@ export function Richtpreise() {
       <div className="relative">
         {/* Die Figur prüft die Übersicht — steht von außen auf der Kartenkante,
             das Karteninnere bleibt unberührt */}
-        <div aria-hidden="true" className="pointer-events-none absolute -top-[8.35rem] right-14 z-10 hidden w-28 min-[720px]:block">
-          <IlluFigurWasserwaage className="block w-full" />
+        <div aria-hidden="true" className="pointer-events-none absolute -top-[8.4rem] right-14 z-10 hidden w-24 min-[720px]:block">
+          <IlluGFigurWasserwaage className="block w-full" />
         </div>
         <div className="preistabelle-huelle">
         <table className="preistabelle" role="table">
@@ -92,10 +109,15 @@ export function Richtpreise() {
 
       {/* Mobil: ein Tropfen setzt den Takt zwischen Tabelle und Abschluss */}
       <div className="mt-6 flex justify-end pr-2 min-[720px]:hidden" aria-hidden="true">
-        <IlluTropfen className="w-5" />
+        <IlluGTropfen className="w-4" />
       </div>
-      {/* Abschluss — primäres Handlungsziel direkt unter den Zahlen */}
-      <div className="mt-8 max-w-[44rem] min-[720px]:mt-8" data-cta-gruppe="preise">
+      {/* Abschluss — primäres Handlungsziel direkt unter den Zahlen;
+          die präsentierende Figur weist auf den Weg zum Formular */}
+      <div className="relative mt-8 max-w-[44rem] min-[720px]:mt-8" data-cta-gruppe="preise">
+        <IlluGFigurZeigend
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 -right-4 hidden w-24 -scale-x-100 lg:block xl:-right-36"
+        />
         <p>
           Was Ihr Auftrag konkret kostet, hängt von Aufwand, Arbeitszeit und Material ab. Sagen Sie
           uns kurz, worum es geht – die Kostenübersicht erhalten Sie vor Arbeitsbeginn.
@@ -112,14 +134,14 @@ export function Richtpreise() {
           „vor Arbeitsbeginn", dazu sparsames Himmel-Vokabular. */}
       <div className="relative mt-16">
         <div className="illu-ebene" aria-hidden="true">
-          <IlluUhr className="absolute top-20 right-[9%] hidden w-24 xl:block" />
-          <IlluTropfen className="absolute top-64 right-[19%] hidden w-6 xl:block" />
-          <IlluSchraubenkopf className="absolute top-[70%] right-[8%] hidden w-5 xl:block" />
+          <IlluGUhr className="absolute top-20 right-[9%] hidden w-24 xl:block" />
+          <IlluGTropfen className="absolute top-64 right-[19%] hidden w-5 xl:block" />
+          <IlluGSchraubenkopf className="absolute top-[70%] right-[8%] hidden w-5 xl:block" />
         </div>
         <div className="flex items-start justify-between gap-6">
           <h3 className="font-display text-[2.5rem] leading-[1.05]" data-reveal>Was diese Werte bedeuten</h3>
           {/* Mobil rückt die Uhr neben die Überschrift */}
-          <IlluUhr aria-hidden="true" className="w-16 shrink-0 xl:hidden" />
+          <IlluGUhr aria-hidden="true" className="w-14 shrink-0 xl:hidden" />
         </div>
         <div className="bg-ink mt-3 h-0.5 w-12" aria-hidden="true"></div>
         <div className="mt-6 grid max-w-[68ch] gap-5 text-[1.125rem] leading-[1.6]">

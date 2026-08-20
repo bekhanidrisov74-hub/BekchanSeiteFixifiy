@@ -2,7 +2,7 @@ import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
 import { Fussbereich } from '@/components/Fussbereich'
 import { Feldzeile, Hinweis, PlatzhalterBalken, RechtsAbschnitt, ZurueckLink } from '@/components/Rechtsseite'
-import { IlluKlemmbrett } from '@/components/illustrationen'
+import { IlluGKlemmbrettHaken } from '@/components/illu-g'
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 
 /* Impressum (CONTENT_SOURCE Teil C) — Gerüst ohne Rechtstext, noindex.
@@ -28,7 +28,7 @@ export function Impressum() {
               befüllt, sobald sie vorliegen.
             </p>
           </div>
-          <IlluKlemmbrett className="mt-6 w-11 shrink-0 min-[520px]:w-24" aria-hidden="true" />
+          <IlluGKlemmbrettHaken className="mt-6 w-11 shrink-0 min-[520px]:w-24" aria-hidden="true" />
         </header>
 
         <div className="mt-12 grid gap-10">

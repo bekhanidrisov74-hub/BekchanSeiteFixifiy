@@ -2,7 +2,7 @@ import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
 import { Fussbereich } from '@/components/Fussbereich'
 import { Feldzeile, Hinweis, PlatzhalterBalken, RechtsAbschnitt, ZurueckLink } from '@/components/Rechtsseite'
-import { IlluSchlossSchluessel } from '@/components/illustrationen'
+import { IlluGSchlossSchluessel, IlluGSchlossSchluesselDef } from '@/components/illu-g'
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 
 /* Datenschutzerklärung (CONTENT_SOURCE Teil D) — Gerüst, noindex.
@@ -34,11 +34,12 @@ export function Datenschutz() {
           </div>
           {/* Schloss + Schlüssel: „Ihre Daten sind verschlossen" — mobil rückt
               es unter den Kopf statt neben die lange H1 */}
-          <IlluSchlossSchluessel className="mt-8 hidden w-28 shrink-0 min-[720px]:block" aria-hidden="true" />
+          <IlluGSchlossSchluesselDef />
+          <IlluGSchlossSchluessel className="mt-8 hidden w-28 shrink-0 min-[720px]:block" aria-hidden="true" />
         </header>
 
         <div className="mb-8 flex justify-end min-[720px]:hidden" aria-hidden="true">
-          <IlluSchlossSchluessel className="w-24" />
+          <IlluGSchlossSchluessel className="w-24" />
         </div>
 
         <div className="mt-12 grid gap-10 min-[720px]:mt-12">

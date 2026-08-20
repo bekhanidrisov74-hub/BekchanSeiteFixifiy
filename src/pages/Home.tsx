@@ -9,14 +9,17 @@ import { Richtpreise } from '@/components/Richtpreise'
 import { FaqSektion } from '@/components/FaqSektion'
 import { Fussbereich } from '@/components/Fussbereich'
 import { Dock } from '@/components/Dock'
+import { IlluGFigurTelefonDef } from '@/components/illu-g'
 
-/* Startseite — die weiteren Sektionen (Ablauf, Qualität, Preise, FAQ, Kontakt)
-   entstehen in den folgenden Prompts. */
+/* Startseite. */
 export function Home() {
   return (
     <>
       <SkipLink />
       <Kopf />
+      {/* Telefon-Figur-Pfade einmal je Seite — Instanzen in Vertrauensleiste
+          und FAQ referenzieren per <use> */}
+      <IlluGFigurTelefonDef />
       <main id="hauptinhalt">
         <Hero />
         <Vertrauensleiste />

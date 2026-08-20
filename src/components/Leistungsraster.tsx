@@ -1,10 +1,20 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { SERVICES_GRID } from '@/data/services'
 import { gruppeFuer } from '@/data/gruppen'
 import { waehleLeistung } from '@/hooks/useRequestForm'
 import { Sektion } from '@/components/ui/Sektion'
 import { GruppenMarker } from '@/components/ui/GruppenMarker'
-import { IlluFigurKoffer, IlluFunke, IlluSchraubenkopf, IlluTropfen, IlluWerkzeugRuhe, IlluWolke } from '@/components/illustrationen'
+import {
+  IlluGFigurKofferStehend,
+  IlluGFunke,
+  IlluGSchraubenkopf,
+  IlluGSzeneLeiterLampe,
+  IlluGSzeneRohrreinigung,
+  IlluGSzeneTherme,
+  IlluGSzeneTuerschloss,
+  IlluGTropfen,
+  IlluGWolke,
+} from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* Leistungsraster (CONTENT_SOURCE B.5): alle 13 Leistungen aus services.ts —
@@ -29,7 +39,7 @@ export function Leistungsraster() {
       lead="Vom akuten Gebrechen bis zum geplanten Projekt – 13 Leistungsbereiche aus einer Hand. Jede Zeile nennt ihren eigenen Richtwert; angefragt wird überall gleich."
       deko={
         /* Die Figur trägt den Koffer ins Raster — „Das erledigen wir" */
-        <IlluFigurKoffer className="absolute top-28 right-[6%] hidden w-36 lg:block" />
+        <IlluGFigurKofferStehend className="absolute top-24 right-[6%] hidden w-32 lg:block" />
       }
     >
       {/* Filter — Checkbox nie vorausgewählt; Zähler höflich vorlesend */}
@@ -51,20 +61,33 @@ export function Leistungsraster() {
 
       <ul className="grid gap-4 min-[520px]:grid-cols-2 lg:grid-cols-3 lg:gap-5">
         {sichtbar.map((s, i) => (
-          <li key={s.id} className="relative h-full">
+          <Fragment key={s.id}>
+            {/* Mobil setzen zwei kleine Szenen Takt in der langen Kartenkolonne
+                (Fluss-Elemente VOR der Karte, nie auf einer Karte) */}
+            {!nurKurzfristig && i === 5 && (
+              <li role="presentation" aria-hidden="true" className="flex justify-center py-1 min-[520px]:hidden">
+                <IlluGSzeneTherme className="w-32" />
+              </li>
+            )}
+            {!nurKurzfristig && i === 10 && (
+              <li role="presentation" aria-hidden="true" className="flex justify-center py-1 min-[520px]:hidden">
+                <IlluGSzeneLeiterLampe className="w-28" />
+              </li>
+            )}
+          <li className="relative h-full">
             {/* Mobil: kleine Zeichen setzen Takt ZWISCHEN den Kartenreihen —
                 fest an der Liste verankert, nie auf einer Karte */}
             {!nurKurzfristig && i === 3 && (
-              <IlluTropfen aria-hidden="true" className="absolute -top-4 right-1 w-5 min-[520px]:hidden" />
+              <IlluGTropfen aria-hidden="true" className="absolute -top-4 right-1 w-4 min-[520px]:hidden" />
             )}
             {!nurKurzfristig && i === 6 && (
-              <IlluSchraubenkopf aria-hidden="true" className="absolute -top-4 left-1 w-5 min-[520px]:hidden" />
+              <IlluGSchraubenkopf aria-hidden="true" className="absolute -top-4 left-1 w-4 min-[520px]:hidden" />
             )}
             {!nurKurzfristig && i === 9 && (
-              <IlluFunke aria-hidden="true" className="absolute -top-4 right-1 w-5 min-[520px]:hidden" />
+              <IlluGFunke aria-hidden="true" className="absolute -top-4 right-1 w-4 min-[520px]:hidden" />
             )}
             {!nurKurzfristig && i === 12 && (
-              <IlluWolke aria-hidden="true" className="absolute -top-5 left-1 w-9 min-[520px]:hidden" />
+              <IlluGWolke aria-hidden="true" className="absolute -top-5 left-1 w-9 min-[520px]:hidden" />
             )}
             <a
               href="#anfrage"
@@ -96,12 +119,15 @@ export function Leistungsraster() {
               </span>
             </a>
           </li>
+          </Fragment>
         ))}
         {/* Die zwei leeren Rasterplätze der letzten Reihe gehören der
-            gezeichneten Welt: Werkzeug ruht im Negativraum, nie in einer Karte */}
+            gezeichneten Welt: zwei Gewerke-Szenen im Negativraum (Schlüsseldienst
+            und Rohrreinigung — beide aus den 13 Leistungen), nie in einer Karte */}
         {!nurKurzfristig && (
-          <li role="presentation" aria-hidden="true" className="flex items-end justify-center pb-2 lg:col-span-2">
-            <IlluWerkzeugRuhe className="w-64 max-w-full lg:w-[22rem]" />
+          <li role="presentation" aria-hidden="true" className="hidden items-end justify-center gap-8 pb-2 min-[520px]:flex lg:col-span-2">
+            <IlluGSzeneTuerschloss className="w-52 max-w-full" />
+            <IlluGSzeneRohrreinigung className="hidden w-64 max-w-full lg:block" />
           </li>
         )}
       </ul>

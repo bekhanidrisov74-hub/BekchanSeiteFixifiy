@@ -505,10 +505,73 @@ Hydration-Warnung) · seriositaet/overflow/a11y ALLE GRÜN · **Lighthouse mobil
 **Zähler: 15 neue Generierungen (14 Stapel B + 1 Dächer-Nachlauf), 0 Videos.
 Gesamt jetzt 25 Bilder. Credits: 1904,59 → Stand nach Lauf siehe Bericht.**
 
-**Nächster Schritt (nach Auswahl):** Runde 4 — Zerlege-Manifest für die
-gewählten Motive erweitern, alle Sektionen umstellen, nachgezeichnete Figuren
-aus illustrationen.tsx entfernen, volle Prüfliste + Ohne-JS/Reduced-Motion-
-Handprüfung.
+**Runde 4 — Verteilung (2026-08-20, FERTIG; Auswahl „Vorschlag passt"):**
+
+*Gewerke-Bildprüfung (Auftraggeber-Vorgabe, da kein Skript Bildinhalte prüft):*
+alle 25 Motive einzeln gegen die 13 Leistungen und die Verbotsliste (Glaser,
+Metalltechniker, Sicherheitstechniker, Tischler, Dachdecker, Spengler)
+geprüft, B4–B7/B12/A5 zusätzlich in Vollgröße gerendert
+(r4-gewerkecheck-*.png). **Kein Motiv aussortiert.** Begründete Grenzfälle:
+B4 zeigt Schlüsselloch-Beschlag + Schlüssel (Schlüsseldienst, kein
+Keypad/keine Schließanlage) · B12-Spiegel ist Bad-Einrichtung überm
+Waschbecken, niemand verglast · A5-Fenster/Tor/Stiegengeländer sind Orte ohne
+arbeitende Figur (Architektur-Regel des Auftraggebers; A5 ohnehin nicht
+verteilt) · Hammer/Zollstock in A1 sind Allerweltswerkzeug, kein
+Tischler-Kontext · auf keiner Dächerlinie arbeitet jemand.
+
+*Aufbereitung erweitert:* Manifest auf 25 Assets (Splits per Cluster-Analyse
++ Koordinatennetz); `loecher` = echte Transparenz per evenodd-Zusammenführung,
+NUR wenn die Aussparung vollständig in einem Ein-Subpfad-Tintenpfad liegt
+(Schlüsselreide, Schlüsselloch, Gauben-Fenster der Dächerlinie); alle übrigen
+Aussparungen bleiben deckend auf var(--illu-papier) (Körper, Geräteflächen —
+dort ist die Deckung gewollt). B9 NICHT aufbereitet: Figur+Paneel sind EIN
+zusammenhängender Subpfad, nicht trennbar (bleibt Repertoire).
+
+*Verteilung:* Kopf/Notfall-Leiste (G-Tropfen/Funke/Hörer) · Vertrauensband
+(B2-FigurTelefon ×2) · Raster (A6-FigurKoffer am Kopf; B4+B7-Szenen in den
+zwei Leerplätzen; mobil B5+B6 als Fluss-Elemente + 4 kleine Taktzeichen) ·
+Ablauf (B3-Wanderfigur, G-Wolken) · Qualität (A9-FigurCheckliste ×2) ·
+Richtpreise (B8 auf Tabellenkante, B11-Waschmaschine/B12-Hahn an den
+Tabellenrändern ab 1360px, B10 gespiegelt neben dem CTA, G-Uhr/Tropfen/
+Schraubenkopf im Rechtstext) · FAQ (B2 an beiden CTAs, G-Wolken) ·
+Kontakt/Footer (Dächerlinie ×2, A6-FigurWinkend ×2, B14-Kuvert, G-Zeichen) ·
+Impressum (A8-Klemmbrett) · Datenschutz (A2-SchlossSchlüssel ×2). ALLE
+nachgezeichneten stroke-Assets entfernt — illustrationen.tsx enthält nur noch
+die Tropfen-Loop-Verdrahtung.
+
+*Bewusste Ausnahmen (gemeldet):* (1) Wortmarken-Glyph + Icon-Satz (icons.tsx)
+bleiben handgesetzte UI-Glyphen — bei 16–18px ist die gezeichnete Präzision
+die bessere Zeichnung, und der Glyph steckt im OG-Bild. (2) Erfolgs-✓ bleibt
+Stroke-Glyph mit Selbstzeichnen (MOTION.md V5). (3) Tropfen-Entscheidung:
+Variante „alle drei auf EINER Zeitleiste" umgesetzt — Folge oben→mitte→unten,
+~1,8 s Pause; an Frames geprüft, liest sich als Tropffolge, nichts wirkt
+hängengeblieben. Ohne JS/reduced-motion stehen alle drei gezeichnet da.
+
+*Gewicht/Performance (mobil war zwischenzeitlich 92):* Mehrfach-Instanzen
+(Dächerlinie ×3, Siphon ×2, FigurTelefon/Winkend/Checkliste/Gehend ×2,
+Schloss ×2) als <symbol>-Def einmal je Seite + <use>-Instanzen mit eigenem
+Aufdeck-Clip · SVGO floatPrecision 0 durchgehend (1 Einheit < 0,5 px am
+Zielort) · Pfadlisten per dangerouslySetInnerHTML (keine React-Fiber je
+<path>, Hydration überspringt die Zeichnungen; TBT 253→198 ms) · Aufdeck-Setup
+ohne BBox-Reads (svgOrigin aus Rect-Attributen statt gsap-Origin-Messung —
+beseitigte die Forced-Reflow-Kaskade über ~50 Deckel). HTML: / 168 KB (vorher
+zwischenzeitlich 341), Rechtsseiten ~41 KB.
+**Gelernte Falle:** <symbol> etabliert IMMER einen eigenen Viewport (100 % ab
+0,0) und clippt Koordinaten jenseits davon — bei unseren unverschobenen
+viewBox-Ursprüngen schnitt das Zeichnungen hart ab (Siphon rechts, Dächerlinie
+fast ganz). Fix: `symbol { overflow: visible }` in index.css; aufgefallen nur
+in der Bild-Sichtprüfung, kein Zählskript sieht Pixel.
+
+*Endstand Prüfungen:* seriositaet · a11ytest · overflowtest · formtest ·
+reibungstest · phonetest · faqtest · erstblick · ctatest · routestest ·
+hydrationtest ALLE GRÜN · _seccmp wie bei Abnahme (MISS nur für
+Prototyp-Selektoren, Vergleichshelfer ohne Soll) · **Lighthouse mobil
+95/100/100/100 (3 Läufe stabil, LCP ~2,26 s), Desktop 100/100/100/100** ·
+Hand: ohne JS 52+13+14 Illustrationen voll sichtbar (Aufdeck-Deckel überall
+transform none), reduced-motion sofort Endzustand, Tropfen stehen ·
+Screenshots r4-*.png (Gesamtseiten + Sektionen, 1440/375).
+
+**Generierungen Runde 4: 0. Gesamtstand: 25 Bilder, 0 Videos.**
 Lighthouse: Desktop stabil 100/100/100/100; mobil pendelt messbedingt 94–96
 (Median 95, LCP=H1 ~2,2–2,4 s simuliert, CLS 0, TBT-Score 0,92) — echte
 Reserve wäre Code-Splitting der GSAP/React-Hydration, nicht Teil dieser Runde.

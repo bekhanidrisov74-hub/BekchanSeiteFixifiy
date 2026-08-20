@@ -3,8 +3,8 @@ import { TEL_HREF } from '@/data/contact'
 import { Knopf, TextLink } from '@/components/ui/Knopf'
 import { Anfrage } from '@/components/Anfrage'
 import { IconTelefon } from '@/components/icons'
-import { IlluGSiphonMitTropfen } from '@/components/illustrationen'
-import { IlluGDaecherlinie, IlluGTropfen, IlluGWolke } from '@/components/illu-g'
+import { SiphonSzeneDefMitLoop } from '@/components/illustrationen'
+import { IlluGDaecherlinie, IlluGSiphonSzene, IlluGTropfen, IlluGWolke } from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* Hero (CONTENT_SOURCE B.2): links die Ansprache, rechts das Anfrageformular
@@ -84,8 +84,11 @@ export function Hero() {
             als die alte schmale Silhouette — ohne die Luft stünden die
             Trust-Zeilen in den Dachgiebeln */}
         <div className="lg:col-start-1 lg:row-start-2 lg:self-end lg:pb-24">
+          {/* Szenen-Pfade einmal je Seite + Tropfen-Schleife; beide Instanzen
+              darunter referenzieren sie per <use> */}
+          <SiphonSzeneDefMitLoop />
           <div className="hidden lg:block" aria-hidden="true">
-            <IlluGSiphonMitTropfen className="w-[24rem] max-w-full" />
+            <IlluGSiphonSzene className="w-[24rem] max-w-full" />
           </div>
           <ul className="mt-10 grid gap-4 min-[520px]:grid-cols-3 lg:mt-6">
             {TRUST.map(([titel, text]) => (
@@ -96,7 +99,7 @@ export function Hero() {
             ))}
           </ul>
           <div className="mt-8 flex justify-center lg:hidden" aria-hidden="true">
-            <IlluGSiphonMitTropfen className="w-64 max-w-full" />
+            <IlluGSiphonSzene className="w-64 max-w-full" />
           </div>
         </div>
       </div>

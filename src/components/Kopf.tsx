@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { TELEFON, TEL_HREF, EMAIL, MAIL_HREF } from '@/data/contact'
 import { Knopf } from '@/components/ui/Knopf'
 import { IconMenue, IconTelefon, IconWerkzeug, IconX } from '@/components/icons'
-import { IlluFunke, IlluHoererKlingel, IlluTropfen } from '@/components/illustrationen'
+import { IlluGFunke, IlluGHoerer, IlluGTropfen } from '@/components/illu-g'
 
 /* Kopfzeile + Notfall-Leiste als EIN sticky-Block (Entscheidung Prompt 3):
    Die alte Seite hatte beides „dauerhaft sichtbar" übereinander — das bleibt,
@@ -141,9 +141,9 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
         <div data-surface="dark" data-cta-gruppe="notfall" className="band-dunkel relative border-b border-ink">
           {/* Zeichen der Fixify-Welt in den leeren Randzonen der Leiste */}
           <div className="illu-ebene" aria-hidden="true">
-            <IlluTropfen className="absolute top-1/2 left-[6%] hidden w-5 -translate-y-1/2 lg:block" />
-            <IlluTropfen className="absolute top-1/2 left-[11%] hidden w-3.5 -translate-y-1/3 min-[1200px]:block" />
-            <IlluFunke className="absolute top-1/2 right-[5%] hidden w-5 -translate-y-1/2 lg:block" />
+            <IlluGTropfen className="absolute top-1/2 left-[6%] hidden w-4 -translate-y-1/2 lg:block" />
+            <IlluGTropfen className="absolute top-1/2 left-[11%] hidden w-3 -translate-y-1/3 min-[1200px]:block" />
+            <IlluGFunke className="absolute top-1/2 right-[5%] hidden w-4 -translate-y-1/2 lg:block" />
           </div>
           <a
             href={TEL_HREF}
@@ -153,7 +153,7 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
           >
             <span className="wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-1.5 text-center">
               <span className="pille pille-orange py-0.5">Notfall?</span>
-              <IlluHoererKlingel className="h-5 w-7" aria-hidden="true" />
+              <IlluGHoerer className="h-6 w-7" aria-hidden="true" />
               <span className="hidden min-[980px]:inline">
                 Schlüsseldienst · Rohrreinigung · Strom &amp; Heizung — direkt anrufen:
               </span>

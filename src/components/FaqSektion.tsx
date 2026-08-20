@@ -4,7 +4,7 @@ import { TELEFON, TEL_HREF } from '@/data/contact'
 import { Sektion } from '@/components/ui/Sektion'
 import { Knopf } from '@/components/ui/Knopf'
 import { IconTelefon, IconX } from '@/components/icons'
-import { IlluFigurTelefon, IlluWolke } from '@/components/illustrationen'
+import { IlluGFigurTelefon, IlluGWolke } from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* FAQ (CONTENT_SOURCE B.9): 12 Fragen wortwörtlich aus faq.ts, Reihenfolge
@@ -53,8 +53,8 @@ export function FaqSektion() {
       lead="Zwölf Fragen, die uns gestellt werden – geordnet nach dem, was vor einer Anfrage am häufigsten zu klären ist."
       deko={
         <>
-          <IlluWolke className="absolute top-20 right-[12%] hidden w-16 lg:block" />
-          <IlluWolke className="absolute top-40 right-[6%] hidden w-10 lg:block" />
+          <IlluGWolke className="absolute top-20 right-[12%] hidden w-16 lg:block" />
+          <IlluGWolke className="absolute top-40 right-[6%] hidden w-10 lg:block" />
         </>
       }
     >
@@ -97,7 +97,7 @@ export function FaqSektion() {
             </p>
             {/* Die Figur verkörpert die Sektionsaussage: Rufen Sie uns an */}
             <div className="mt-8" aria-hidden="true">
-              <IlluFigurTelefon className="w-28" />
+              <IlluGFigurTelefon className="w-24" />
             </div>
           </div>
         </div>
@@ -156,7 +156,7 @@ export function FaqSektion() {
                 </Knopf>
               </p>
             </div>
-            <IlluFigurTelefon aria-hidden="true" className="hidden w-20 shrink-0 min-[420px]:block" />
+            <IlluGFigurTelefon aria-hidden="true" className="hidden w-16 shrink-0 min-[420px]:block" />
           </div>
         </div>
       </div>

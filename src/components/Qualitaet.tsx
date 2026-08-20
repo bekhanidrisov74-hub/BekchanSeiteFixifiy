@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { Sektion } from '@/components/ui/Sektion'
 import { Karte } from '@/components/ui/Karte'
 import { Knopf } from '@/components/ui/Knopf'
-import { IlluFigurCheckliste, IlluFunke, IlluSchraubenkopf } from '@/components/illustrationen'
+import { IlluGFigurCheckliste, IlluGFigurChecklisteDef, IlluGFunke, IlluGSchraubenkopf } from '@/components/illu-g'
 import { ladeMotion, useSektionMotion } from '@/lib/motion'
 
 /* Qualität (CONTENT_SOURCE B.7): Belegliste (8), Prüfkasten, Kennzahl-Kachel.
@@ -50,17 +50,18 @@ export function Qualitaet() {
       deko={
         <>
           {/* Die Figur hakt ab — die Sektionsaussage „geprüft" gezeichnet */}
-          <IlluFigurCheckliste className="absolute top-32 right-[5%] hidden w-44 xl:block" />
-          <IlluFunke className="absolute top-24 right-[22%] hidden w-5 xl:block" />
-          <IlluSchraubenkopf className="absolute top-[52%] left-2 w-5 xl:left-[3%]" />
+          <IlluGFigurCheckliste className="absolute top-28 right-[5%] hidden w-40 xl:block" />
+          <IlluGFunke className="absolute top-24 right-[24%] hidden w-5 xl:block" />
+          <IlluGSchraubenkopf className="absolute top-[52%] left-2 w-5 xl:left-[3%]" />
         </>
       }
     >
+      <IlluGFigurChecklisteDef />
       <div className="grid gap-10 lg:grid-cols-[1fr_minmax(360px,26rem)] lg:gap-16">
         <div>
           {/* Mobil/Tablet arbeitet die Prüf-Figur über der Belegliste */}
           <div className="-mt-4 mb-4 flex justify-end xl:hidden" aria-hidden="true">
-            <IlluFigurCheckliste className="w-36" />
+            <IlluGFigurCheckliste className="w-32" />
           </div>
           <p className="randmarke">Acht Belege</p>
           <ol className="mt-4 grid gap-x-8 min-[520px]:grid-cols-2">
