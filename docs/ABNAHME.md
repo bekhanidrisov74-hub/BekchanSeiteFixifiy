@@ -41,7 +41,9 @@ das alte `main > div.wrap`-Layout) — dokumentierter Dauerzustand, kein Fehler.
 
 - **Ohne JavaScript**, alle drei Routen: alle Textproben je Sektion lesbar,
   nichts unsichtbar, auf `/` 45 Illustrationen sichtbar mit 0 ungezeichneten
-  Strichen, alle 13 Rasterzellen verlinken auf `#anfrage`.
+  Strichen (plus je ~10 auf den Rechtsseiten — die frühere „56"-Zählung in
+  FORTSCHRITT.md war die Summe über alle Routen), alle 13 Rasterzellen
+  verlinken auf `#anfrage`.
 - **prefers-reduced-motion: reduce:** Endzustände sofort, keine Bewegung, die
   Tropfen-Schleife steht.
 - **Tastatur-Volldurchgang:** 70 Fokus-Stopps ohne Falle, Fokusring an jedem
