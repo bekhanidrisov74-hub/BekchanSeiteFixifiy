@@ -1,5 +1,6 @@
 import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
+import { Fussbereich } from '@/components/Fussbereich'
 import { TextLink } from '@/components/ui/Knopf'
 
 /* Platzhalter-Gerüst (A6) — die Abschnitte aus CONTENT_SOURCE Teil D folgen
@@ -23,6 +24,7 @@ export function Datenschutz() {
           <TextLink href="/">Zurück zur Startseite</TextLink>
         </p>
       </main>
+      <Fussbereich praefix="/" />
     </>
   )
 }

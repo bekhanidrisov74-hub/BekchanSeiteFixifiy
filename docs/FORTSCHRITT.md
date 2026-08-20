@@ -242,3 +242,32 @@ gegen Datenfelder; Bestätigung an Auftraggeber im Abschlussbericht).
    primäres Ziel, nie zwei sichtbar.
 3. mark-Hervorhebung in Orange mit Tinten-Text — Lime existiert in der
    Palette nicht mehr (Erwartung im Skript ist die dokumentierte Altlast).
+
+---
+
+## Sektion 9 — Kontakt und Footer · FERTIG (1 Runde)
+
+**Gebaut:** `src/components/Fussbereich.tsx` — Schluss-CTA als dunkles Band
+(`#kontakt-bereich`, Gruppe `kontakt`: „Anfrage starten →" primär,
+„Jetzt anrufen" hell/sekundär, Vertrauenszeile), Footer mit Kontaktspalte
+(Telefon in Displayschrift, [EMAIL-PLATZHALTER] bleibt Platzhalter), drei
+Linkspalten (drei nav-Landmarks mit eigenen Labels), Fußzeile mit
+Logo-Anker, Claim, © 2026, „Sicher · Transparent · Österreichweit".
+Auf allen drei Seiten eingebunden (Rechtsseiten praefix="/").
+
+**Prüfungen grün (Runde 1):** build · `_seriositaet` · `_routestest` — alle
+Verlinkungs-/Struktur-Checks OK, 0 SKIPs (die 15 verbleibenden FAILs sind
+ausschließlich die Rechtsseiten-Platzhaltertexte → Prompt 10) · `_a11ytest`
+(nur Gold-Altlast) · `_overflowtest` · `_ctatest` KOMPLETT grün, 0 SKIPs.
+
+**Screenshots:** docs/fortschritt/p9-kontakt-*.png, p9-footer-*.png.
+
+**Entscheidungen:**
+1. Jahreszahl fest „© 2026" belassen (CONTENT_SOURCE wortwörtlich + 
+   deterministisches Prerender ohne Systemdatum) — [PRÜFEN]-Vermerk bleibt
+   für den Auftraggeber im Bericht (nicht versehentlich veralten lassen).
+2. [PRÜFEN] „Über Fixify" (führt auf #start, es gibt keine Über-uns-Sektion)
+   und „Notdienst" (verspricht mehr als die FAQ-Antwort) wortwörtlich
+   übernommen — Umbenennung ist Auftraggeber-Entscheidung.
+3. Footer-Spalten als drei getrennte nav-Landmarks mit unterscheidenden
+   aria-Labels (technisches Beiwerk, kein Inhalt).
