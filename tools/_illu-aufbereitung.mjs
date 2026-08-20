@@ -66,18 +66,22 @@ const AUFTRAEGE = [
   { name: 'Hoerer', quelle: A3, crop: [1366, 503, 2048, 1006] },
   { name: 'Schluessel', quelle: A3, crop: [683, 503, 1366, 1006], loecher: [[683, 503, 1366, 1006]] },
   {
+    /* Auftraggeber-Entscheidung (Abnahme-Rückmeldung): das ORIGINAL-A4-Blatt
+       in seiner Erstfassung — dunkle Dächer MIT petrolfarbener Ziegel-Textur,
+       offen nach unten. Die Ziegel binden an var(--color-cyan-dark)
+       (gezeichnetes Petrol #06748E ≈ Palette-cyanDark #0B7D88, Zierform-Rolle
+       laut Farbregel 2). Frühere Irrtümer korrigiert: nurGrossFlaeche hatte
+       fälschlich 604 der 605 Ziegel entfernt (es gibt KEINE große Silhouette,
+       nur Einzelziegel), und der slice-Streifen schnitt je nach Viewport
+       die Dächer weg. Jetzt: alle Ziegel, echtes Seitenverhältnis. */
     name: 'Daecherlinie',
     quelle: join(V1, 'hf_20260820_080351_5fa7f732-e773-4160-8bc9-35e1a6be99bc.svg'),
-    toneFlaeche: true,
-    nurGrossFlaeche: true,
+    toneFlaeche: 'var(--color-cyan-dark)',
     loecher: [[0, 0, 2048, 1152]], // Fensteröffnungen der Gauben
-    attrs: { preserveAspectRatio: 'xMidYMax slice' },
-    // steht bis zu 3× auf einer Seite (28 KB!) — Pfade einmal je Seite als
+    // steht bis zu 3× auf einer Seite — Pfade einmal je Seite als
     // <symbol>, Instanzen referenzieren per <use> und clippen selbst
     alsSymbol: true,
   },
-  /* B15 (flache Skyline-Variante) bewusst NICHT im Bundle: A4 ohne
-     Ziegel-Textur (nurGrossFlaeche) ist die feinere Zeichnung bei 30 KB. */
   {
     name: 'SchlossSchluessel',
     quelle: join(V1, 'hf_20260820_080351_1be60382-a49a-4d7a-b217-15da1551c416.svg'),
@@ -142,7 +146,10 @@ function token(fill, toneFlaeche) {
   const rgb = fill.match(/\d+/g).map(Number)
   if (toneFlaeche) {
     const summe = rgb[0] + rgb[1] + rgb[2]
-    if (summe > 150 && summe < 460 && rgb[2] > rgb[0]) return 'var(--illu-flaeche)'
+    // toneFlaeche als String = Ziel-Token für die Tonfamilie (z. B. Ziegel
+    // -> cyanDark); true = klassische Tonfläche
+    if (summe > 150 && summe < 460 && rgb[2] > rgb[0])
+      return typeof toneFlaeche === 'string' ? toneFlaeche : 'var(--illu-flaeche)'
   }
   const naechste = [
     ['currentColor', dist(rgb, INK)],

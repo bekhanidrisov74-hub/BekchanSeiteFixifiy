@@ -578,3 +578,34 @@ Reserve wäre Code-Splitting der GSAP/React-Hydration, nicht Teil dieser Runde.
 Ohne JS: 56 Illustrationen sichtbar, 0 ungezeichnete Striche. Reduced motion:
 alles sofort, nichts läuft; Tropfen-Schleife pausiert außerhalb des Sichtfelds.
 **Generierungen: 10 Bilder, 0 Videos** (Guthaben nach Lauf: ~1930 Credits).
+
+# Nachbesserung Dächerlinie (2026-08-20, Auftraggeber-Rückmeldung)
+
+**Befund des Auftraggebers (am Live-Stand, breiter Bildschirm):** Die
+Dächerlinie zeigte nur „verkehrte" Mauerbrocken; die schöne Zeichnung fehlte.
+Zwei Ursachen, beide bestätigt: (1) Der feste Streifen (h-20…h-28) mit
+`xMidYMax slice` zeigte je nach VIEWPORTBREITE einen anderen Ausschnitt — bei
+1440 zufällig die Dächer (so sahen die Abnahme-Screenshots aus), auf breiten
+Bildschirmen nur noch die untere Zone. (2) `nurGrossFlaeche` beruhte auf
+einem Irrtum: A4 hat KEINE große Silhouette — die 605 Teal-Pfade sind
+lauter Einzelziegel (größter 630 E²); der Filter behielt einen Ziegel und
+löschte 604. Die „Dachtextur", die Runde 1 zur Tonfläche machen wollte,
+IST die Zeichnung.
+
+**Fix (Wahl des Auftraggebers: Original-A4 mit Ziegeln):**
+- Aufbereitung: alle Ziegel bleiben; Teal-Familie → `var(--color-cyan-dark)`
+  (gezeichnetes Petrol #06748E ≈ cyanDark #0B7D88; Zierform nach Farbregel 2);
+  toneFlaeche kann jetzt ein Ziel-Token sein. 35,3 KB als Symbol einmal je Seite.
+- Einbau im ECHTEN Seitenverhältnis als endliches Panorama mit gezeichneten
+  Enden (kein preserveAspectRatio/slice mehr): Hero-Kante max-w-[75rem],
+  Fussbereich-Kopf max-w-[64rem], Bandfuß max-w-[56rem] zentriert; Traufen
+  sitzen mit -mb-1 auf der Bandkante. Auf dem Dunkelband: weiße Linien +
+  Petrol-Ziegel, Gauben-Fenster als echte Löcher zeigen den Bandverlauf.
+- B15 bleibt unverbaut im Repertoire.
+
+**Geprüft:** seriositaet/overflow/a11y ALLE GRÜN · ohne JS 52 Illustrationen
+sichtbar, reduced-motion Endzustand · Screenshots r5-hero-kante-{1920,1440,375},
+r5-bandfuss-{1920,1440,375} (1920 ausdrücklich — die Breite, auf der der
+Fehler auffiel) · **Lighthouse mobil 95/100/100/100 (3 Läufe), Desktop
+100/100/100/100.** Merkregel: Screenshots künftig auch ≥1920 — feste
+Streifen mit slice sind viewportabhängig und bei nur einer Messbreite blind.

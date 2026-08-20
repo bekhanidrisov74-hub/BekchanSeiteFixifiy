@@ -45,20 +45,21 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
           Instanzen (Hero-Kante, hier, Bandfuß) referenzieren sie per <use> */}
       <IlluGDaecherlinieDef />
       <IlluGFigurWinkendDef />
-      {/* Der gezeichnete Übergang: die Dächerlinie steht auf der Kante zum
-          dunklen Band — auf allen drei Seiten */}
-      <div aria-hidden="true" className="-mb-px">
-        <IlluGDaecherlinie className="block h-20 w-full sm:h-24" />
+      {/* Der gezeichnete Übergang: die Dächerlinie sitzt mit ihren Traufen
+          auf der Kante zum dunklen Band — auf allen drei Seiten, im echten
+          Seitenverhältnis */}
+      <div aria-hidden="true" className="-mb-1">
+        <IlluGDaecherlinie className="mx-auto block w-full max-w-[64rem]" />
       </div>
       {/* Schluss-CTA — dunkles Band als plakatige Schlussklammer */}
       <section id="kontakt-bereich" ref={scope} className="band-dunkel sektion relative pb-24 lg:pb-32" data-surface="dark">
         <div className="illu-ebene" aria-hidden="true">
           <IlluGWolke className="absolute top-16 right-[10%] hidden w-14 lg:block" />
           <IlluGFunke className="absolute top-40 right-[24%] hidden w-5 xl:block" />
-          {/* Der Schlusshorizont: die Dächerlinie steht als hellere Bandstufe
-              auf der Unterkante des Dunkelbands (Flächenwechsel zum Footer),
-              die Figur steht darauf und grüßt: erledigt. */}
-          <IlluGDaecherlinie className="absolute right-0 bottom-0 left-0 h-16 w-full sm:h-20" />
+          {/* Der Schlusshorizont: die weiße Dächerlinie sitzt auf der
+              Unterkante des Dunkelbands (Flächenwechsel zum Footer),
+              die Figur steht daneben und grüßt: erledigt. */}
+          <IlluGDaecherlinie className="absolute bottom-0 left-1/2 w-full max-w-[56rem] -translate-x-1/2" />
           <IlluGFigurWinkend className="absolute right-[6%] bottom-2 hidden w-28 lg:block" />
           <IlluGFigurWinkend className="absolute right-3 bottom-1 w-20 lg:hidden" />
         </div>

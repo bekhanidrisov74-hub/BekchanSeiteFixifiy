@@ -104,10 +104,13 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Der gezeichnete Übergang: Wiener Dächerlinie läuft unter der
-          Formularkarte durch auf die Kante zur dunklen Vertrauensleiste */}
-      <div aria-hidden="true" className="relative mt-10 lg:-mt-6">
-        <IlluGDaecherlinie className="block h-20 w-full sm:h-24 lg:h-28" />
+      {/* Der gezeichnete Übergang: die Wiener Dächerlinie sitzt mit ihren
+          Traufen auf der Kante zur dunklen Vertrauensleiste. Echtes
+          Seitenverhältnis (endliches Panorama mit gezeichneten Enden) —
+          ein fester Streifen mit slice-Beschnitt zeigte je nach
+          Viewportbreite einen anderen Ausschnitt. */}
+      <div aria-hidden="true" className="relative mt-8 -mb-1 lg:-mt-16">
+        <IlluGDaecherlinie className="mx-auto block w-full max-w-[75rem]" />
       </div>
     </section>
   )
