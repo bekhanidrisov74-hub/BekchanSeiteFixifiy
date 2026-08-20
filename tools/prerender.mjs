@@ -26,14 +26,6 @@ const ROUTES = [
     description: 'Wie Fixify personenbezogene Daten verarbeitet.',
     noindex: true,
   },
-  /* TODO-STYLEGUIDE: temporäre Bauteil-Schau, vor dem Livegang samt Route entfernen. */
-  {
-    path: '/styleguide',
-    out: 'styleguide/index.html',
-    title: 'Styleguide – Fixify (intern)',
-    description: 'Interne Bauteil-Schau des Fixify-Designsystems.',
-    noindex: true,
-  },
 ]
 
 /* TODO-OG-DOMAIN: Solange keine eigene Domain feststeht, kommt der Ursprung aus der

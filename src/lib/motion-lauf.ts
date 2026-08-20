@@ -56,20 +56,6 @@ export function starteSektionMotion(el: HTMLElement) {
   return () => ctx.revert()
 }
 
-/** Einstands-Reveal ohne ScrollTrigger (Styleguide-Kopf). */
-export function starteReveal(el: HTMLElement) {
-  const ctx = gsap.context(() => {
-    const mm = gsap.matchMedia()
-    mm.add(OHNE_REDUKTION, () => {
-      const ziele = el.querySelectorAll('[data-reveal]')
-      if (!ziele.length) return
-      gsap.set(ziele, { opacity: 0, y: 24 })
-      gsap.to(ziele, { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', stagger: 0.08, delay: 0.1 })
-    })
-  })
-  return () => ctx.revert()
-}
-
 /** V5: die 8×-Kennzahl zählt einmal hoch (Markup steht statisch auf 8×). */
 export function starteZaehler(el: HTMLElement) {
   const ctx = gsap.context(() => {

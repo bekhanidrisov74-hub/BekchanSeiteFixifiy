@@ -1,16 +1,13 @@
 import { Home } from '@/pages/Home'
 import { Impressum } from '@/pages/Impressum'
 import { Datenschutz } from '@/pages/Datenschutz'
-import { Styleguide } from '@/pages/Styleguide'
 
 /* Schlanker Router: statisch vorgerenderte Dokumente, Navigation über normale Links.
-   Kein History-Handling nötig — jede Route ist eine echte HTML-Datei.
-   TODO-STYLEGUIDE: Route vor dem Livegang entfernen. */
+   Kein History-Handling nötig — jede Route ist eine echte HTML-Datei. */
 export const ROUTES = {
   '/': Home,
   '/impressum': Impressum,
   '/datenschutz': Datenschutz,
-  '/styleguide': Styleguide,
 } as const
 
 /** '/Impressum/' → '/impressum'; unbekannte Pfade fallen auf die Startseite zurück

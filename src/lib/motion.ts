@@ -51,8 +51,3 @@ function nutzeMotion<T extends HTMLElement>(starte: (m: MotionModul, el: T) => (
 export function useSektionMotion<T extends HTMLElement>() {
   return nutzeMotion<T>((m, el) => m.starteSektionMotion(el))
 }
-
-/** Einstands-Reveal ohne Scroll-Bindung (Styleguide). */
-export function useReveal<T extends HTMLElement>() {
-  return nutzeMotion<T>((m, el) => m.starteReveal(el))
-}

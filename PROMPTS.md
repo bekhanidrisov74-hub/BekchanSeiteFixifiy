@@ -1371,19 +1371,32 @@ Lies zuerst CLAUDE.md und CONTENT_SOURCE.md komplett.
    - Alle Ankersprünge landen unter der Kopfzeile korrekt, nicht verdeckt.
    - Lighthouse mobil UND Desktop, alle vier Kategorien mindestens 95.
 
-4. Zwei Dinge, die während des Baus bewusst offen waren und JETZT geschlossen sein
-   müssen:
-   - tools/OFFEN.md muss leer sein. Kein Prüfskript darf noch übersprungene
-     Prüfungen melden — der Skip-Zähler jedes Skripts steht auf 0. Während des Baus
-     durften Prüfungen für noch nicht gebaute Sektionen übersprungen werden; jetzt
-     nicht mehr.
-   - og-fixify.png muss in public/ liegen und zur neuen Bildsprache passen. Das
-     alte Bild wurde bewusst nicht übernommen. Fehlt die Datei, zeigt der
-     og:image-Verweis in index.html auf eine 404 und jede Vorschau beim Teilen
-     ist kaputt. Entweder Bild erzeugen oder den Verweis entfernen — aber nicht
-     beides offen lassen.
+4. Baustellen-Reste, die JETZT verschwinden müssen:
+   - tools/OFFEN.md muss leer sein, Skip-Zähler überall 0. (Erledigt gemeldet —
+     bestätige es.)
+   - og-fixify.png liegt in public/ und der og:image-Verweis zeigt darauf.
+     (Erledigt gemeldet — bestätige, dass die Datei im BUILD landet, nicht nur
+     im Quellordner.)
+   - Die Route /styleguide war ausdrücklich temporär. Entferne sie jetzt: Route,
+     Komponente, Verlinkungen. Sie war nie für Besucher gedacht, und noindex ist
+     kein Ersatz für Nichtvorhandensein. Prüfe danach, dass der Build sie nicht
+     mehr ausliefert.
+   - Prüf die Konsistenz von robots.txt und den Auslieferungs-Headern. In der alten
+     Konfiguration stand X-Robots-Tag: noindex auf ALLEN Seiten, während robots.txt
+     "Allow: /" sagt. Für eine Vorschau ist das richtig, für den Livegang falsch.
+     Sag mir, was aktuell gilt, und ändere nichts eigenmächtig — der Zeitpunkt der
+     Freischaltung ist meine Entscheidung.
 
-5. Restliste
+5. Prüf die drei Bewegungsmodi noch einmal am fertigen Build, weil GSAP jetzt
+   nachgeladen wird und nicht mehr im Erstbündel steckt:
+   - mit Bewegung: alle Selbstzeichnungen und Reveals laufen
+   - ohne JavaScript: alle 56 Illustrationen sofort sichtbar, kein ungezeichneter
+     Strich, kein unsichtbarer Text
+   - prefers-reduced-motion: alles sofort im Endzustand, die eine Schleife steht
+   Besonders der Erfolgszustand des Formulars: Er darf auch dann sauber erscheinen,
+   wenn abgesendet wird, BEVOR der Bewegungs-Chunk geladen ist.
+
+6. Restliste
    Schreib nach docs/ABNAHME.md, was NICHT grün ist, mit Begründung und
    Aufwandsschätzung. Ehrlich. Ein gemeldeter Restpunkt ist besser als ein
    stillschweigend übergangener.
