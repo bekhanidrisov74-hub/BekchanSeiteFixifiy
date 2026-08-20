@@ -123,10 +123,18 @@
        passt also einzeilig ins 1200er-Raster.
      · heading-lg fest (56px) reißt bei 375 („Haushaltsgeräte-" = 351px in 341)
        → für Zeilen mit langen Komposita unter 390px die fluide Variante nehmen. */
+  /* Zeilenhöhe der mehrzeilfähigen Displaystufen: 1.08 statt der 0.8er-Stufe
+     des Referenzsystems. GEMESSEN (Canvas, echte Antonio-Metriken): Punkte
+     der Versal-Umlaute Ä/Ö/Ü ragen auf 1,05 em (Versalhöhe 0,86), Unterlängen
+     0,14 em — die realen Zeilenpaare der Seite („Nachvollziehbar." über
+     „Ohne Überraschungen.", „Ansprechpartner." über „Für …") brauchen bis
+     1,06 em, sonst berührt sich die Tinte. 0,8 funktioniert nur für englische
+     Zeilen ohne Oberzeichen. Einzeilige Stufen (display-xl fürs 8×) bleiben
+     eng. Prüfung: tools/_typotest.mjs. */
   --text-display-fluid: clamp(2.5rem, 0.94rem + 6.67vw, 5.375rem); /* 40 → 86 */
-  --text-display-fluid--line-height: 0.82;
+  --text-display-fluid--line-height: 1.08;
   --text-h1-fluid: clamp(2.75rem, 0.65rem + 8.96vw, 6.875rem); /* 44 → 110 */
-  --text-h1-fluid--line-height: 0.85;
+  --text-h1-fluid--line-height: 1.08;
   --text-heading-lg-fluid: clamp(2.75rem, 2rem + 3.2vw, 3.5rem); /* 44 → 56 */
   --text-heading-lg-fluid--line-height: 1.1;
 

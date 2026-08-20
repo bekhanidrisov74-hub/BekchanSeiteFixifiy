@@ -268,6 +268,7 @@ node tools/_formtest.mjs
 node tools/_reibungstest.mjs
 node tools/_phonetest.mjs
 node tools/_faqtest.mjs
+node tools/_typotest.mjs
 node tools/_erstblick.mjs
 node tools/_ctatest.mjs
 node tools/_routestest.mjs

@@ -1008,6 +1008,7 @@ liegt, ob mehrere gleichzeitig offen sein dürfen, Typografie der Antworten.
 
 === Prüfen ===
 node tools/_faqtest.mjs
+node tools/_typotest.mjs
 node tools/_a11ytest.mjs
 node tools/_seriositaet.mjs
 Zusätzlich: Wortlaut gegen src/data/faq.ts zeichengenau vergleichen und mir
@@ -1353,6 +1354,7 @@ Lies zuerst CLAUDE.md und CONTENT_SOURCE.md komplett.
    node tools/_reibungstest.mjs
    node tools/_phonetest.mjs
    node tools/_faqtest.mjs
+   node tools/_typotest.mjs
    node tools/_erstblick.mjs
    node tools/_ctatest.mjs
    node tools/_routestest.mjs
