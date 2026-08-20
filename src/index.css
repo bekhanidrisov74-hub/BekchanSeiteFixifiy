@@ -161,6 +161,13 @@
     background: var(--color-ink);
     color: var(--color-snow);
   }
+  /* Suchtreffer-Hervorhebung (FAQ): Orange-Fläche mit Tinte, 4,85:1 (AA) */
+  mark {
+    background: var(--color-orange);
+    color: var(--color-ink);
+    border-radius: 0.25rem;
+    padding-inline: 0.1em;
+  }
 
   /* FOKUS ZUERST: sichtbarer Ring auf ALLEM Interaktiven, nie outline:none.
      3px Tinte mit 2px Abstand (13,6:1 auf Papier); auf dunklen Bändern Cyan

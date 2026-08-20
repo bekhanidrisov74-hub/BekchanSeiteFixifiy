@@ -212,3 +212,33 @@ p7-rechtstext-{1440,719,375}.png.
    gekapselt, damit sie nicht in den Tabellenmodus durchstechen.
 2. Rechtstext-Überschrift als h3 (die Sektion hat ihr h2 aus dem Sektionskopf),
    40px Displayschrift nach DESIGNRICHTUNG §2.
+
+---
+
+## Sektion 8 — FAQ · FERTIG (2 Runden)
+
+**Gebaut:** `src/components/FaqSektion.tsx` — Zweispalter ab lg (links Suche
+sticky + Abschluss-CTA, rechts 12 Aufklapper), Suche über Fragen UND
+Antworten (case-insensitiv), Treffer als `<mark>` (Orange auf Tinte, 4,85:1),
+erste Treffer-Frage öffnet automatisch, höchstens eine offen (kontrollierte
+details mit onToggle-Sync), Leerzustand + ×-Reset (44×44), Zähler aria-live.
+`faq-pro.tsx`-Marke von `<span>` auf `<i data-marke>` (Prüferwartung).
+
+**Prüfungen grün (Runde 2):** build · `_faqtest` 27/28 — einziger FAIL ist die
+dokumentierte Lime-Altlast („Hervorhebung in Lime"; neue Palette hat kein
+Lime, mark ist Orange) · `_seriositaet` · `_a11ytest` (nur Gold-Altlast) ·
+`_overflowtest` · Wortlaut-Abgleich: **alle 12 Fragen + Antworten
+zeichengenau identisch mit faq.ts** (automatisiert verglichen, textContent
+gegen Datenfelder; Bestätigung an Auftraggeber im Abschlussbericht).
+
+**Runde-2-Fix:** Überlauf @320 — „Kostenvoranschlag" in der 20px-Summary →
+`[hyphens:auto] [overflow-wrap:anywhere] min-w-0` am Fragetext.
+
+**Entscheidungen:**
+1. Kein Öffnungs-Tween (plakathaft, reduced-motion-Parität geschenkt) —
+   natives details-Verhalten, Exklusivität über React-State.
+2. Abschluss-CTA („Rufen Sie uns an") doppelt: Desktop links unter der Suche
+   (Gruppe `faq`), mobil unter der Liste (Gruppe `faq-mobil`) — je genau ein
+   primäres Ziel, nie zwei sichtbar.
+3. mark-Hervorhebung in Orange mit Tinten-Text — Lime existiert in der
+   Palette nicht mehr (Erwartung im Skript ist die dokumentierte Altlast).

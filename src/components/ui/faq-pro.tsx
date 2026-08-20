@@ -24,7 +24,7 @@ export function Aufklapper({
     <details className={cn('aufklapper', className)} open={offen}>
       <summary>
         <span>{item.question}</span>
-        <span data-marke aria-hidden="true" />
+        <i data-marke aria-hidden="true" />
       </summary>
       <div>
         <p className="max-w-[62ch]">{item.answer}</p>
