@@ -609,3 +609,49 @@ r5-bandfuss-{1920,1440,375} (1920 ausdrücklich — die Breite, auf der der
 Fehler auffiel) · **Lighthouse mobil 95/100/100/100 (3 Läufe), Desktop
 100/100/100/100.** Merkregel: Screenshots künftig auch ≥1920 — feste
 Streifen mit slice sind viewportabhängig und bei nur einer Messbreite blind.
+
+# Vollverteilung der Bibliothek + Typo-Fix (2026-08-20, Auftraggeber-Auftrag)
+
+**Teil 1 — Typo:** Displayzeilen kollidierten vertikal (Versal-Umlaut-Punkte
+bei Antonio auf 1,05 em, gemessen; 0,8er-Zeilenhöhe des Referenzsystems trägt
+keine deutschen Zeilen). Fix: display-fluid/h1-fluid auf 1,08; einzeilige
+Stufen (8×, Ziffern) bleiben eng. NEU tools/_typotest.mjs (zerlegt gerenderte
+Zeilen, misst Tinten-Extents, prüft jedes Zeilenpaar; Gegenprobe fängt den
+Altzustand) — in die kanonische Liste aufgenommen (CLAUDE.md + PROMPTS.md).
+
+**Teil 2 — JEDES Motiv auf die Seite:** Bibliothek komplett zerlegt
+(80 Komponenten). Kernstück: die 13 Leistungskarten tragen je ihr Motiv
+(Wanne · Siphon · Schlüssel · Steckdose · Pinsel · Fliese · Parkett · Bohrer
+· Herd · Ventilator · Platine · SAT-Schüssel · Klingelknopf) — Motiv im DOM
+VOR dem Namen (flex-row-reverse), sonst sprengt sein Markup das
+±90-Zeichen-Fenster der Seriositäts-Prüfung (war kurz rot). Dazu: Ablauf-
+Stationen mit den 4 A8-Vignetten · Belegliste 8 Zeichen + Prüfkasten 3 ·
+Werkzeug-/Geräte-/Bad-/Leitungs-Borde auf den Sektionsnähten · FAQ
+(Wählscheibentelefon, Sprechblase, sitzende Pose) · Kontaktband
+(Werkzeugkasten + kniende Figur links) · Rechtsseiten (A5-Altbaumotive je
+Abschnitt, Fuß-Szenen B9/A10, Zahnrad, Sanduhr) · Formular EIN statisches
+Zeichen + [data-buehne-frei] (kein Aufdecken in der Karte). 1 neuer Lauf B16
+(Ventilator/Platine/SAT-Schüssel/Parkett — die vom Auftraggeber benannten
+Karten-Motive, die es nicht gab; alle 4 wörtlich Leistungen aus services.ts).
+Karten-Regel-Aufhebung in MOTION.md dokumentiert.
+
+**Performance-Arc (Grenze 95 hart):** Vollverteilung drückte mobil auf 94 →
+zwei neue Hebel: (1) BÜNDEL-DIÄT: Illu-Strings im PROD-Client nicht mehr im
+JS-Bundle (442→310 KB) — beim Hydrieren stehen sie im Server-HTML und werden
+per ref in eine Map gesichert (src/lib/illu-innen.ts); Remount-Beweis:
+Filter 13→4→13 Motive, alle gefüllt. Dev/SSR führen Strings mit
+(import.meta.env-Ternary, DCE im Client). (2) EIN Aufdeck-Trigger je Sektion
+mit Stagger statt ~90 Einzel-Triggern (192-ms-Task weg). Dazu Hydration-
+Falle gefixt: Fuß-Szenen-div stand IM <p> (React #418 auf Rechtsseiten).
+r4-Check erweitert: verwaiste <use>-Referenzen zählen.
+
+**Endstand:** ALLE 12 Suiten grün (inkl. _typotest) · ohne JS 107/25/25
+Illustrationen sichtbar, 0 verwaiste use, reduced-motion Endzustand ·
+**Lighthouse mobil 96/96/95, Desktop 100/100/100/100.**
+
+**Bewusst NICHT verbaut (Ausnahmenliste an den Auftraggeber):** B15
+(Dächerlinien-Doppelung) · B1-Posen Hörer/gehend/Leiter/präsentierend
+(1:1-Doppelungen der großen Einzelszenen B2/B3/B6/B10) · B14 Hörer-mit-Kabel
+(≈ A3-Hörer, 7× verbaut) · B14 Klingeltableau (≈ A5-Klingelpanel, verbaut).
+
+**Generierungen dieser Runde: 1 (B16). Gesamt: 26 Bilder, 0 Videos.**

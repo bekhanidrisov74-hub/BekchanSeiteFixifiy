@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { TELEFON, TEL_HREF, EMAIL, MAIL_HREF } from '@/data/contact'
 import { Knopf } from '@/components/ui/Knopf'
 import { IconMenue, IconTelefon, IconWerkzeug, IconX } from '@/components/icons'
-import { IlluGFunke, IlluGHoerer, IlluGTropfen } from '@/components/illu-g'
+import { IlluGFlamme, IlluGFunke, IlluGHoerer, IlluGTropfen } from '@/components/illu-g'
 
 /* Kopfzeile + Notfall-Leiste als EIN sticky-Block (Entscheidung Prompt 3):
    Die alte Seite hatte beides „dauerhaft sichtbar" übereinander — das bleibt,
@@ -143,6 +143,7 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
           <div className="illu-ebene" aria-hidden="true">
             <IlluGTropfen className="absolute top-1/2 left-[6%] hidden w-4 -translate-y-1/2 lg:block" />
             <IlluGTropfen className="absolute top-1/2 left-[11%] hidden w-3 -translate-y-1/3 min-[1200px]:block" />
+            <IlluGFlamme className="absolute top-1/2 left-[16%] hidden w-3.5 -translate-y-1/2 min-[1360px]:block" />
             <IlluGFunke className="absolute top-1/2 right-[5%] hidden w-4 -translate-y-1/2 lg:block" />
           </div>
           <a

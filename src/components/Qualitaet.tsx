@@ -2,7 +2,42 @@ import { useEffect, useRef } from 'react'
 import { Sektion } from '@/components/ui/Sektion'
 import { Karte } from '@/components/ui/Karte'
 import { Knopf } from '@/components/ui/Knopf'
-import { IlluGFigurCheckliste, IlluGFigurChecklisteDef, IlluGFunke, IlluGSchraubenkopf } from '@/components/illu-g'
+import {
+  IlluGDunstabzug,
+  IlluGFigurCheckliste,
+  IlluGFigurChecklisteDef,
+  IlluGFunke,
+  IlluGFunkelsterne,
+  IlluGGeschirrspueler,
+  IlluGHaekchen,
+  IlluGHoerer,
+  IlluGKlemmbrettHaken,
+  IlluGKuehlschrank,
+  IlluGSanduhr,
+  IlluGSchildHaken,
+  IlluGSchraubenkopf,
+  IlluGSprechblaseHaken,
+  IlluGUhr,
+  IlluGWasserwaageObjekt,
+  IlluGWerkzeugkreuz,
+} from '@/components/illu-g'
+import type { ComponentType } from 'react'
+
+/* Je Beleg sein Zeichen aus der generierten Bibliothek (dekorativ):
+   Fachkräfte → Werkzeugkreuz · Berechtigung → Klemmbrett · versichert →
+   Schild · Kostenübersicht vorab → Sanduhr · Termintreue → Uhr · Kontrolle →
+   Häkchen · Ansprechperson → Hörer · Unterstützung → Sprechblase mit Haken */
+const BELEG_ZEICHEN: ComponentType<{ className?: string }>[] = [
+  IlluGWerkzeugkreuz,
+  IlluGKlemmbrettHaken,
+  IlluGSchildHaken,
+  IlluGSanduhr,
+  IlluGUhr,
+  IlluGHaekchen,
+  IlluGHoerer,
+  IlluGSprechblaseHaken,
+]
+const PRUEF_ZEICHEN: ComponentType<{ className?: string }>[] = [IlluGKlemmbrettHaken, IlluGHaekchen, IlluGSchildHaken]
 import { ladeMotion, useSektionMotion } from '@/lib/motion'
 
 /* Qualität (CONTENT_SOURCE B.7): Belegliste (8), Prüfkasten, Kennzahl-Kachel.
@@ -53,6 +88,8 @@ export function Qualitaet() {
           <IlluGFigurCheckliste className="absolute top-28 right-[5%] hidden w-40 xl:block" />
           <IlluGFunke className="absolute top-24 right-[24%] hidden w-5 xl:block" />
           <IlluGSchraubenkopf className="absolute top-[52%] left-2 w-5 xl:left-[3%]" />
+          {/* Die Wasserwaage ruht am linken Rand — Werkzeug der Prüfung */}
+          <IlluGWasserwaageObjekt className="absolute bottom-40 left-[1.5%] hidden w-32 min-[1360px]:block" />
         </>
       }
     >
@@ -65,29 +102,37 @@ export function Qualitaet() {
           </div>
           <p className="randmarke">Acht Belege</p>
           <ol className="mt-4 grid gap-x-8 min-[520px]:grid-cols-2">
-            {BELEGE.map((beleg, i) => (
-              <li key={beleg} className="border-ink/25 flex items-baseline gap-4 border-b py-3">
-                <span className="randmarke" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
-                {/* Komposita („Gewerbeberechtigung") dürfen bei 320px trennen,
-                    sonst treibt ihr min-content die Spalte über den Viewport */}
-                <span className="min-w-0 font-bold [hyphens:auto] [overflow-wrap:anywhere]">{beleg}</span>
-              </li>
-            ))}
+            {BELEGE.map((beleg, i) => {
+              const Zeichen = BELEG_ZEICHEN[i]
+              return (
+                <li key={beleg} className="border-ink/25 flex items-center gap-4 border-b py-3">
+                  <span className="randmarke" aria-hidden="true">
+                    {String(i + 1).padStart(2, '0')}
+                  </span>
+                  <Zeichen aria-hidden="true" className="h-6 w-6 shrink-0" />
+                  {/* Komposita („Gewerbeberechtigung") dürfen bei 320px trennen,
+                      sonst treibt ihr min-content die Spalte über den Viewport */}
+                  <span className="min-w-0 font-bold [hyphens:auto] [overflow-wrap:anywhere]">{beleg}</span>
+                </li>
+              )
+            })}
           </ol>
 
           <Karte className="mt-10 p-6 sm:p-8">
             <h3 className="font-display text-heading-sm">Was geprüft wird, bevor jemand für uns tätig wird</h3>
             <ol className="mt-4 grid gap-2">
-              {PRUEFPUNKTE.map((punkt, i) => (
-                <li key={punkt} className="flex items-baseline gap-4">
-                  <span className="randmarke" aria-hidden="true">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <span className="min-w-0 font-bold [hyphens:auto] [overflow-wrap:anywhere]">{punkt}</span>
-                </li>
-              ))}
+              {PRUEFPUNKTE.map((punkt, i) => {
+                const Zeichen = PRUEF_ZEICHEN[i]
+                return (
+                  <li key={punkt} className="flex items-center gap-4">
+                    <span className="randmarke" aria-hidden="true">
+                      {String(i + 1).padStart(2, '0')}
+                    </span>
+                    <Zeichen aria-hidden="true" className="h-5 w-5 shrink-0" />
+                    <span className="min-w-0 font-bold [hyphens:auto] [overflow-wrap:anywhere]">{punkt}</span>
+                  </li>
+                )
+              })}
             </ol>
             <p className="text-caption border-ink/25 mt-5 border-t pt-4">
               Rückmeldungen und Qualitätsstandards werden laufend berücksichtigt.
@@ -99,8 +144,10 @@ export function Qualitaet() {
         <div
           data-surface="dark"
           data-cta-gruppe="qualitaet"
-          className="band-dunkel rounded-karte border border-ink shadow-versatz flex flex-col justify-between p-8 sm:p-10"
+          className="band-dunkel rounded-karte border border-ink shadow-versatz relative flex flex-col justify-between overflow-hidden p-8 sm:p-10"
         >
+          {/* Funkeln zur Kennzahl — weiß auf dem Dunkelband */}
+          <IlluGFunkelsterne aria-hidden="true" className="absolute top-8 right-8 w-12" />
           <p>
             <span ref={zahlRef} className="font-display block text-[clamp(6rem,14vw,11.25rem)] leading-[0.8]">
               8×
@@ -121,6 +168,14 @@ export function Qualitaet() {
             </p>
           </div>
         </div>
+      </div>
+
+      {/* Gerätebord auf der Naht zu den Richtpreisen: die Küchen-Objekte des
+          Haushaltsgeräte-Blatts ruhen in einer Reihe im Negativraum */}
+      <div role="presentation" aria-hidden="true" className="mt-16 flex items-end justify-center gap-x-10">
+        <IlluGGeschirrspueler className="h-14 w-auto" />
+        <IlluGKuehlschrank className="h-16 w-auto" />
+        <IlluGDunstabzug className="hidden h-12 w-auto min-[520px]:block" />
       </div>
     </Sektion>
   )

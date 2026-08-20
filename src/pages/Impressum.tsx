@@ -2,7 +2,16 @@ import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
 import { Fussbereich } from '@/components/Fussbereich'
 import { Feldzeile, Hinweis, PlatzhalterBalken, RechtsAbschnitt, ZurueckLink } from '@/components/Rechtsseite'
-import { IlluGKlemmbrettHaken } from '@/components/illu-g'
+import {
+  IlluGAltbauTor,
+  IlluGFigurSitztKarte,
+  IlluGHaengelampe,
+  IlluGKastenfenster,
+  IlluGKlemmbrettHaken,
+  IlluGKuvert,
+  IlluGSchildHaken,
+  IlluGStiegengelaender,
+} from '@/components/illu-g'
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 
 /* Impressum (CONTENT_SOURCE Teil C) — Gerüst ohne Rechtstext, noindex.
@@ -32,20 +41,20 @@ export function Impressum() {
         </header>
 
         <div className="mt-12 grid gap-10">
-          <RechtsAbschnitt nr="01" titel="Medieninhaber und Diensteanbieter">
+          <RechtsAbschnitt nr="01" titel="Medieninhaber und Diensteanbieter" zeichen={IlluGAltbauTor}>
             <dl className="grid gap-3">
               <Feldzeile label="Firmenwortlaut">[FIRMENWORTLAUT]</Feldzeile>
               <Feldzeile label="Rechtsform">[RECHTSFORM]</Feldzeile>
             </dl>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="02" titel="Anschrift">
+          <RechtsAbschnitt nr="02" titel="Anschrift" zeichen={IlluGKastenfenster}>
             <dl className="grid gap-3">
               <Feldzeile label="Sitz">[ADRESSE]</Feldzeile>
             </dl>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="03" titel="Kontakt">
+          <RechtsAbschnitt nr="03" titel="Kontakt" zeichen={IlluGKuvert}>
             <dl className="grid gap-3">
               <Feldzeile label="Telefon">
                 <a href={TEL_HREF} className="inline-flex min-h-11 items-center underline underline-offset-4">
@@ -64,19 +73,19 @@ export function Impressum() {
             </Hinweis>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="04" titel="Register und Gewerbeberechtigung">
+          <RechtsAbschnitt nr="04" titel="Register und Gewerbeberechtigung" zeichen={IlluGKlemmbrettHaken}>
             <dl className="grid gap-3">
               <Feldzeile label="GISA-Zahl / FN">[GISA/FN]</Feldzeile>
             </dl>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="05" titel="Aufsicht und Kammerzugehörigkeit">
+          <RechtsAbschnitt nr="05" titel="Aufsicht und Kammerzugehörigkeit" zeichen={IlluGSchildHaken}>
             <dl className="grid gap-3">
               <Feldzeile label="Behörde / Kammer">[AUFSICHTSBEHÖRDE/KAMMER]</Feldzeile>
             </dl>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="06" titel="Noch zu ergänzen">
+          <RechtsAbschnitt nr="06" titel="Noch zu ergänzen" zeichen={IlluGHaengelampe}>
             <Hinweis>
               Weitere Pflichtangaben — etwa Unternehmensgegenstand, anwendbare Rechtsvorschriften
               und Hinweise zur Streitbeilegung — gehören hierher, sobald sie rechtlich geprüft
@@ -86,6 +95,10 @@ export function Impressum() {
           </RechtsAbschnitt>
         </div>
 
+        <div role="presentation" aria-hidden="true" className="mb-10 flex items-end justify-center gap-12">
+          <IlluGFigurSitztKarte className="w-56 max-w-full" />
+          <IlluGStiegengelaender className="hidden h-28 w-auto min-[520px]:block" />
+        </div>
         <p className="border-ink/25 mt-12 border-t pt-6">
           <ZurueckLink />
         </p>

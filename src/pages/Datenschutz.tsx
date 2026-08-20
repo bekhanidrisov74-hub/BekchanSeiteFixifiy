@@ -2,7 +2,17 @@ import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
 import { Fussbereich } from '@/components/Fussbereich'
 import { Feldzeile, Hinweis, PlatzhalterBalken, RechtsAbschnitt, ZurueckLink } from '@/components/Rechtsseite'
-import { IlluGSchlossSchluessel, IlluGSchlossSchluesselDef } from '@/components/illu-g'
+import {
+  IlluGFigurKlemmbrettSchreibend,
+  IlluGFigurLehntKarte,
+  IlluGKlingelpanelAlt,
+  IlluGSanduhr,
+  IlluGSchildHaken,
+  IlluGSchlossSchluessel,
+  IlluGSchlossSchluesselDef,
+  IlluGSprechblaseHaken,
+  IlluGZahnrad,
+} from '@/components/illu-g'
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 
 /* Datenschutzerklärung (CONTENT_SOURCE Teil D) — Gerüst, noindex.
@@ -43,7 +53,7 @@ export function Datenschutz() {
         </div>
 
         <div className="mt-12 grid gap-10 min-[720px]:mt-12">
-          <RechtsAbschnitt nr="01" titel="Verantwortlicher">
+          <RechtsAbschnitt nr="01" titel="Verantwortlicher" zeichen={IlluGKlingelpanelAlt}>
             <dl className="grid gap-3">
               <Feldzeile label="Verantwortlicher">[FIRMENWORTLAUT] [RECHTSFORM]</Feldzeile>
               <Feldzeile label="Anschrift">[ADRESSE]</Feldzeile>
@@ -60,7 +70,7 @@ export function Datenschutz() {
             </dl>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="02" titel="Hosting">
+          <RechtsAbschnitt nr="02" titel="Hosting" zeichen={IlluGZahnrad}>
             <dl className="grid gap-3">
               <Feldzeile label="Hoster">[HOSTING-ANBIETER]</Feldzeile>
               <Feldzeile label="Serverstandort">[SERVERSTANDORT]</Feldzeile>
@@ -74,7 +84,7 @@ export function Datenschutz() {
             </Hinweis>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="03" titel="Kontaktformular und Kontaktaufnahme">
+          <RechtsAbschnitt nr="03" titel="Kontaktformular und Kontaktaufnahme" zeichen={IlluGSprechblaseHaken}>
             <dl className="grid gap-3">
               <Feldzeile label="Status">[ENDPUNKT-ABHÄNGIG]</Feldzeile>
             </dl>
@@ -86,14 +96,14 @@ export function Datenschutz() {
             </Hinweis>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="04" titel="Speicherdauer">
+          <RechtsAbschnitt nr="04" titel="Speicherdauer" zeichen={IlluGSanduhr}>
             <dl className="grid gap-3">
               <Feldzeile label="Anfragedaten">[ENDPUNKT-ABHÄNGIG]</Feldzeile>
               <Feldzeile label="Server-Logs">[SPEICHERDAUER LOGS]</Feldzeile>
             </dl>
           </RechtsAbschnitt>
 
-          <RechtsAbschnitt nr="05" titel="Ihre Rechte als betroffene Person">
+          <RechtsAbschnitt nr="05" titel="Ihre Rechte als betroffene Person" zeichen={IlluGSchildHaken}>
             <Hinweis>
               Hierher gehören die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung der
               Verarbeitung, Datenübertragbarkeit und Widerspruch sowie das Beschwerderecht bei der
@@ -110,6 +120,10 @@ export function Datenschutz() {
           </RechtsAbschnitt>
         </div>
 
+        <div role="presentation" aria-hidden="true" className="mb-10 flex items-end justify-center gap-12">
+          <IlluGFigurKlemmbrettSchreibend className="w-32 max-w-full" />
+          <IlluGFigurLehntKarte className="hidden w-56 max-w-full min-[520px]:block" />
+        </div>
         <p className="border-ink/25 mt-12 border-t pt-6">
           <ZurueckLink />
         </p>

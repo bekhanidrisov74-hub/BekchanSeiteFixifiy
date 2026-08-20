@@ -5,9 +5,15 @@ import {
   IlluGFigurWasserwaage,
   IlluGFigurZeigend,
   IlluGHahn,
+  IlluGHandtuchhalter,
+  IlluGHeizSpule,
+  IlluGKabelStecker,
+  IlluGRohrbogen,
   IlluGSchraubenkopf,
+  IlluGThermeObjekt,
   IlluGTropfen,
   IlluGUhr,
+  IlluGWaschbeckenSpiegel,
   IlluGWaschmaschine,
   IlluGWolke,
 } from '@/components/illu-g'
@@ -111,6 +117,14 @@ export function Richtpreise() {
       <div className="mt-6 flex justify-end pr-2 min-[720px]:hidden" aria-hidden="true">
         <IlluGTropfen className="w-4" />
       </div>
+
+      {/* Bad-Bord unter der Tabelle: die restlichen Objekte des Bad-Blatts
+          (Sanitär ist die erste Zeile der Tabelle) */}
+      <div role="presentation" aria-hidden="true" className="mt-12 flex items-end justify-center gap-x-10">
+        <IlluGWaschbeckenSpiegel className="h-16 w-auto" />
+        <IlluGHandtuchhalter className="hidden h-14 w-auto min-[520px]:block" />
+        <IlluGThermeObjekt className="h-14 w-auto" />
+      </div>
       {/* Abschluss — primäres Handlungsziel direkt unter den Zahlen;
           die präsentierende Figur weist auf den Weg zum Formular */}
       <div className="relative mt-8 max-w-[44rem] min-[720px]:mt-8" data-cta-gruppe="preise">
@@ -150,6 +164,13 @@ export function Richtpreise() {
               <strong className="font-extrabold">{anfang}</strong> {text}
             </p>
           ))}
+        </div>
+
+        {/* Leitungs-Bord am Sektionsfuß: Rohre und Verbindungsstücke */}
+        <div role="presentation" aria-hidden="true" className="mt-14 flex items-end justify-center gap-x-10">
+          <IlluGRohrbogen className="h-12 w-auto" />
+          <IlluGHeizSpule className="hidden h-12 w-auto min-[520px]:block" />
+          <IlluGKabelStecker className="h-7 w-auto" />
         </div>
       </div>
     </Sektion>

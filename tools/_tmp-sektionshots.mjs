@@ -3,11 +3,14 @@ import { preview } from 'vite'
 import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..').replace(/\\/g, '/')
-const server = await preview({ root, preview: { port: 4179, strictPort: true } })
+const server = await preview({ root, preview: { port: 4191, strictPort: true } })
 const b = await chromium.launch()
 
 const ZIELE = [
+  ['raster-karten', '#leistungen ul > li:nth-child(3)', 'center'],
   ['raster-fuss', '#leistungen ul > li:nth-last-child(2)', 'center'],
+  ['ablauf', '#ablauf ol', 'center'],
+  ['qualitaet-belege', '#qualitaet ol', 'center'],
   ['preise-kopf', '#preise table', 'start'],
   ['preise-cta', '#preise [data-cta-gruppe="preise"]', 'center'],
   ['kontaktband', '#kontakt-bereich', 'center'],
@@ -16,7 +19,7 @@ const ZIELE = [
 
 for (const [w, h, name] of [[1440, 900, '1440'], [375, 812, '375']]) {
   const p = await b.newPage({ viewport: { width: w, height: h } })
-  await p.goto('http://localhost:4179/', { waitUntil: 'networkidle' })
+  await p.goto('http://localhost:4191/', { waitUntil: 'networkidle' })
   for (const [datei, selektor, block] of ZIELE) {
     const ok = await p.evaluate(
       ([s, bl]) => {

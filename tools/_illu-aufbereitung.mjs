@@ -46,6 +46,15 @@ const ORANGE = [249, 115, 22]
    Paneele, die auf der Seite durch echte Karten ersetzt werden). */
 const A3 = join(V1, 'hf_20260820_080351_33e362d3-7fb9-4b2a-a21e-dc2359d83c8c.svg')
 const A6 = join(V1, 'hf_20260820_080351_477e56d2-e863-449b-97fd-552fdc0f506c.svg')
+const A1W = join(V1, 'hf_20260820_080351_d7a62690-e594-4fbc-aca1-ca2813b2d005.svg')
+const A2B = join(V1, 'hf_20260820_080351_1be60382-a49a-4d7a-b217-15da1551c416.svg')
+const A5B = join(V1, 'hf_20260820_080350_3e6f223d-7113-40c1-8c5f-750eebae9fc4.svg')
+const A8V = join(V1, 'hf_20260820_080351_50605488-aacd-43e7-a807-dbc38c34bd88.svg')
+const B11G = join(V2, 'b11-haushaltsgeraete.svg')
+const B12B = join(V2, 'b12-bad.svg')
+const B13Z = join(V2, 'b13-zeichen-2.svg')
+const B14K = join(V2, 'b14-kommunikation.svg')
+const B16T = join(V2, 'b16-technikmotive.svg')
 const AUFTRAEGE = [
   {
     name: 'SiphonSzene',
@@ -59,11 +68,11 @@ const AUFTRAEGE = [
       { attr: 'data-tropfen-loop', wert: '3', rect: [970, 1030, 215, 300] },
     ],
   },
-  { name: 'Tropfen', quelle: A3, crop: [0, 0, 683, 503] },
-  { name: 'Uhr', quelle: A3, crop: [0, 503, 683, 1006] },
-  { name: 'Wolke', quelle: A3, crop: [0, 1006, 683, 1509] },
-  { name: 'Funke', quelle: A3, crop: [683, 0, 1366, 503] },
-  { name: 'Hoerer', quelle: A3, crop: [1366, 503, 2048, 1006] },
+  { name: 'Tropfen', quelle: A3, crop: [0, 0, 683, 503], alsSymbol: true },
+  { name: 'Uhr', quelle: A3, crop: [0, 503, 683, 1006], alsSymbol: true },
+  { name: 'Wolke', quelle: A3, crop: [0, 1006, 683, 1509], alsSymbol: true },
+  { name: 'Funke', quelle: A3, crop: [683, 0, 1366, 503], alsSymbol: true },
+  { name: 'Hoerer', quelle: A3, crop: [1366, 503, 2048, 1006], alsSymbol: true },
   { name: 'Schluessel', quelle: A3, crop: [683, 503, 1366, 1006], loecher: [[683, 503, 1366, 1006]] },
   {
     /* Auftraggeber-Entscheidung (Abnahme-Rückmeldung): das ORIGINAL-A4-Blatt
@@ -95,6 +104,7 @@ const AUFTRAEGE = [
     name: 'KlemmbrettHaken',
     quelle: join(V1, 'hf_20260820_080351_50605488-aacd-43e7-a807-dbc38c34bd88.svg'),
     crop: [1550, 320, 1940, 820],
+    alsSymbol: true,
   },
   { name: 'FigurCheckliste', quelle: join(V1, 'hf_20260820_080351_3ac7d8e6-d0f4-45ec-8738-b9d9e273dc7c.svg'), alsSymbol: true },
   { name: 'FigurTelefon', quelle: join(V2, 'b02-figur-telefon.svg'), alsSymbol: true },
@@ -111,8 +121,80 @@ const AUFTRAEGE = [
   { name: 'FigurZeigend', quelle: join(V2, 'b10-figur-zeigend.svg') },
   { name: 'Waschmaschine', quelle: join(V2, 'b11-haushaltsgeraete.svg'), crop: [100, 380, 440, 820] },
   { name: 'Hahn', quelle: join(V2, 'b12-bad.svg'), crop: [940, 400, 1230, 760] },
-  { name: 'Schraubenkopf', quelle: join(V2, 'b13-zeichen-2.svg'), crop: [190, 470, 400, 690] },
+  { name: 'Schraubenkopf', quelle: join(V2, 'b13-zeichen-2.svg'), crop: [190, 470, 400, 690], alsSymbol: true },
   { name: 'Kuvert', quelle: join(V2, 'b14-kommunikation.svg'), crop: [540, 450, 880, 720] },
+  /* ---- Vollverteilung (Auftraggeber): restliche Bibliothek zerlegt -------- */
+  // A1 Werkzeugblatt
+  { name: 'Rohrzange', quelle: A1W, crop: [70, 50, 620, 580] },
+  { name: 'Pinsel', quelle: A1W, crop: [600, 50, 1150, 460] },
+  { name: 'Bohrer', quelle: A1W, crop: [1230, 60, 1815, 580] },
+  { name: 'WasserwaageObjekt', quelle: A1W, crop: [700, 520, 1370, 730] },
+  { name: 'WerkzeugkastenOffen', quelle: A1W, crop: [60, 580, 670, 1100] },
+  { name: 'Schraubenzieher', quelle: A1W, crop: [60, 1170, 860, 1400] },
+  { name: 'Hammer', quelle: A1W, crop: [520, 840, 1190, 1360] },
+  // Zollstock und Gabelschluessel ueberlappen im Blatt zu stark fuer
+  // getrennte Center-Crops -> als liegendes Werkzeug-Paar EIN Motiv
+  { name: 'WerkzeugPaar', quelle: A1W, crop: [1170, 590, 1940, 1330] },
+  // A2 Bauteile
+  { name: 'SiphonObjekt', quelle: A2B, crop: [90, 70, 620, 710] },
+  { name: 'ThermeObjekt', quelle: A2B, crop: [1220, 50, 1840, 710] },
+  { name: 'Steckdose', quelle: A2B, crop: [1070, 620, 1330, 840] },
+  { name: 'Fliese', quelle: A2B, crop: [120, 760, 650, 1320] },
+  { name: 'Rohrbogen', quelle: A2B, crop: [700, 920, 1290, 1400] },
+  { name: 'HeizSpule', quelle: A2B, crop: [1360, 840, 1940, 1190] },
+  { name: 'KabelStecker', quelle: A2B, crop: [1280, 1170, 1940, 1340] },
+  // A3 Zeichen-Rest
+  { name: 'Haekchen', quelle: A3, crop: [1580, 100, 1825, 335], alsSymbol: true },
+  { name: 'DreiTropfen', quelle: A3, crop: [905, 1145, 1110, 1425] },
+  { name: 'Gluehbirne', quelle: A3, crop: [1580, 1095, 1810, 1395] },
+  // A5 Altbau-Details
+  { name: 'Kastenfenster', quelle: A5B, crop: [250, 160, 765, 785] },
+  { name: 'Haengelampe', quelle: A5B, crop: [420, 895, 745, 1345] },
+  { name: 'Stiegengelaender', quelle: A5B, crop: [815, 580, 1320, 1140] },
+  { name: 'AltbauTor', quelle: A5B, crop: [1385, 150, 1805, 845] },
+  { name: 'KlingelpanelAlt', quelle: A5B, crop: [1550, 1045, 1710, 1285] },
+  // A6 Posen-Rest
+  { name: 'FigurKniendZange', quelle: A6, crop: [750, 170, 1200, 690] },
+  { name: 'FigurZeigtOben', quelle: A6, crop: [240, 795, 600, 1385] },
+  { name: 'FigurLeiterSchulter', quelle: A6, crop: [740, 805, 1310, 1385] },
+  { name: 'FigurKlemmbrettSchreibend', quelle: A6, crop: [1465, 795, 1830, 1385] },
+  // A8 Vignetten-Rest
+  { name: 'HandHoerer', quelle: A8V, crop: [130, 350, 530, 835] },
+  { name: 'Sprechblasen', quelle: A8V, crop: [590, 420, 990, 740] },
+  { name: 'FigurAmRohr', quelle: A8V, crop: [1040, 390, 1500, 790] },
+  // A10 ganze Szene (Figur lehnt winkend an Karte)
+  { name: 'FigurLehntKarte', quelle: join(V1, 'hf_20260820_080351_b7d4af27-3447-4a5e-a384-1f3999b479fd.svg') },
+  // B1 Posen (nur die ohne grosse Einzelszenen-Doppelung)
+  { name: 'PoseSitzend', quelle: join(V2, 'b01-figurenstudie-2.svg'), crop: [826, 830, 1225, 1372] },
+  { name: 'PoseKniendBoden', quelle: join(V2, 'b01-figurenstudie-2.svg'), crop: [1418, 970, 1900, 1340] },
+  // B9 ganze Szene (Figur sitzt auf gezeichneter Karte)
+  { name: 'FigurSitztKarte', quelle: join(V2, 'b09-figur-kartenkante.svg') },
+  // B11 Geraete-Rest
+  { name: 'Geschirrspueler', quelle: B11G, crop: [480, 440, 815, 790] },
+  { name: 'Kuehlschrank', quelle: B11G, crop: [870, 400, 1160, 795] },
+  { name: 'Herd', quelle: B11G, crop: [1220, 410, 1500, 800] },
+  { name: 'Dunstabzug', quelle: B11G, crop: [1560, 400, 1940, 730] },
+  // B12 Bad-Rest
+  { name: 'Wanne', quelle: B12B, crop: [140, 530, 600, 770] },
+  { name: 'WaschbeckenSpiegel', quelle: B12B, crop: [640, 405, 880, 760] },
+  { name: 'Dusche', quelle: B12B, crop: [1270, 430, 1510, 750] },
+  { name: 'Handtuchhalter', quelle: B12B, crop: [1575, 430, 1855, 755] },
+  // B13 Zeichen-Rest
+  { name: 'Zahnrad', quelle: B13Z, crop: [410, 475, 600, 675] },
+  { name: 'SchildHaken', quelle: B13Z, crop: [625, 470, 800, 685], alsSymbol: true },
+  { name: 'Klingelknopf', quelle: B13Z, crop: [835, 462, 1040, 670] },
+  { name: 'Flamme', quelle: B13Z, crop: [1040, 483, 1200, 697] },
+  { name: 'Sanduhr', quelle: B13Z, crop: [1224, 461, 1387, 694] },
+  { name: 'Werkzeugkreuz', quelle: B13Z, crop: [1391, 470, 1660, 700] },
+  { name: 'Funkelsterne', quelle: B13Z, crop: [1660, 470, 1825, 700] },
+  // B14 Kommunikation-Rest
+  { name: 'Waehlscheibentelefon', quelle: B14K, crop: [140, 430, 495, 755] },
+  { name: 'SprechblaseHaken', quelle: B14K, crop: [925, 432, 1285, 730] },
+  // B16 Technikmotive (Karten Klima/IT/SAT/Bodenleger - Auftraggeber-Zuordnung)
+  { name: 'Ventilator', quelle: B16T, crop: [200, 420, 625, 750] },
+  { name: 'Platine', quelle: B16T, crop: [645, 405, 990, 765] },
+  { name: 'SatSchuessel', quelle: B16T, crop: [1070, 415, 1400, 760] },
+  { name: 'Parkett', quelle: B16T, crop: [1450, 410, 1800, 780] },
 ]
 
 /* ---- Quelle lesen ---------------------------------------------------------- */
@@ -269,9 +351,11 @@ for (const auftrag of AUFTRAEGE) {
   const extraAttrs = Object.entries(auftrag.attrs ?? {})
     .map(([k, v]) => ` ${k}="${v}"`)
     .join('')
+  const kleinName = auftrag.name.toLowerCase()
   if (auftrag.alsSymbol) {
-    const symbolId = `illu-g-${auftrag.name.toLowerCase()}`
-    komponenten.push(`const ${innenKonst} = ${JSON.stringify(innen)}
+    const symbolId = `illu-g-${kleinName}`
+    komponenten.push(`const ${innenKonst}: string = import.meta.env.SSR || import.meta.env.DEV ? ${JSON.stringify(innen)} : ''`
+      + `
 
 /** Einmal je Seite rendern (vor oder nach den Instanzen) — trägt die Pfade.
     Bewusst OHNE eigene viewBox: die Koordinaten laufen unverändert in die
@@ -279,7 +363,11 @@ for (const auftrag of AUFTRAEGE) {
 export function IlluG${auftrag.name}Def() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true" focusable="false">
-      <symbol id="${symbolId}" dangerouslySetInnerHTML={{ __html: ${innenKonst} }} />
+      <symbol
+        id="${symbolId}"
+        ref={illuMerken('${kleinName}')}
+        dangerouslySetInnerHTML={{ __html: illuInnen('${kleinName}', ${innenKonst}) }}
+      />
     </svg>
   )
 }
@@ -307,7 +395,7 @@ export function IlluG${auftrag.name}({ className, ...rest }: IlluGProps) {
     console.log(`OK  ${auftrag.name}  viewBox ${vb.join(' ')}  ${optimiert.length} B  (als Symbol)`)
     continue
   }
-  komponenten.push(`const ${innenKonst} = ${JSON.stringify(innen)}
+  komponenten.push(`const ${innenKonst}: string = import.meta.env.SSR || import.meta.env.DEV ? ${JSON.stringify(innen)} : ''
 
 export function IlluG${auftrag.name}({ className, ...rest }: IlluGProps) {
   const id = useId()
@@ -323,7 +411,11 @@ export function IlluG${auftrag.name}({ className, ...rest }: IlluGProps) {
       <clipPath id={id}>
         <rect data-aufdeck x="${vb[0]}" y="${vb[1]}" width="${vb[2]}" height="${vb[3]}" />
       </clipPath>
-      <g clipPath={\`url(#\${id})\`} dangerouslySetInnerHTML={{ __html: ${innenKonst} }} />
+      <g
+        clipPath={\`url(#\${id})\`}
+        ref={illuMerken('${kleinName}')}
+        dangerouslySetInnerHTML={{ __html: illuInnen('${kleinName}', ${innenKonst}) }}
+      />
     </svg>
   )
 }`)
@@ -339,6 +431,7 @@ const kopf = `/* GENERIERT von tools/_illu-aufbereitung.mjs — NICHT von Hand e
    gsap.set() zieht ihn zu (docs/MOTION.md, V1 „Aufdecken"). */
 import { useId, type SVGProps } from 'react'
 import { cn } from '@/lib/cn'
+import { illuInnen, illuMerken } from '@/lib/illu-innen'
 
 type IlluGProps = SVGProps<SVGSVGElement>
 `

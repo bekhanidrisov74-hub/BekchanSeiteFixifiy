@@ -1,6 +1,20 @@
 import { useEffect, useRef } from 'react'
 import { Sektion } from '@/components/ui/Sektion'
-import { IlluGFigurGehend, IlluGFigurGehendDef, IlluGWolke } from '@/components/illu-g'
+import {
+  IlluGFigurAmRohr,
+  IlluGFigurGehend,
+  IlluGFigurGehendDef,
+  IlluGFigurZeigtOben,
+  IlluGHandHoerer,
+  IlluGKlemmbrettHaken,
+  IlluGSprechblasen,
+  IlluGWolke,
+} from '@/components/illu-g'
+
+/* Je Station ihre generierte Vignette (A8 wurde genau dafür erzeugt):
+   melden → Hörer · Rückmeldung → Sprechblasen · erledigen → Figur am Rohr ·
+   bewerten → Klemmbrett mit Haken */
+const STATIONS_VIGNETTEN = [IlluGHandHoerer, IlluGSprechblasen, IlluGFigurAmRohr, IlluGKlemmbrettHaken] as const
 import { ladeMotion, useSektionMotion } from '@/lib/motion'
 
 /* Ablauf (CONTENT_SOURCE B.6): vier Stationen, wortwörtlich. Bewusst OHNE
@@ -45,20 +59,28 @@ export function Ablauf() {
         <>
           <IlluGWolke className="absolute top-24 right-[10%] hidden w-14 lg:block" />
           <IlluGWolke className="absolute top-16 right-4 w-10 lg:hidden" />
+          {/* Die Figur weist nach oben — vier Stationen, ein Weg */}
+          <IlluGFigurZeigtOben className="absolute top-36 right-[22%] hidden w-24 xl:block" />
         </>
       }
     >
       <ol className="grid gap-x-8 gap-y-10 min-[520px]:grid-cols-2 lg:grid-cols-4">
-        {STATIONEN.map(([titel, text, abschluss], i) => (
+        {STATIONEN.map(([titel, text, abschluss], i) => {
+          const Vignette = STATIONS_VIGNETTEN[i]
+          return (
           <li key={titel} className="flex flex-col border-t-2 border-ink pt-4" data-reveal>
-            <span className="font-display text-heading-lg-fluid" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
+            <span className="flex items-end justify-between gap-3">
+              <span className="font-display text-heading-lg-fluid" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <Vignette aria-hidden="true" className="mb-1 h-14 w-auto max-w-24 shrink-0" />
             </span>
             <h3 className="font-display text-heading-sm mt-3">{titel}</h3>
             <p className="text-caption mt-2">{text}</p>
             <p className="pille pille-papier text-caption mt-4 self-start py-1 font-bold">{abschluss}</p>
           </li>
-        ))}
+          )
+        })}
       </ol>
 
       {/* Bodenlinie mit wandernder Figur — der Weg durch die vier Stationen.

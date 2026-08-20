@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { ComponentType, ReactNode } from 'react'
 import { TextLink } from '@/components/ui/Knopf'
 
 /* Bausteine der beiden Rechtsseiten (CONTENT_SOURCE Teil C/D):
@@ -19,14 +19,26 @@ export function ZurueckLink() {
   return <TextLink href="/">Zurück zur Startseite</TextLink>
 }
 
-export function RechtsAbschnitt({ nr, titel, children }: { nr: string; titel: string; children: ReactNode }) {
+export function RechtsAbschnitt({
+  nr,
+  titel,
+  zeichen: Zeichen,
+  children,
+}: {
+  nr: string
+  titel: string
+  /** dekoratives Motiv aus der generierten Bibliothek, rechts der Überschrift */
+  zeichen?: ComponentType<{ className?: string; 'aria-hidden'?: 'true' }>
+  children: ReactNode
+}) {
   return (
     <section className="border-t-2 border-ink pt-5">
-      <h2 className="font-display text-heading-sm flex items-baseline gap-4">
+      <h2 className="font-display text-heading-sm flex items-center gap-4">
         <span className="randmarke" aria-hidden="true">
           {nr}
         </span>
-        {titel}
+        <span className="min-w-0 flex-1">{titel}</span>
+        {Zeichen && <Zeichen aria-hidden="true" className="h-9 w-auto max-w-14 shrink-0" />}
       </h2>
       <div className="mt-4 grid gap-3">{children}</div>
     </section>

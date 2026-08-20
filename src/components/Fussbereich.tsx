@@ -4,12 +4,24 @@ import { IconTelefon, IconWerkzeug } from '@/components/icons'
 import {
   IlluGDaecherlinie,
   IlluGDaecherlinieDef,
+  IlluGFigurKniendZange,
   IlluGFigurWinkend,
   IlluGFigurWinkendDef,
   IlluGFunke,
+  IlluGFunkeDef,
+  IlluGGluehbirne,
+  IlluGHaekchenDef,
+  IlluGHoererDef,
+  IlluGKlemmbrettHakenDef,
   IlluGKuvert,
+  IlluGSchildHakenDef,
   IlluGSchraubenkopf,
+  IlluGSchraubenkopfDef,
+  IlluGTropfenDef,
+  IlluGUhrDef,
+  IlluGWerkzeugkastenOffen,
   IlluGWolke,
+  IlluGWolkeDef,
 } from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
@@ -41,10 +53,20 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
   const scope = useSektionMotion<HTMLElement>()
   return (
     <>
-      {/* Die Dächerlinien- und Wink-Figur-Pfade EINMAL je Seite — alle
-          Instanzen (Hero-Kante, hier, Bandfuß) referenzieren sie per <use> */}
+      {/* Zentrales Def-Bündel: Der Fussbereich steht auf JEDER Seite — die
+          mehrfach genutzten Zeichnungen liegen hier einmal je Seite als
+          <symbol>, alle Instanzen (auch frühere im DOM) nutzen <use> */}
       <IlluGDaecherlinieDef />
       <IlluGFigurWinkendDef />
+      <IlluGTropfenDef />
+      <IlluGWolkeDef />
+      <IlluGFunkeDef />
+      <IlluGUhrDef />
+      <IlluGHoererDef />
+      <IlluGSchraubenkopfDef />
+      <IlluGHaekchenDef />
+      <IlluGSchildHakenDef />
+      <IlluGKlemmbrettHakenDef />
       {/* Der gezeichnete Übergang: die Dächerlinie sitzt mit ihren Traufen
           auf der Kante zum dunklen Band — auf allen drei Seiten, im echten
           Seitenverhältnis */}
@@ -62,6 +84,9 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
           <IlluGDaecherlinie className="absolute bottom-0 left-1/2 w-full max-w-[56rem] -translate-x-1/2" />
           <IlluGFigurWinkend className="absolute right-[6%] bottom-2 hidden w-28 lg:block" />
           <IlluGFigurWinkend className="absolute right-3 bottom-1 w-20 lg:hidden" />
+          {/* Feierabend-Stillleben links: Koffer steht, eine schraubt noch */}
+          <IlluGWerkzeugkastenOffen className="absolute bottom-2 left-[6%] hidden w-24 lg:block" />
+          <IlluGFigurKniendZange className="absolute bottom-2 left-[14%] hidden w-28 min-[1360px]:block" />
         </div>
         <div className="wrap">
           <p className="randmarke">07 — Kontakt</p>
@@ -130,7 +155,10 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
             </ul>
           </nav>
           <nav aria-label="Fußnavigation Service">
-            <p className="randmarke">Service</p>
+            <p className="randmarke flex items-center gap-2">
+              Service
+              <IlluGGluehbirne aria-hidden="true" className="h-5 w-4" />
+            </p>
             <ul className="mt-3">
               {SPALTE_SERVICE.map(([label, ziel]) => (
                 <li key={label}>

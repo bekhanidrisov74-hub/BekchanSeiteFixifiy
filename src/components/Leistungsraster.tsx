@@ -1,20 +1,57 @@
-import { Fragment, useState } from 'react'
+import { Fragment, useState, type ComponentType } from 'react'
 import { SERVICES_GRID } from '@/data/services'
 import { gruppeFuer } from '@/data/gruppen'
 import { waehleLeistung } from '@/hooks/useRequestForm'
 import { Sektion } from '@/components/ui/Sektion'
 import { GruppenMarker } from '@/components/ui/GruppenMarker'
 import {
+  IlluGBohrer,
   IlluGFigurKofferStehend,
+  IlluGFigurLeiterSchulter,
+  IlluGFliese,
   IlluGFunke,
+  IlluGHammer,
+  IlluGHerd,
+  IlluGKlingelknopf,
+  IlluGParkett,
+  IlluGPinsel,
+  IlluGPlatine,
+  IlluGPoseKniendBoden,
+  IlluGRohrzange,
+  IlluGSatSchuessel,
+  IlluGSchluessel,
   IlluGSchraubenkopf,
+  IlluGSchraubenzieher,
+  IlluGSiphonObjekt,
+  IlluGSteckdose,
   IlluGSzeneLeiterLampe,
   IlluGSzeneRohrreinigung,
   IlluGSzeneTherme,
   IlluGSzeneTuerschloss,
   IlluGTropfen,
+  IlluGVentilator,
+  IlluGWanne,
+  IlluGWerkzeugPaar,
   IlluGWolke,
 } from '@/components/illu-g'
+
+/* Je Leistung EIN inhaltlich passendes Motiv aus der generierten Bibliothek
+   (Auftraggeber-Zuordnung: „inhaltlich richtig statt dekorativ") */
+const KARTEN_MOTIVE: Record<string, ComponentType<{ className?: string }>> = {
+  installateur: IlluGWanne,
+  rohrreinigung: IlluGSiphonObjekt,
+  schluessel: IlluGSchluessel,
+  elektrotechniker: IlluGSteckdose,
+  maler: IlluGPinsel,
+  fliesenleger: IlluGFliese,
+  bodenleger: IlluGParkett,
+  montage: IlluGBohrer,
+  haushaltsgeraete: IlluGHerd,
+  klima: IlluGVentilator,
+  it: IlluGPlatine,
+  sat: IlluGSatSchuessel,
+  smarthome: IlluGKlingelknopf,
+}
 import { useSektionMotion } from '@/lib/motion'
 
 /* Leistungsraster (CONTENT_SOURCE B.5): alle 13 Leistungen aus services.ts —
@@ -69,6 +106,11 @@ export function Leistungsraster() {
                 <IlluGSzeneTherme className="w-32" />
               </li>
             )}
+            {!nurKurzfristig && i === 7 && (
+              <li role="presentation" aria-hidden="true" className="flex justify-center py-1 min-[520px]:hidden">
+                <IlluGPoseKniendBoden className="w-32" />
+              </li>
+            )}
             {!nurKurzfristig && i === 10 && (
               <li role="presentation" aria-hidden="true" className="flex justify-center py-1 min-[520px]:hidden">
                 <IlluGSzeneLeiterLampe className="w-28" />
@@ -101,11 +143,21 @@ export function Leistungsraster() {
               {/* Marker VOR dem Namen: hält in der Textfolge „Schlüsseldienst"
                   und „19,90 €" nah beieinander (Seriositäts-Fensterprüfung) */}
               <GruppenMarker gruppe={gruppeFuer(s.id)} className="self-start py-0.5 text-[0.8125rem]" />
-              <span className="block">
-                <span className="font-display text-heading-sm block [hyphens:auto]" lang="de-AT">
-                  {s.name}
+              {/* Motiv im DOM VOR dem Namen (flex-row-reverse stellt es optisch
+                  nach rechts): sein SVG-Markup darf das ±90-Zeichen-Fenster
+                  der Seriositäts-Prüfung zwischen Leistungsname und
+                  Anfahrtspreis nicht auseinanderschieben */}
+              <span className="flex flex-row-reverse items-start justify-between gap-3">
+                {(() => {
+                  const Motiv = KARTEN_MOTIVE[s.id]
+                  return Motiv ? <Motiv className="mt-1 h-12 w-14 shrink-0" /> : null
+                })()}
+                <span className="block min-w-0">
+                  <span className="font-display text-heading-sm block [hyphens:auto]" lang="de-AT">
+                    {s.name}
+                  </span>
+                  <span className="text-caption block">{s.subline}</span>
                 </span>
-                <span className="text-caption block">{s.subline}</span>
               </span>
               <span className="text-caption border-ink/25 mt-auto flex flex-wrap justify-between gap-x-4 gap-y-1 border-t pt-3">
                 <span className="font-extrabold">Richtwert {s.richtwert}/Std.</span>
@@ -122,15 +174,25 @@ export function Leistungsraster() {
           </Fragment>
         ))}
         {/* Die zwei leeren Rasterplätze der letzten Reihe gehören der
-            gezeichneten Welt: zwei Gewerke-Szenen im Negativraum (Schlüsseldienst
+            gezeichneten Welt: Gewerke-Szenen im Negativraum (Schlüsseldienst
             und Rohrreinigung — beide aus den 13 Leistungen), nie in einer Karte */}
         {!nurKurzfristig && (
           <li role="presentation" aria-hidden="true" className="hidden items-end justify-center gap-8 pb-2 min-[520px]:flex lg:col-span-2">
             <IlluGSzeneTuerschloss className="w-52 max-w-full" />
+            <IlluGFigurLeiterSchulter className="hidden w-40 max-w-full min-[900px]:block" />
             <IlluGSzeneRohrreinigung className="hidden w-64 max-w-full lg:block" />
           </li>
         )}
       </ul>
+
+      {/* Werkzeugbord auf der Naht zum Ablauf: das restliche Werkzeugblatt
+          ruht in einer Reihe im Negativraum (mobil eine Auswahl) */}
+      <div role="presentation" aria-hidden="true" className="mt-14 flex flex-wrap items-end justify-center gap-x-10 gap-y-4 lg:mt-16">
+        <IlluGRohrzange className="h-12 w-auto" />
+        <IlluGHammer className="hidden h-12 w-auto min-[520px]:block" />
+        <IlluGSchraubenzieher className="h-7 w-auto" />
+        <IlluGWerkzeugPaar className="hidden h-14 w-auto min-[720px]:block" />
+      </div>
     </Sektion>
   )
 }

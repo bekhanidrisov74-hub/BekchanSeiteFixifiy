@@ -20,9 +20,13 @@ for (const route of ['/', '/impressum', '/datenschutz']) {
         const r = s.querySelector('[data-aufdeck]')
         return r && getComputedStyle(r).transform !== 'none'
       })
-      return { anzahl: svgs.length, verdeckt: zu.length }
+      const verwaist = [...document.querySelectorAll('use')].filter((u) => {
+        const ref = u.getAttribute('href') || u.getAttribute('xlink:href') || ''
+        return ref.startsWith('#') && !document.getElementById(ref.slice(1))
+      }).length
+      return { anzahl: svgs.length, verdeckt: zu.length, verwaist }
     })
-    out.push(`${route} @${w} ohne JS: ${ohne.anzahl} illu-g, ${ohne.verdeckt} verdeckt ${ohne.verdeckt === 0 ? 'OK' : 'FAIL'}`)
+    out.push(`${route} @${w} ohne JS: ${ohne.anzahl} illu-g, ${ohne.verdeckt} verdeckt, ${ohne.verwaist} use verwaist ${ohne.verdeckt === 0 && ohne.verwaist === 0 ? 'OK' : 'FAIL'}`)
     await p.close()
 
     // reduced-motion: Deckel nie zugezogen, nichts läuft

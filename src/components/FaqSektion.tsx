@@ -4,7 +4,13 @@ import { TELEFON, TEL_HREF } from '@/data/contact'
 import { Sektion } from '@/components/ui/Sektion'
 import { Knopf } from '@/components/ui/Knopf'
 import { IconTelefon, IconX } from '@/components/icons'
-import { IlluGFigurTelefon, IlluGWolke } from '@/components/illu-g'
+import {
+  IlluGFigurTelefon,
+  IlluGPoseSitzend,
+  IlluGSprechblaseHaken,
+  IlluGWaehlscheibentelefon,
+  IlluGWolke,
+} from '@/components/illu-g'
 import { useSektionMotion } from '@/lib/motion'
 
 /* FAQ (CONTENT_SOURCE B.9): 12 Fragen wortwörtlich aus faq.ts, Reihenfolge
@@ -55,6 +61,9 @@ export function FaqSektion() {
         <>
           <IlluGWolke className="absolute top-20 right-[12%] hidden w-16 lg:block" />
           <IlluGWolke className="absolute top-40 right-[6%] hidden w-10 lg:block" />
+          {/* Das Wählscheibentelefon trägt den Sektionskopf: Fragen? Anrufen. */}
+          <IlluGWaehlscheibentelefon className="absolute top-32 right-[22%] hidden w-28 xl:block" />
+          <IlluGSprechblaseHaken className="absolute top-24 right-[34%] hidden w-10 xl:block" />
         </>
       }
     >
@@ -95,9 +104,11 @@ export function FaqSektion() {
                 {TELEFON}
               </Knopf>
             </p>
-            {/* Die Figur verkörpert die Sektionsaussage: Rufen Sie uns an */}
-            <div className="mt-8" aria-hidden="true">
+            {/* Die Figur verkörpert die Sektionsaussage: Rufen Sie uns an —
+                daneben wartet eine sitzend (wir beantworten alles) */}
+            <div className="mt-8 flex items-end gap-6" aria-hidden="true">
               <IlluGFigurTelefon className="w-24" />
+              <IlluGPoseSitzend className="w-20" />
             </div>
           </div>
         </div>

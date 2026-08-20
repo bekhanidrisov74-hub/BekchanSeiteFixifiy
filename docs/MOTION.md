@@ -43,8 +43,13 @@ JavaScript am Build prüfen.
 - Animiert werden nur `transform`, `opacity`, `stroke-dashoffset`
   (Letzteres nur noch für Stroke-UI-Glyphen wie das Erfolgs-✓).
 - Nichts Bewegtes im Anfrageformular während der Eingabe; die Karte bleibt Bühne-frei.
-- Illustrationen sind dekorativ (`aria-hidden`), liegen im Negativraum, nie in
-  Karten, und stecken in einer clippenden `illu-ebene` (kein Überlauf bei 320px).
+- Illustrationen sind dekorativ (`aria-hidden`); absolut positionierte stecken
+  in einer clippenden `illu-ebene` (kein Überlauf bei 320px). Die frühere
+  Regel „nie in Karten" hat der Auftraggeber mit der Vollverteilung
+  AUFGEHOBEN (Leistungskarten, Belegliste, Prüfkasten tragen Motive) —
+  Karteninnere Motive sind icon-klein und statisch. Die Formularkarte bleibt
+  als einzige bühnenfrei: `[data-buehne-frei]` nimmt ihre Zeichnungen vom
+  Aufdecken aus (eingefrorene Regel 1.5: nichts Bewegtes im Formular).
 - Lighthouse ≥ 95 in allen vier Kategorien, mobil und Desktop.
 
 ## Umsetzung

@@ -34,11 +34,15 @@ export function starteSektionMotion(el: HTMLElement) {
           scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         })
       }
-      /* Erst ALLE Deckel zuziehen, dann die Trigger. Der Ursprung (links,
-         vertikal mittig) kommt als svgOrigin aus den Rect-ATTRIBUTEN —
-         gsap braucht dann kein getBBox je Element (Reflow-Hebel: die
-         Read/Write-Wechselfolge über ~50 Deckel kostete Blockierzeit). */
+      /* Erst ALLE Deckel zuziehen, dann EIN Trigger je Sektion mit Stagger.
+         Der Ursprung (links, vertikal mittig) kommt als svgOrigin aus den
+         Rect-ATTRIBUTEN — kein getBBox je Element. Ein Trigger je SVG wäre
+         schöner granular, kostete aber ~90 Layout-Messungen bei der
+         Einrichtung (192 ms Blockierzeit auf gedrosseltem Mobilgerät);
+         die Sektion staffelt ihre Zeichnungen stattdessen selbst
+         (Ausnahme Formularkarte: [data-buehne-frei] bleibt unanimiert). */
       const deckel = [...el.querySelectorAll<SVGSVGElement>('svg[data-illu-g]')]
+        .filter((svg) => !svg.closest('[data-buehne-frei]'))
         .map((svg) => svg.querySelector<SVGRectElement>('[data-aufdeck]'))
         .filter((r): r is SVGRectElement => r !== null)
       if (deckel.length) {
@@ -47,13 +51,12 @@ export function starteSektionMotion(el: HTMLElement) {
           svgOrigin: (_i: number, d: SVGRectElement) =>
             `${d.getAttribute('x')} ${Number(d.getAttribute('y')) + Number(d.getAttribute('height')) / 2}`,
         })
-        deckel.forEach((d) => {
-          gsap.to(d, {
-            scaleX: 1,
-            duration: 0.7,
-            ease: 'power2.inOut',
-            scrollTrigger: { trigger: d.closest('svg'), start: 'top 78%', once: true },
-          })
+        gsap.to(deckel, {
+          scaleX: 1,
+          duration: 0.7,
+          ease: 'power2.inOut',
+          stagger: 0.08,
+          scrollTrigger: { trigger: el, start: 'top 75%', once: true },
         })
       }
       el.querySelectorAll<SVGSVGElement>('svg[data-illu]').forEach((svg) => {

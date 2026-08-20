@@ -7,6 +7,7 @@ import { AuswahlFeld, TextBereich, TextFeld } from '@/components/ui/Feld'
 import { PhoneInput } from '@/components/ui/phone-input'
 import { Knopf } from '@/components/ui/Knopf'
 import { IconTelefon } from '@/components/icons'
+import { IlluGHoerer } from '@/components/illu-g'
 import { cn } from '@/lib/cn'
 
 /* Anfrageformular (CONTENT_SOURCE B.3) — Verhalten Zeichen für Zeichen aus dem
@@ -49,7 +50,7 @@ export function Anfrage() {
 
   if (f.done) {
     return (
-      <div id="anfrage" data-success role="status" ref={erfolgRef} className="karte p-6 sm:p-10">
+      <div id="anfrage" data-success role="status" ref={erfolgRef} className="karte p-6 sm:p-10" data-buehne-frei="1">
         <span className="icon-kreis icon-kreis-orange" aria-hidden="true">
           <svg
             viewBox="0 0 24 24"
@@ -85,7 +86,7 @@ export function Anfrage() {
   }
 
   return (
-    <form id="anfrage" noValidate onSubmit={f.onSubmit} className="karte overflow-hidden">
+    <form id="anfrage" noValidate onSubmit={f.onSubmit} className="karte overflow-hidden" data-buehne-frei="1">
       {/* Kopf des Formblatts */}
       <div className="border-b border-ink flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-6 py-4 sm:px-10">
         <span className="randmarke">Anfrage — Formblatt</span>
@@ -277,6 +278,7 @@ export function Anfrage() {
           </p>
           {/* Der gleichwertige Telefonweg — bewusst NACH dem Knopf */}
           <p className="border-ink/25 text-caption mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t pt-4 font-bold">
+            <IlluGHoerer aria-hidden="true" className="h-5 w-7 shrink-0" />
             Lieber direkt sprechen?{' '}
             <a
               href={TEL_HREF}
