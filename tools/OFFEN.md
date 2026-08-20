@@ -39,21 +39,21 @@ Alle Sektionen existieren; der Gesamtlauf gegen den finalen Build meldet:
 **ALLE GRÜN, 0 übersprungen**. `_lighthouse`: mobil 99/100/100/100,
 Desktop 100/100/100/100 (ein einzelner Desktop-SEO-91-Lauf war ein
 flüchtiger robots.txt-Fetch-Fehler des Audits — robots.txt ist valide,
-Wiederholung grün). Übrig sind genau die zwei Palette-Altlasten unten.
+Wiederholung grün). **Nachtrag 2026-08-20 (Freigabe Auftraggeber):** Die zwei Palette-Sollwerte
+wurden umgestellt (`_a11ytest`: Fokusring Gold → Tinte `#0A3338`; `_faqtest`:
+mark Lime → Orange `#F97316`) — geändert wurde nur der erwartete WERT, nie die
+Prüfung. Damit sind **alle Skripte komplett grün, SKIP-Zähler 0**.
 
 Die Skip-Mechanik bleibt in den Skripten (Bedingung der A5-Ausnahme:
 Abnahme nur bei Zähler 0 — aktuell erfüllt).
 
 ## Merkposten
 
-- `og-fixify.png` fehlt bewusst: Das alte OG-Bild trägt die alte Bildsprache und
-  wird nicht kopiert. Vor dem Livegang neu erzeugen (1200×630, neue Gestaltung,
-  eingebrannter Text aus CONTENT_SOURCE B.1); die Meta-Tags stehen schon.
+- ~~`og-fixify.png` fehlt bewusst~~ **ERLEDIGT (2026-08-20):** neu erzeugt aus
+  der eigenen Zeichensprache (1200×630, 45 KB, Wortmarke + Claim + Dächerlinie
+  + Figur), liegt in `public/` und landet im Build.
 - `/styleguide` ist temporär (noindex) und wird vor dem Livegang entfernt —
   die Skripte kennen die Route nicht, das ist in Ordnung.
-- Zwei Erwartungswerte aus der ALTEN Palette stehen noch in den Skripten und
-  werden unter dem neuen Design dauerhaft FAIL bleiben: `_a11ytest.mjs`
-  erwartet den Fokusring in Gold `rgb(227, 173, 18)` (neu ist Teal `#0A3338`),
-  `_faqtest.mjs` erwartet die Suchtreffer-Hervorhebung in Lime
-  `rgb(216, 243, 106)`. Anpassung braucht eine Freigabe des Auftraggebers —
-  sie fällt NICHT unter die A5-Ausnahme (die deckt nur die Skip-Mechanik).
+- ~~Zwei Erwartungswerte aus der ALTEN Palette~~ **ERLEDIGT (2026-08-20):**
+  Freigabe erteilt und umgesetzt — Fokusring-Soll jetzt Tinte `#0A3338`,
+  mark-Soll Orange `#F97316` (nur Werte geändert, Prüfungen unverändert).
