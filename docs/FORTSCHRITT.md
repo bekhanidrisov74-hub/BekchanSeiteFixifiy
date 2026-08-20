@@ -143,3 +143,43 @@ p5-raster-gefiltert-*.png, p5-vertrauensleiste-*.png.
    der Wien-Bezug der Anfahrt ist inhaltlich wichtig und die Zellen sind
    breit genug.
 5. Nummern bleiben bei aktivem Filter die Originalnummern (01–13).
+
+---
+
+## Sektion 6 — Ablauf und Qualität · FERTIG (3 Runden)
+
+**Gebaut:** `src/components/Ablauf.tsx` (4 Stationen als nummerierte Spalten
+mit 2px-Deckstrich, Abschlusszeile als Papier-Pille, bewusst OHNE CTA),
+`src/components/Qualitaet.tsx` (Belegliste 8 Punkte zweispaltig, Prüfkasten
+als Karte, Kennzahl-Kachel als dunkles Band mit 8× in Displaygröße +
+„Jetzt anfragen"-Knopf, Gruppe `qualitaet`).
+
+**Prüfungen grün (Runde 3):** build · `_seriositaet` · `_ctatest` (qualitaet
+1 primär, ablauf 0 Wege ✓) · `_overflowtest` · `_a11ytest` (axe 0 Verstöße;
+Gold-Altlast + s. u.) · manuell: ohne JS alle Stationen + 8× lesbar;
+reduced-motion 8× sofort im Endzustand; mit Bewegung zählt einmal hoch und
+endet bei 8×. Ankersprünge von Hand gemessen (320/375/390/1440, vier Anker):
+Ziel landet überall 12px unter der Kopfunterkante ✓.
+
+**Runde-2-Fix:** Überlauf @320 — „Qualifikationsnachweise"/Komposita trieben
+die min-content-Breite der Belegliste/Prüfkasten über den Viewport →
+`[hyphens:auto] [overflow-wrap:anywhere]` + `min-w-0` an den Textspans.
+
+**Transienter Befund (beobachten, kein Codefehler):** `_a11ytest` „60× Tab
+erreicht tiefe Ziele" schlägt derzeit fehl, weil das 60. fokussierbare Element
+im Moment ein texteloses Eingabefeld ist (die Prüfung liest textContent).
+Mit FAQ- und Kontakt-Sektion (Prompt 8/9) kommen ~30 texttragende Fokusziele
+hinzu, dann läuft die Prüfung wieder auf Text. Nach Prompt 9 kontrollieren;
+falls dann noch rot → als berechtigt einstufen und den Auftraggeber fragen.
+
+**Entscheidungen:**
+1. Station 04 („Sie bewerten uns") wortwörtlich übernommen TROTZ
+   [PRÜFEN]-Vermerk in CONTENT_SOURCE („nicht eigenmächtig entscheiden") —
+   genau deshalb: nichts umformuliert, Entscheidung liegt beim Auftraggeber.
+   Steht als offener Punkt im Abschlussbericht.
+2. Qualitäts-Illustration entfällt vorerst (wie Hero) — Bildsprache Prompt 11;
+   auch die Bildunterschrift wartet bis dahin (ohne Bild kein „Bild: …").
+3. Sektions-Einstandsanimationen (useReveal je Sektion) bewusst auf Prompt 11
+   verschoben — nur die inhaltlich geforderte 8×-Zählung ist jetzt drin
+   (GSAP ScrollTrigger, once, in matchMedia no-preference; Markup trägt
+   statisch „8×").

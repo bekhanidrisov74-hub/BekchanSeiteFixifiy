@@ -3,6 +3,8 @@ import { Kopf } from '@/components/Kopf'
 import { Hero } from '@/components/Hero'
 import { Vertrauensleiste } from '@/components/Vertrauensleiste'
 import { Leistungsraster } from '@/components/Leistungsraster'
+import { Ablauf } from '@/components/Ablauf'
+import { Qualitaet } from '@/components/Qualitaet'
 import { Dock } from '@/components/Dock'
 
 /* Startseite — die weiteren Sektionen (Ablauf, Qualität, Preise, FAQ, Kontakt)
@@ -16,6 +18,8 @@ export function Home() {
         <Hero />
         <Vertrauensleiste />
         <Leistungsraster />
+        <Ablauf />
+        <Qualitaet />
       </main>
       <Dock />
     </>
