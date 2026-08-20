@@ -90,8 +90,12 @@ export function Richtpreise() {
         </div>
       </div>
 
+      {/* Mobil: ein Tropfen setzt den Takt zwischen Tabelle und Abschluss */}
+      <div className="mt-6 flex justify-end pr-2 min-[720px]:hidden" aria-hidden="true">
+        <IlluTropfen className="w-5" />
+      </div>
       {/* Abschluss — primäres Handlungsziel direkt unter den Zahlen */}
-      <div className="mt-8 max-w-[44rem]" data-cta-gruppe="preise">
+      <div className="mt-8 max-w-[44rem] min-[720px]:mt-8" data-cta-gruppe="preise">
         <p>
           Was Ihr Auftrag konkret kostet, hängt von Aufwand, Arbeitszeit und Material ab. Sagen Sie
           uns kurz, worum es geht – die Kostenübersicht erhalten Sie vor Arbeitsbeginn.
@@ -112,7 +116,11 @@ export function Richtpreise() {
           <IlluTropfen className="absolute top-64 right-[19%] hidden w-6 xl:block" />
           <IlluSchraubenkopf className="absolute top-[70%] right-[8%] hidden w-5 xl:block" />
         </div>
-        <h3 className="font-display text-[2.5rem] leading-[1.05]" data-reveal>Was diese Werte bedeuten</h3>
+        <div className="flex items-start justify-between gap-6">
+          <h3 className="font-display text-[2.5rem] leading-[1.05]" data-reveal>Was diese Werte bedeuten</h3>
+          {/* Mobil rückt die Uhr neben die Überschrift */}
+          <IlluUhr aria-hidden="true" className="w-16 shrink-0 xl:hidden" />
+        </div>
         <div className="bg-ink mt-3 h-0.5 w-12" aria-hidden="true"></div>
         <div className="mt-6 grid max-w-[68ch] gap-5 text-[1.125rem] leading-[1.6]">
           {RECHTSTEXT.map(([anfang, text]) => (

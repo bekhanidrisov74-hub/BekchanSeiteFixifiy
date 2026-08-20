@@ -73,6 +73,10 @@ export function Qualitaet() {
     >
       <div className="grid gap-10 lg:grid-cols-[1fr_minmax(360px,26rem)] lg:gap-16">
         <div>
+          {/* Mobil/Tablet arbeitet die Prüf-Figur über der Belegliste */}
+          <div className="-mt-4 mb-4 flex justify-end xl:hidden" aria-hidden="true">
+            <IlluFigurCheckliste className="w-36" />
+          </div>
           <p className="randmarke">Acht Belege</p>
           <ol className="mt-4 grid gap-x-8 min-[520px]:grid-cols-2">
             {BELEGE.map((beleg, i) => (

@@ -159,10 +159,13 @@ export function IlluSiphonSzene({ className, ...rest }: IlluProps) {
 }
 
 /* ---- Himmel-Vokabular ------------------------------------------------------ */
-export function IlluWolke({ className, ...rest }: IlluProps) {
+export function IlluWolke({ className, gefuellt, ...rest }: IlluProps & { gefuellt?: boolean }) {
   return (
     <Illu viewBox="0 0 68 34" className={className} {...rest}>
-      <path d="M12,28 a9,9 0 0 1 -2,-17 a13,13 0 0 1 25,-4 a10,10 0 0 1 12,10 a7,7 0 0 1 6,11 Z" />
+      <path
+        fill={gefuellt ? 'var(--illu-flaeche)' : 'none'}
+        d="M12,28 a9,9 0 0 1 -2,-17 a13,13 0 0 1 25,-4 a10,10 0 0 1 12,10 a7,7 0 0 1 6,11 Z"
+      />
     </Illu>
   )
 }

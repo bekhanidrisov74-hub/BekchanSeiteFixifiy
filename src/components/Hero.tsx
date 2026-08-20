@@ -76,7 +76,9 @@ export function Hero() {
         </div>
 
         {/* Unten links: Tragbild (Szene im Negativraum, zur Karte ausgerichtet),
-            darunter die Trust-Zeilen — mobil NACH dem Formular (Pflicht B.2) */}
+            darunter die Trust-Zeilen — mobil NACH dem Formular (Pflicht B.2);
+            die Szene folgt mobil nach den Trusts, damit der Weg zum Formular
+            kurz bleibt */}
         <div className="lg:col-start-1 lg:row-start-2 lg:self-end">
           <div className="hidden lg:block" aria-hidden="true">
             <IlluSiphonSzene className="w-[26rem] max-w-full" />
@@ -89,6 +91,9 @@ export function Hero() {
               </li>
             ))}
           </ul>
+          <div className="mt-8 flex justify-center lg:hidden" aria-hidden="true">
+            <IlluSiphonSzene className="w-72 max-w-full" />
+          </div>
         </div>
       </div>
 

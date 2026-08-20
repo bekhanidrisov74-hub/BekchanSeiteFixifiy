@@ -54,7 +54,12 @@ export function Ablauf() {
       randmarke="03 — Ablauf"
       titel="So funktioniert Fixify"
       lead="Sie sagen uns, worum es geht. Wir kümmern uns um alles Weitere. Vier Stationen – und an jeder steht, was Sie bekommen."
-      deko={<IlluWolke className="absolute top-24 right-[10%] hidden w-14 lg:block" />}
+      deko={
+        <>
+          <IlluWolke className="absolute top-24 right-[10%] hidden w-14 lg:block" />
+          <IlluWolke className="absolute top-16 right-4 w-10 lg:hidden" />
+        </>
+      }
     >
       <ol className="grid gap-x-8 gap-y-10 min-[520px]:grid-cols-2 lg:grid-cols-4">
         {STATIONEN.map(([titel, text, abschluss], i) => (

@@ -141,8 +141,9 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
         <div data-surface="dark" data-cta-gruppe="notfall" className="band-dunkel relative border-b border-ink">
           {/* Zeichen der Fixify-Welt in den leeren Randzonen der Leiste */}
           <div className="illu-ebene" aria-hidden="true">
-            <IlluTropfen className="absolute top-1/2 left-[7%] hidden w-3.5 -translate-y-1/2 lg:block" />
-            <IlluFunke className="absolute top-1/2 right-[6%] hidden w-4 -translate-y-1/2 lg:block" />
+            <IlluTropfen className="absolute top-1/2 left-[6%] hidden w-5 -translate-y-1/2 lg:block" />
+            <IlluTropfen className="absolute top-1/2 left-[11%] hidden w-3.5 -translate-y-1/3 min-[1200px]:block" />
+            <IlluFunke className="absolute top-1/2 right-[5%] hidden w-5 -translate-y-1/2 lg:block" />
           </div>
           <a
             href={TEL_HREF}

@@ -146,14 +146,17 @@ export function FaqSektion() {
           )}
 
           {/* Abschluss mobil — auf Desktop steht er links unter der Suche */}
-          <div className="border-ink/25 mt-8 border-t pt-6 lg:hidden" data-cta-gruppe="faq-mobil">
-            <p>Ihre Frage ist nicht dabei? Rufen Sie uns an – wir beantworten sie direkt.</p>
-            <p className="mt-4">
-              <Knopf href={TEL_HREF} data-cta="primaer">
-                <IconTelefon className="h-5 w-5" />
-                {TELEFON}
-              </Knopf>
-            </p>
+          <div className="border-ink/25 mt-8 flex items-end justify-between gap-4 border-t pt-6 lg:hidden" data-cta-gruppe="faq-mobil">
+            <div>
+              <p>Ihre Frage ist nicht dabei? Rufen Sie uns an – wir beantworten sie direkt.</p>
+              <p className="mt-4">
+                <Knopf href={TEL_HREF} data-cta="primaer">
+                  <IconTelefon className="h-5 w-5" />
+                  {TELEFON}
+                </Knopf>
+              </p>
+            </div>
+            <IlluFigurTelefon aria-hidden="true" className="hidden w-20 shrink-0 min-[420px]:block" />
           </div>
         </div>
       </div>

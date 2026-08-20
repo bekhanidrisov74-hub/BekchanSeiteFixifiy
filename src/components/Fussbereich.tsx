@@ -38,14 +38,16 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
         <IlluDaecher className="block h-20 w-full sm:h-24" />
       </div>
       {/* Schluss-CTA — dunkles Band als plakatige Schlussklammer */}
-      <section id="kontakt-bereich" ref={scope} className="band-dunkel sektion relative" data-surface="dark">
+      <section id="kontakt-bereich" ref={scope} className="band-dunkel sektion relative pb-24 lg:pb-32" data-surface="dark">
         <div className="illu-ebene" aria-hidden="true">
-          <IlluWolke className="absolute top-16 right-[10%] hidden w-14 lg:block" />
+          <IlluWolke gefuellt className="absolute top-16 right-[10%] hidden w-14 lg:block" />
           <IlluFunke className="absolute top-40 right-[24%] hidden w-5 xl:block" />
-          {/* Die Figur steht auf der Unterkante des Bandes und grüßt —
-              der Werkzeugkoffer ist abgestellt: erledigt. */}
-          <IlluFigurWinkt className="absolute right-[6%] bottom-0 hidden w-40 lg:block" />
-          <IlluFigurWinkt className="absolute right-3 bottom-0 w-28 lg:hidden" />
+          {/* Der Schlusshorizont: die Dächerlinie steht als hellere Bandstufe
+              auf der Unterkante des Dunkelbands (Flächenwechsel zum Footer),
+              die Figur steht darauf und grüßt — Koffer abgestellt: erledigt. */}
+          <IlluDaecher className="absolute right-0 bottom-0 left-0 h-16 w-full sm:h-20" />
+          <IlluFigurWinkt className="absolute right-[6%] bottom-2 hidden w-40 lg:block" />
+          <IlluFigurWinkt className="absolute right-3 bottom-1 w-28 lg:hidden" />
         </div>
         <div className="wrap">
           <p className="randmarke">07 — Kontakt</p>

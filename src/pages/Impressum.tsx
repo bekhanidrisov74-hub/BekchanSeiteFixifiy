@@ -19,7 +19,7 @@ export function Impressum() {
           <ZurueckLink />
         </p>
 
-        <header className="mt-10 flex items-start justify-between gap-8">
+        <header className="mt-10 flex items-start justify-between gap-4 min-[520px]:gap-8">
           <div>
             <p className="randmarke">Rechtliches — Impressum</p>
             <h1 className="font-display text-display-fluid mt-4">Impressum</h1>
@@ -28,7 +28,7 @@ export function Impressum() {
               befüllt, sobald sie vorliegen.
             </p>
           </div>
-          <IlluKlemmbrett className="mt-6 hidden w-24 shrink-0 min-[520px]:block" aria-hidden="true" />
+          <IlluKlemmbrett className="mt-6 w-11 shrink-0 min-[520px]:w-24" aria-hidden="true" />
         </header>
 
         <div className="mt-12 grid gap-10">

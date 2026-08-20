@@ -32,11 +32,16 @@ export function Datenschutz() {
               Formular-Endpunkt und Verantwortlicher feststehen.
             </p>
           </div>
-          {/* Schloss + Schlüssel: „Ihre Daten sind verschlossen" */}
+          {/* Schloss + Schlüssel: „Ihre Daten sind verschlossen" — mobil rückt
+              es unter den Kopf statt neben die lange H1 */}
           <IlluSchlossSchluessel className="mt-8 hidden w-28 shrink-0 min-[720px]:block" aria-hidden="true" />
         </header>
 
-        <div className="mt-12 grid gap-10">
+        <div className="mb-8 flex justify-end min-[720px]:hidden" aria-hidden="true">
+          <IlluSchlossSchluessel className="w-24" />
+        </div>
+
+        <div className="mt-12 grid gap-10 min-[720px]:mt-12">
           <RechtsAbschnitt nr="01" titel="Verantwortlicher">
             <dl className="grid gap-3">
               <Feldzeile label="Verantwortlicher">[FIRMENWORTLAUT] [RECHTSFORM]</Feldzeile>
