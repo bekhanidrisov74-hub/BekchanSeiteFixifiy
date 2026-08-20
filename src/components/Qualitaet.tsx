@@ -7,7 +7,6 @@ import {
   IlluGFigurCheckliste,
   IlluGFigurChecklisteDef,
   IlluGFunke,
-  IlluGFunkelsterne,
   IlluGGeschirrspueler,
   IlluGHaekchen,
   IlluGHoerer,
@@ -140,14 +139,15 @@ export function Qualitaet() {
           </Karte>
         </div>
 
-        {/* Kennzahl-Kachel: die einzige Zahl der Seite — 8 = die acht Belege */}
+        {/* Kennzahl-Kachel: die einzige Zahl der Seite — 8 = die acht Belege.
+            Sie nimmt ihre Höhe aus dem Inhalt (lg:self-start): gestreckt auf
+            die Höhe der linken Spalte riss `justify-between` ein Loch von
+            mehreren hundert Pixeln zwischen Kennzahl und Abbinder. */}
         <div
           data-surface="dark"
           data-cta-gruppe="qualitaet"
-          className="band-dunkel rounded-karte border border-ink shadow-versatz relative flex flex-col justify-between overflow-hidden p-8 sm:p-10"
+          className="band-dunkel rounded-karte border border-ink shadow-versatz flex flex-col p-8 sm:p-10 lg:self-start"
         >
-          {/* Funkeln zur Kennzahl — weiß auf dem Dunkelband */}
-          <IlluGFunkelsterne aria-hidden="true" className="absolute top-8 right-8 w-12" />
           <p>
             <span ref={zahlRef} className="font-display block text-[clamp(6rem,14vw,11.25rem)] leading-[0.8]">
               8×
