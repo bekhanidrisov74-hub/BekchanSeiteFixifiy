@@ -5,6 +5,7 @@ import { Vertrauensleiste } from '@/components/Vertrauensleiste'
 import { Leistungsraster } from '@/components/Leistungsraster'
 import { Ablauf } from '@/components/Ablauf'
 import { Qualitaet } from '@/components/Qualitaet'
+import { Richtpreise } from '@/components/Richtpreise'
 import { Dock } from '@/components/Dock'
 
 /* Startseite — die weiteren Sektionen (Ablauf, Qualität, Preise, FAQ, Kontakt)
@@ -20,6 +21,7 @@ export function Home() {
         <Leistungsraster />
         <Ablauf />
         <Qualitaet />
+        <Richtpreise />
       </main>
       <Dock />
     </>

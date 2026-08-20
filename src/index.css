@@ -566,6 +566,132 @@
     }
   }
 
+  /* ---- Preistabelle (CLAUDE.md 1.6 / DESIGNRICHTUNG §1) --------------------
+     ≥720px: EINE Karte trägt die ganze Tabelle (Rahmen + Versatzschatten an
+     der Hülle, innen Haarlinien, Kopf mit 2px-Linie, Zahlen rechtsbündig).
+     <720px: jede Zeile wird eine flache Listenzeile (24px Radius, 1px Rahmen,
+     OHNE Schatten — Serienelemente). Die Tabellenrollen bleiben erhalten;
+     der thead wird visuell versteckt, NIE display:none. */
+  .preistabelle {
+    width: 100%;
+  }
+  .preistabelle,
+  .preistabelle tbody,
+  .preistabelle tr,
+  .preistabelle td {
+    display: block;
+  }
+  .preistabelle thead {
+    /* visuell versteckt, Screenreader behält die Spaltenzuordnung */
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .preistabelle tbody {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .preistabelle tr {
+    background: var(--color-card);
+    border: 1px solid var(--color-ink);
+    border-radius: var(--radius-weich);
+    padding: 1rem 1.25rem;
+  }
+  .preistabelle td {
+    padding: 0;
+  }
+  /* Kartenmodus-Details nur unterhalb 720px — sonst stächen die
+     spezifischeren Selektoren in den Tabellenmodus durch */
+  @media (max-width: 44.99rem) {
+    .preistabelle td + td {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-top: 0.5rem;
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+    }
+    .preistabelle td:nth-child(2) {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-ink-25);
+    }
+  }
+  .preistabelle [data-kartenlabel] {
+    font-size: var(--text-caption);
+    font-weight: 600;
+  }
+  @media (min-width: 45rem) {
+    .preistabelle {
+      display: table;
+      border-collapse: collapse;
+    }
+    .preistabelle thead {
+      display: table-header-group;
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip-path: none;
+      white-space: normal;
+    }
+    .preistabelle tbody {
+      display: table-row-group;
+    }
+    .preistabelle tr {
+      display: table-row;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+    }
+    .preistabelle th {
+      padding: 1.125rem 1.75rem;
+      border-bottom: 2px solid var(--color-ink);
+      font-size: var(--text-caption);
+      font-weight: 800;
+      text-align: left;
+    }
+    .preistabelle td {
+      display: table-cell;
+      padding: 1rem 1.75rem;
+      vertical-align: top;
+    }
+    .preistabelle tbody tr + tr td {
+      border-top: 1px solid var(--color-ink-25);
+    }
+    .preistabelle th:nth-child(n + 2),
+    .preistabelle td:nth-child(n + 2) {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+    .preistabelle td:nth-child(n + 2) {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .preistabelle [data-kartenlabel] {
+      display: none;
+    }
+  }
+  @media (min-width: 45rem) {
+    .preistabelle-huelle {
+      background: var(--color-card);
+      border: 1px solid var(--color-ink);
+      border-radius: var(--radius-karte);
+      box-shadow: var(--shadow-versatz);
+      overflow: hidden;
+      padding: 0.75rem 0;
+    }
+  }
+
   /* ---- Sektionsrahmen ---- */
   .sektion {
     padding-block: 5rem; /* 80px, ab lg 120px */

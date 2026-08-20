@@ -183,3 +183,32 @@ falls dann noch rot → als berechtigt einstufen und den Auftraggeber fragen.
    verschoben — nur die inhaltlich geforderte 8×-Zählung ist jetzt drin
    (GSAP ScrollTrigger, once, in matchMedia no-preference; Markup trägt
    statisch „8×").
+
+---
+
+## Sektion 7 — Richtpreise · FERTIG (1 Runde)
+
+**Gebaut:** `src/components/Richtpreise.tsx` + `.preistabelle`-CSS in
+index.css. Echte `<table>` mit expliziten Rollen; ≥720px EINE Karte mit
+Haarlinien, 2px-Kopflinie, Zahlen rechtsbündig/tabular; <720px je Zeile eine
+flache Listenzeile (24px Radius, 1px Rahmen, ohne Schatten), thead visuell
+versteckt via position:absolute + clip-path (nie display:none), 26
+Kartenlabels. Rahmensätze VOR der Tabelle, „Anfrage starten →" direkt unter
+den Zahlen (Gruppe `preise`), Rechtstext 5 Absätze wortwörtlich in 18px/1.6
+auf max. 68ch mit 40px-Überschrift + 2px-Strich.
+
+**Prüfungen grün (Runde 1):** build · `_seriositaet` · `_a11ytest` — alle 8
+Preistabellen-Strukturprüfungen OK, SKIP-Zähler jetzt 0, und der transiente
+„60× Tab"-Befund aus Sektion 6 hat sich wie vorhergesagt aufgelöst (einziger
+FAIL bleibt die Gold-Altlast) · `_overflowtest` · `_ctatest` (preise 1 primär).
+Screenreader-Anforderung: Accessibility-Tree bei 390px geprüft — table mit
+3 columnheader, 14 rows, 39 cells exponiert, jede Zahl trägt ihr Kartenlabel.
+
+**Screenshots:** docs/fortschritt/p7-preise-{1440,719,375}.png,
+p7-rechtstext-{1440,719,375}.png.
+
+**Entscheidungen:**
+1. CSS-Spezifität der Kartenmodus-Regeln in `@media (max-width: 44.99rem)`
+   gekapselt, damit sie nicht in den Tabellenmodus durchstechen.
+2. Rechtstext-Überschrift als h3 (die Sektion hat ihr h2 aus dem Sektionskopf),
+   40px Displayschrift nach DESIGNRICHTUNG §2.
