@@ -4,6 +4,8 @@ import { gruppeFuer } from '@/data/gruppen'
 import { waehleLeistung } from '@/hooks/useRequestForm'
 import { Sektion } from '@/components/ui/Sektion'
 import { GruppenMarker } from '@/components/ui/GruppenMarker'
+import { IlluFigurKoffer, IlluFunke, IlluTropfen, IlluWerkzeugRuhe } from '@/components/illustrationen'
+import { useSektionMotion } from '@/lib/motion'
 
 /* Leistungsraster (CONTENT_SOURCE B.5): alle 13 Leistungen aus services.ts —
    nie abgetippt. Rein typografische Zellen (Entscheidung: keine 13 Bilder;
@@ -16,13 +18,24 @@ import { GruppenMarker } from '@/components/ui/GruppenMarker'
 export function Leistungsraster() {
   const [nurKurzfristig, setNurKurzfristig] = useState(false)
   const sichtbar = nurKurzfristig ? SERVICES_GRID.filter((s) => s.chip) : SERVICES_GRID
+  const scope = useSektionMotion<HTMLElement>()
 
   return (
     <Sektion
       id="leistungen"
+      ref={scope}
       randmarke="02 — Leistungen"
       titel="Das erledigen wir für Sie"
       lead="Vom akuten Gebrechen bis zum geplanten Projekt – 13 Leistungsbereiche aus einer Hand. Jede Zeile nennt ihren eigenen Richtwert; angefragt wird überall gleich."
+      deko={
+        <>
+          {/* Die Figur trägt den Koffer ins Raster — „Das erledigen wir" */}
+          <IlluFigurKoffer className="absolute top-28 right-[6%] hidden w-36 lg:block" />
+          {/* Mobil: kleine Zeichen setzen Takt in der langen Kartenkolonne */}
+          <IlluTropfen className="absolute top-[38%] right-2 w-5 lg:hidden" />
+          <IlluFunke className="absolute top-[72%] left-2 w-5 lg:hidden" />
+        </>
+      }
     >
       {/* Filter — Checkbox nie vorausgewählt; Zähler höflich vorlesend */}
       <div className="mb-8 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
@@ -75,6 +88,13 @@ export function Leistungsraster() {
             </a>
           </li>
         ))}
+        {/* Die zwei leeren Rasterplätze der letzten Reihe gehören der
+            gezeichneten Welt: Werkzeug ruht im Negativraum, nie in einer Karte */}
+        {!nurKurzfristig && (
+          <li role="presentation" aria-hidden="true" className="hidden items-end justify-center pb-2 lg:col-span-2 lg:flex">
+            <IlluWerkzeugRuhe className="w-[22rem] max-w-full" />
+          </li>
+        )}
       </ul>
     </Sektion>
   )

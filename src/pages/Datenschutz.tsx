@@ -2,6 +2,7 @@ import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
 import { Fussbereich } from '@/components/Fussbereich'
 import { Feldzeile, Hinweis, PlatzhalterBalken, RechtsAbschnitt, ZurueckLink } from '@/components/Rechtsseite'
+import { IlluSchlossSchluessel } from '@/components/illustrationen'
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 
 /* Datenschutzerklärung (CONTENT_SOURCE Teil D) — Gerüst, noindex.
@@ -20,15 +21,19 @@ export function Datenschutz() {
           <ZurueckLink />
         </p>
 
-        <header className="mt-10">
-          <p className="randmarke">Rechtliches — Datenschutz</p>
-          {/* hyphens:auto — „Datenschutzerklärung" ist untrennbar und liefe bei
-              320px sonst über (Härtetest-Fallback aus der DESIGNRICHTUNG) */}
-          <h1 className="font-display text-display-fluid mt-4 [hyphens:auto]">Datenschutzerklärung</h1>
-          <p className="mt-5 max-w-[68ch]">
-            Gerüst der Abschnitte nach DSGVO. Die Inhalte werden ergänzt, sobald Hosting,
-            Formular-Endpunkt und Verantwortlicher feststehen.
-          </p>
+        <header className="mt-10 flex items-start justify-between gap-8">
+          <div>
+            <p className="randmarke">Rechtliches — Datenschutz</p>
+            {/* hyphens:auto — „Datenschutzerklärung" ist untrennbar und liefe bei
+                320px sonst über (Härtetest-Fallback aus der DESIGNRICHTUNG) */}
+            <h1 className="font-display text-display-fluid mt-4 [hyphens:auto]">Datenschutzerklärung</h1>
+            <p className="mt-5 max-w-[68ch]">
+              Gerüst der Abschnitte nach DSGVO. Die Inhalte werden ergänzt, sobald Hosting,
+              Formular-Endpunkt und Verantwortlicher feststehen.
+            </p>
+          </div>
+          {/* Schloss + Schlüssel: „Ihre Daten sind verschlossen" */}
+          <IlluSchlossSchluessel className="mt-8 hidden w-28 shrink-0 min-[720px]:block" aria-hidden="true" />
         </header>
 
         <div className="mt-12 grid gap-10">

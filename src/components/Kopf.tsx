@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { TELEFON, TEL_HREF, EMAIL, MAIL_HREF } from '@/data/contact'
 import { Knopf } from '@/components/ui/Knopf'
-import { IconMenue, IconTelefon, IconX } from '@/components/icons'
+import { IconMenue, IconTelefon, IconWerkzeug, IconX } from '@/components/icons'
+import { IlluFunke, IlluHoererKlingel, IlluTropfen } from '@/components/illustrationen'
 
 /* Kopfzeile + Notfall-Leiste als EIN sticky-Block (Entscheidung Prompt 3):
    Die alte Seite hatte beides „dauerhaft sichtbar" übereinander — das bleibt,
@@ -83,9 +84,11 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
           <div className="wrap flex items-center justify-between gap-3 py-3">
             <a
               href={`${praefix}#start`}
-              className="font-display text-heading-sm inline-flex min-h-11 items-center lowercase"
+              className="font-display text-heading-sm inline-flex min-h-11 items-center gap-1.5 lowercase"
             >
               fixify
+              {/* Handschrift-Anker an der Wortmarke (wie der Vogel-Glyph der Referenz) */}
+              <IconWerkzeug className="h-4.5 w-4.5" aria-hidden="true" />
             </a>
             <nav aria-label="Hauptnavigation" className="hidden items-center gap-1 min-[980px]:flex">
               {NAV.map(([label, anker]) => (
@@ -135,7 +138,12 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
             Dunkles Band statt Orange-Fläche: hebt sich von der hellen Kopfzeile
             und vom orangen Telefon-Knopf ab (Textla-Muster „helle Fläche /
             dunkle Bänder"); Fokusring darauf Cyan (data-surface). */}
-        <div data-surface="dark" data-cta-gruppe="notfall" className="band-dunkel border-b border-ink">
+        <div data-surface="dark" data-cta-gruppe="notfall" className="band-dunkel relative border-b border-ink">
+          {/* Zeichen der Fixify-Welt in den leeren Randzonen der Leiste */}
+          <div className="illu-ebene" aria-hidden="true">
+            <IlluTropfen className="absolute top-1/2 left-[7%] hidden w-3.5 -translate-y-1/2 lg:block" />
+            <IlluFunke className="absolute top-1/2 right-[6%] hidden w-4 -translate-y-1/2 lg:block" />
+          </div>
           <a
             href={TEL_HREF}
             aria-label={`Fixify im Notfall anrufen: ${TELEFON}`}
@@ -144,6 +152,7 @@ export function Kopf({ praefix = '' }: { praefix?: string }) {
           >
             <span className="wrap flex flex-wrap items-center justify-center gap-x-3 gap-y-1 py-1.5 text-center">
               <span className="pille pille-orange py-0.5">Notfall?</span>
+              <IlluHoererKlingel className="h-5 w-7" aria-hidden="true" />
               <span className="hidden min-[980px]:inline">
                 Schlüsseldienst · Rohrreinigung · Strom &amp; Heizung — direkt anrufen:
               </span>

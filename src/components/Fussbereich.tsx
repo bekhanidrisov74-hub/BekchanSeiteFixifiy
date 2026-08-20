@@ -1,6 +1,8 @@
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 import { Knopf } from '@/components/ui/Knopf'
-import { IconTelefon } from '@/components/icons'
+import { IconTelefon, IconWerkzeug } from '@/components/icons'
+import { IlluDaecher, IlluFigurWinkt, IlluFunke, IlluSchraubenkopf, IlluWolke } from '@/components/illustrationen'
+import { useSektionMotion } from '@/lib/motion'
 
 /* Kontaktabschluss + Footer (CONTENT_SOURCE A.6 / B.10) — auf allen drei
    Seiten identisch; auf den Rechtsseiten zeigen die Anker zurück auf die
@@ -27,10 +29,24 @@ const SPALTE_SERVICE = [
 ] as const
 
 export function Fussbereich({ praefix = '' }: { praefix?: string }) {
+  const scope = useSektionMotion<HTMLElement>()
   return (
     <>
+      {/* Der gezeichnete Übergang: die Dächerlinie steht auf der Kante zum
+          dunklen Band — auf allen drei Seiten */}
+      <div aria-hidden="true" className="-mb-px">
+        <IlluDaecher className="block h-20 w-full sm:h-24" />
+      </div>
       {/* Schluss-CTA — dunkles Band als plakatige Schlussklammer */}
-      <section id="kontakt-bereich" className="band-dunkel sektion" data-surface="dark">
+      <section id="kontakt-bereich" ref={scope} className="band-dunkel sektion relative" data-surface="dark">
+        <div className="illu-ebene" aria-hidden="true">
+          <IlluWolke className="absolute top-16 right-[10%] hidden w-14 lg:block" />
+          <IlluFunke className="absolute top-40 right-[24%] hidden w-5 xl:block" />
+          {/* Die Figur steht auf der Unterkante des Bandes und grüßt —
+              der Werkzeugkoffer ist abgestellt: erledigt. */}
+          <IlluFigurWinkt className="absolute right-[6%] bottom-0 hidden w-40 lg:block" />
+          <IlluFigurWinkt className="absolute right-3 bottom-0 w-28 lg:hidden" />
+        </div>
         <div className="wrap">
           <p className="randmarke">07 — Kontakt</p>
           <h2 className="font-display text-display-fluid mt-4 text-balance">
@@ -64,7 +80,12 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
       <footer className="border-t border-ink">
         <div className="wrap grid gap-x-8 gap-y-10 py-14 min-[520px]:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="randmarke">Direkt erreichbar</p>
+            <p className="randmarke flex items-center gap-3">
+              <span className="icon-kreis icon-kreis-orange h-9 w-9" aria-hidden="true">
+                <IconTelefon className="h-4.5 w-4.5" />
+              </span>
+              Direkt erreichbar
+            </p>
             <p className="mt-3">
               <a href={TEL_HREF} className="font-display text-heading inline-flex min-h-11 items-center">
                 {TELEFON}
@@ -125,16 +146,18 @@ export function Fussbereich({ praefix = '' }: { praefix?: string }) {
               <a
                 href={`${praefix}#start`}
                 aria-label="Fixify, zum Seitenanfang"
-                className="font-display text-heading-sm inline-flex min-h-11 items-center lowercase"
+                className="font-display text-heading-sm inline-flex min-h-11 items-center gap-1.5 lowercase"
               >
                 fixify
+                <IconWerkzeug className="h-4.5 w-4.5" aria-hidden="true" />
               </a>
               <span className="text-caption max-w-[34rem]">
                 Ihr Ansprechpartner für Reparatur, Montage und Notfälle in ganz Österreich.
               </span>
             </p>
-            <p className="text-caption flex flex-wrap gap-x-6 gap-y-1">
+            <p className="text-caption flex flex-wrap items-center gap-x-6 gap-y-1">
               <span>© 2026 Fixify. Alle Rechte vorbehalten.</span>
+              <IlluSchraubenkopf className="h-4 w-4" aria-hidden="true" />
               <span>Sicher · Transparent · Österreichweit</span>
             </p>
           </div>

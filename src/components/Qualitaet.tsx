@@ -5,6 +5,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Sektion } from '@/components/ui/Sektion'
 import { Karte } from '@/components/ui/Karte'
 import { Knopf } from '@/components/ui/Knopf'
+import { IlluFigurCheckliste, IlluFunke, IlluSchraubenkopf } from '@/components/illustrationen'
+import { useSektionMotion } from '@/lib/motion'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -28,6 +30,7 @@ const BELEGE = [
 const PRUEFPUNKTE = ['Gewerbeberechtigung', 'Qualifikationsnachweise', 'Haftpflichtversicherung'] as const
 
 export function Qualitaet() {
+  const scope = useSektionMotion<HTMLElement>()
   const zahlRef = useRef<HTMLSpanElement>(null)
 
   useGSAP(() => {
@@ -55,9 +58,18 @@ export function Qualitaet() {
   return (
     <Sektion
       id="qualitaet"
+      ref={scope}
       randmarke="04 — Qualität"
       titel="Verlässlich. Nachvollziehbar. Ohne Überraschungen."
       lead="Bei Fixify zählt nicht nur fachliches Können, sondern auch, dass Sie jederzeit wissen, woran Sie sind."
+      deko={
+        <>
+          {/* Die Figur hakt ab — die Sektionsaussage „geprüft" gezeichnet */}
+          <IlluFigurCheckliste className="absolute top-32 right-[5%] hidden w-44 xl:block" />
+          <IlluFunke className="absolute top-24 right-[22%] hidden w-5 xl:block" />
+          <IlluSchraubenkopf className="absolute top-[52%] left-2 w-5 xl:left-[3%]" />
+        </>
+      }
     >
       <div className="grid gap-10 lg:grid-cols-[1fr_minmax(360px,26rem)] lg:gap-16">
         <div>

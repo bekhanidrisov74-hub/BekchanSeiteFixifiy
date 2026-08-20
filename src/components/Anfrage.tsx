@@ -1,4 +1,6 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import gsap from 'gsap'
+import { useGSAP } from '@gsap/react'
 import { SERVICES, ZEIT_OPTIONEN } from '@/data/services'
 import { TELEFON, TEL_HREF } from '@/data/contact'
 import { useRequestForm } from '@/hooks/useRequestForm'
@@ -18,6 +20,32 @@ import { cn } from '@/lib/cn'
 export function Anfrage() {
   const f = useRequestForm()
   const [modus, setModus] = useState<'email' | 'telefon'>('email')
+  const erfolgRef = useRef<HTMLDivElement>(null)
+
+  /* Erfolgsmoment (MOTION.md V5): das Häkchen zeichnet sich einmal, die Zeilen
+     treten gestaffelt an. Nur ohne reduced-motion; ohne JS steht der Zustand
+     ohnehin nie (Versand braucht JS). Während der EINGABE bewegt sich nichts. */
+  useGSAP(
+    () => {
+      if (!f.done) return
+      const mm = gsap.matchMedia()
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        const karte = erfolgRef.current
+        if (!karte) return
+        const haken = karte.querySelector<SVGPathElement>('[data-erfolgs-haken]')
+        const zeilen = karte.querySelectorAll('[data-erfolg-zeile]')
+        const tl = gsap.timeline()
+        if (haken) {
+          const laenge = haken.getTotalLength()
+          gsap.set(haken, { strokeDasharray: laenge, strokeDashoffset: laenge })
+          tl.to(haken, { strokeDashoffset: 0, duration: 0.4, ease: 'power1.inOut' })
+        }
+        gsap.set(zeilen, { opacity: 0, y: 16 })
+        tl.to(zeilen, { opacity: 1, y: 0, duration: 0.4, stagger: 0.08, ease: 'power2.out' }, 0.15)
+      })
+    },
+    { dependencies: [f.done] },
+  )
 
   /* Beim Wechsel nur verwerfen, was im anderen Modus nicht mehr passt */
   const wechsleModus = (next: 'email' | 'telefon') => {
@@ -30,19 +58,33 @@ export function Anfrage() {
 
   if (f.done) {
     return (
-      <div id="anfrage" data-success role="status" className="karte p-6 sm:p-10">
-        <span className="icon-kreis icon-kreis-orange font-display text-heading" aria-hidden="true">
-          ✓
+      <div id="anfrage" data-success role="status" ref={erfolgRef} className="karte p-6 sm:p-10">
+        <span className="icon-kreis icon-kreis-orange" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            className="h-7 w-7"
+          >
+            <path data-erfolgs-haken d="M4.5,13 l5,5 L19.5,6.5" />
+          </svg>
         </span>
-        <h2 className="font-display text-heading mt-6">Danke! Ihre Anfrage ist eingegangen.</h2>
-        <p className="mt-3">Wir melden uns über die angegebene Kontaktmöglichkeit.</p>
-        <p className="mt-5 font-extrabold">
+        <h2 className="font-display text-heading mt-6" data-erfolg-zeile>
+          Danke! Ihre Anfrage ist eingegangen.
+        </h2>
+        <p className="mt-3" data-erfolg-zeile>
+          Wir melden uns über die angegebene Kontaktmöglichkeit.
+        </p>
+        <p className="mt-5 font-extrabold" data-erfolg-zeile>
           Dringend?{' '}
           <a href={TEL_HREF} className="inline-flex min-h-11 items-center underline underline-offset-4">
             {TELEFON}
           </a>
         </p>
-        <p className="mt-4">
+        <p className="mt-4" data-erfolg-zeile>
           <Knopf variante="sekundaer" onClick={f.reset}>
             Weitere Anfrage senden
           </Knopf>

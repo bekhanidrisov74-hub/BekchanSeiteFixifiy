@@ -2,6 +2,7 @@ import { SkipLink } from '@/components/SkipLink'
 import { Kopf } from '@/components/Kopf'
 import { Fussbereich } from '@/components/Fussbereich'
 import { Feldzeile, Hinweis, PlatzhalterBalken, RechtsAbschnitt, ZurueckLink } from '@/components/Rechtsseite'
+import { IlluKlemmbrett } from '@/components/illustrationen'
 import { EMAIL, MAIL_HREF, TELEFON, TEL_HREF } from '@/data/contact'
 
 /* Impressum (CONTENT_SOURCE Teil C) — Gerüst ohne Rechtstext, noindex.
@@ -18,13 +19,16 @@ export function Impressum() {
           <ZurueckLink />
         </p>
 
-        <header className="mt-10">
-          <p className="randmarke">Rechtliches — Impressum</p>
-          <h1 className="font-display text-display-fluid mt-4">Impressum</h1>
-          <p className="mt-5 max-w-[68ch]">
-            Offenlegung und Anbieterkennzeichnung. Die Felder werden mit den Unternehmensdaten
-            befüllt, sobald sie vorliegen.
-          </p>
+        <header className="mt-10 flex items-start justify-between gap-8">
+          <div>
+            <p className="randmarke">Rechtliches — Impressum</p>
+            <h1 className="font-display text-display-fluid mt-4">Impressum</h1>
+            <p className="mt-5 max-w-[68ch]">
+              Offenlegung und Anbieterkennzeichnung. Die Felder werden mit den Unternehmensdaten
+              befüllt, sobald sie vorliegen.
+            </p>
+          </div>
+          <IlluKlemmbrett className="mt-6 hidden w-24 shrink-0 min-[520px]:block" aria-hidden="true" />
         </header>
 
         <div className="mt-12 grid gap-10">

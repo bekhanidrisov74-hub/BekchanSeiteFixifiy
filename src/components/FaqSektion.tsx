@@ -4,6 +4,8 @@ import { TELEFON, TEL_HREF } from '@/data/contact'
 import { Sektion } from '@/components/ui/Sektion'
 import { Knopf } from '@/components/ui/Knopf'
 import { IconTelefon, IconX } from '@/components/icons'
+import { IlluFigurTelefon, IlluWolke } from '@/components/illustrationen'
+import { useSektionMotion } from '@/lib/motion'
 
 /* FAQ (CONTENT_SOURCE B.9): 12 Fragen wortwörtlich aus faq.ts, Reihenfolge
    nach Einwandstärke — fix. Suche über Fragen UND Antworten (unabhängig von
@@ -23,6 +25,7 @@ function hervorheben(text: string, begriff: string): ReactNode {
 }
 
 export function FaqSektion() {
+  const scope = useSektionMotion<HTMLElement>()
   const [suche, setSuche] = useState('')
   const [offenId, setOffenId] = useState<string | null>(null)
 
@@ -44,9 +47,16 @@ export function FaqSektion() {
   return (
     <Sektion
       id="faq"
+      ref={scope}
       randmarke="06 — Fragen"
       titel="Ihre Fragen, klar beantwortet."
       lead="Zwölf Fragen, die uns gestellt werden – geordnet nach dem, was vor einer Anfrage am häufigsten zu klären ist."
+      deko={
+        <>
+          <IlluWolke className="absolute top-20 right-[12%] hidden w-16 lg:block" />
+          <IlluWolke className="absolute top-40 right-[6%] hidden w-10 lg:block" />
+        </>
+      }
     >
       <div className="grid gap-10 lg:grid-cols-[minmax(300px,24rem)_1fr] lg:gap-16">
         <div className="lg:sticky lg:top-40 lg:self-start">
@@ -85,6 +95,10 @@ export function FaqSektion() {
                 {TELEFON}
               </Knopf>
             </p>
+            {/* Die Figur verkörpert die Sektionsaussage: Rufen Sie uns an */}
+            <div className="mt-8" aria-hidden="true">
+              <IlluFigurTelefon className="w-28" />
+            </div>
           </div>
         </div>
 

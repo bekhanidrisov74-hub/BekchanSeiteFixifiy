@@ -129,6 +129,10 @@
   --color-ink-70: color-mix(in srgb, var(--color-ink) 70%, var(--color-snow));
   /* Haarlinien in Karten (Tabellen-Zeilentrenner) */
   --color-ink-25: color-mix(in srgb, var(--color-ink) 25%, var(--color-card));
+  /* Flache Tonfläche der Illustrationen (Geländemassen) auf heller Fläche */
+  --color-ink-10: color-mix(in srgb, var(--color-ink) 14%, var(--color-canvas));
+  /* Hellere Bandstufe: Tonfläche auf dunklen Bändern */
+  --color-band-stufe: color-mix(in srgb, var(--color-snow) 12%, var(--color-ink));
 }
 
 /* ---- Basis ------------------------------------------------------------------ */
@@ -697,6 +701,28 @@
       overflow: hidden;
       padding: 0.75rem 0;
     }
+  }
+
+  /* ---- Illustrationsebene: Deko im Negativraum, IMMER geclippt ----
+     Absolut positionierte Zeichnungen leben in dieser Ebene — sie kann bei
+     keinem Viewport horizontales Scrollen erzeugen (Overflow-Regel 1.6). */
+  .illu-ebene {
+    position: absolute;
+    inset: 0;
+    overflow: clip;
+    pointer-events: none;
+  }
+  /* Strichzeichnungen: eine Tinte, eine Strichstärke (2px auf jeder Größe) */
+  .illu {
+    color: var(--color-ink);
+    --illu-flaeche: var(--color-ink-10);
+  }
+  [data-surface='dark'] .illu {
+    color: var(--color-snow);
+    --illu-flaeche: var(--color-band-stufe);
+  }
+  .illu :is(path, line, polyline, circle, rect, ellipse) {
+    vector-effect: non-scaling-stroke;
   }
 
   /* ---- Sektionsrahmen ---- */

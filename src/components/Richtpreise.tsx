@@ -1,6 +1,8 @@
 import { SERVICES } from '@/data/services'
 import { Sektion } from '@/components/ui/Sektion'
 import { Knopf } from '@/components/ui/Knopf'
+import { IlluFigurWasserwaage, IlluSchraubenkopf, IlluTropfen, IlluUhr, IlluWolke } from '@/components/illustrationen'
+import { useSektionMotion } from '@/lib/motion'
 
 /* Richtpreise (CONTENT_SOURCE B.8): 13 Zeilen aus services.ts in
    Datenreihenfolge — nie abgetippt. Rahmensätze VOR der Tabelle, primäres
@@ -23,12 +25,15 @@ const RECHTSTEXT = [
 ] as const
 
 export function Richtpreise() {
+  const scope = useSektionMotion<HTMLElement>()
   return (
     <Sektion
       id="preise"
+      ref={scope}
       randmarke="05 — Richtpreise"
       titel="Richtpreise auf einen Blick"
       lead="Fixify-Richtwerte zur Orientierung. Sie erhalten vor Arbeitsbeginn eine nachvollziehbare Kostenübersicht."
+      deko={<IlluWolke className="absolute top-24 right-[8%] hidden w-14 lg:block" />}
     >
       {/* Drei Rahmensätze — VOR der Tabelle (eingefroren) */}
       <ul className="mb-8 flex flex-wrap gap-x-6 gap-y-2">
@@ -40,7 +45,13 @@ export function Richtpreise() {
         ))}
       </ul>
 
-      <div className="preistabelle-huelle">
+      <div className="relative">
+        {/* Die Figur prüft die Übersicht — steht von außen auf der Kartenkante,
+            das Karteninnere bleibt unberührt */}
+        <div aria-hidden="true" className="pointer-events-none absolute -top-[8.35rem] right-14 z-10 hidden w-28 min-[720px]:block">
+          <IlluFigurWasserwaage className="block w-full" />
+        </div>
+        <div className="preistabelle-huelle">
         <table className="preistabelle" role="table">
           <thead role="rowgroup">
             <tr role="row">
@@ -76,6 +87,7 @@ export function Richtpreise() {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Abschluss — primäres Handlungsziel direkt unter den Zahlen */}
@@ -91,9 +103,16 @@ export function Richtpreise() {
         </p>
       </div>
 
-      {/* Rechtstext — Lesegröße, sichtbarer Teil der Seite (DESIGNRICHTUNG §2) */}
-      <div className="mt-16">
-        <h3 className="font-display text-[2.5rem] leading-[1.05]">Was diese Werte bedeuten</h3>
+      {/* Rechtstext — Lesegröße, sichtbarer Teil der Seite (DESIGNRICHTUNG §2).
+          Der Negativraum rechts gehört der Zeit: die Uhr steht für
+          „vor Arbeitsbeginn", dazu sparsames Himmel-Vokabular. */}
+      <div className="relative mt-16">
+        <div className="illu-ebene" aria-hidden="true">
+          <IlluUhr className="absolute top-20 right-[9%] hidden w-24 xl:block" />
+          <IlluTropfen className="absolute top-64 right-[19%] hidden w-6 xl:block" />
+          <IlluSchraubenkopf className="absolute top-[70%] right-[8%] hidden w-5 xl:block" />
+        </div>
+        <h3 className="font-display text-[2.5rem] leading-[1.05]" data-reveal>Was diese Werte bedeuten</h3>
         <div className="bg-ink mt-3 h-0.5 w-12" aria-hidden="true"></div>
         <div className="mt-6 grid max-w-[68ch] gap-5 text-[1.125rem] leading-[1.6]">
           {RECHTSTEXT.map(([anfang, text]) => (

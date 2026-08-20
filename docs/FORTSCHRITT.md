@@ -325,3 +325,64 @@ Bewegung) wird NICHT begonnen — Entscheidung des Auftraggebers.**
 - **Merkregel für Runde 4 (vom Advisor):** absolut positionierte Deko-SVGs an
   Sektionsrändern brauchen einen clippenden Wrapper, sonst reißt
   `_overflowtest` bei 320px.
+
+## Runde 3+4 · Bewegungsvokabular und Umsetzung (2026-08-20) — FERTIG
+
+**Handschrift freigegeben** (Auftraggeber: „Ja — so nachzeichnen").
+
+**Gebaut:**
+- [docs/MOTION.md](MOTION.md) neu: 5 Vokabeln (V1 Selbstzeichnen per
+  stroke-dashoffset · V2 Sektionseintritt · V3 Figur bei der Arbeit · V4 Hover
+  · V5 Zustandsmomente), genau EINE Endlosschleife (Siphon-Tropfen, pausiert
+  außerhalb des Sichtfelds), harte Grenzen unverändert.
+- `src/components/illustrationen.tsx`: alle Assets als handgeschriebene
+  stroke-Pfade (currentColor, vector-effect non-scaling-stroke → überall 2px,
+  runde Enden; Tonflächen [data-flaeche], Akzente [data-akzent], Punktaugen
+  [data-fuell]). Figuren teilen EINEN gemeinsamen Körper (FigurKoerper) —
+  eine Bauart garantiert. Bestand: Dächerlinie (Horizont), Siphon-Szene,
+  Wolke/Tropfen/Funke/Schraubenkopf, Hörer+Klingel, FigurTelefon/Winkt/
+  Koffer/Checkliste/Gehend/Wasserwaage, WerkzeugRuhe (offener Koffer+Waage),
+  Uhr, SchlossSchlüssel, Klemmbrett.
+- `src/lib/motion.ts`: `useSektionMotion()` = V1+V2 je Sektion (ScrollTrigger
+  once); Sektion-Komponente: `deko`-Slot (geclippte illu-ebene) + data-reveal
+  im Kopf.
+- **Verteilung:** Kopf (Werkzeug-Glyph an Wortmarke, Hörer+Klingel und
+  Randzeichen in der Notfall-Leiste) · Hero (Siphon-Szene mit Tropfen-Loop,
+  Wolken, Dächerlinie unter der Formularkarte zur Bandkante) · Vertrauensband
+  (FigurTelefon auf der Bandkante, Funke/Schraubenkopf) · Raster (FigurKoffer
+  am Kopf, WerkzeugRuhe in den zwei leeren Rasterplätzen [role=presentation],
+  mobile Taktzeichen) · Ablauf (Wolke; Bodenlinie mit scrollgebundener
+  Wanderfigur, mobil statisch am Wegende) · Qualität (FigurCheckliste +
+  Schild, Häkchen zeichnen sich zuletzt) · Richtpreise (FigurWasserwaage steht
+  auf der Tabellenkante, Wolke; Rechtstext: Uhr/Tropfen/Schraubenkopf) · FAQ
+  (Wolken, FigurTelefon am CTA) · Fussbereich (Dächerlinie vor dem Band auf
+  ALLEN Seiten, FigurWinkt auf der Bandkante, Hörer-Icon-Kreis, Glyph +
+  Schraubenkopf in der Fußzeile) · Impressum (Klemmbrett) · Datenschutz
+  (Schloss+Schlüssel). Erfolgszustand: Häkchen zeichnet sich (V5).
+
+**Prüfungen grün:** build · seriositaet · a11ytest (nur Gold-Altlast, 0 SKIP)
+· overflowtest · formtest · reibungstest · erstblick · ctatest · hydrationtest
+· routestest · **Lighthouse mobil 96/100/100/100, Desktop 100/100/100/100**.
+Hand: ohne JS alle 36+10+10 Illustrationen sichtbar, 0 ungezeichnete Striche;
+reduced-motion alles sofort im Endzustand, Tropfen steht; Wanderfigur folgt
+dem Scroll (712px Weg); Menü/Anker unverändert.
+
+**Gelöste Regression:** Font-Swap-CLS mobil (Illu-Ebenen verstärkten den
+Sprung großflächig → Lighthouse 88) → woff2-Preload der beiden latin-Fonts in
+index.html; mobil zurück auf 96.
+
+**Entscheidungen:**
+1. Recraft-Vector-SVGs sind füllungsbasiert → nur Vorlage; alle Web-Assets als
+   handgeschriebene stroke-Pfade (nur so currentColor + Strichanimation).
+2. Rohrzangen-Stillleben wurde nicht gut → ersetzt durch offenen Koffer +
+   Wasserwaage (Qualität vor Vollständigkeit).
+3. Keine Kantenüberlappung an der STICKY Notfall-Leiste (hinge beim Scrollen
+   über dem Inhalt); Dichte stattdessen in der Leiste selbst.
+4. Die ✓-Glyphen der Rahmensätze/Vertrauenszeilen bleiben Text (wortwörtliche
+   Quelle) — Mechanismus-6-Kritik dort bewusst nicht umgesetzt.
+5. V3-Qualität vereinfacht: „Abhaken" entsteht durch Zeichenreihenfolge der
+   Häkchen (zuletzt), keine separate Zähler-Kopplung.
+6. Generierungszähler: **10 Bilder, 0 Videos.**
+
+**Offen (Handprüfung Auftraggeber):** Scrollen auf einem echten Telefon
+(ruckelt nichts, wird nichts heiß) — hier nicht prüfbar.
