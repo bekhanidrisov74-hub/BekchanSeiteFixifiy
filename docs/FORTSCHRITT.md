@@ -293,3 +293,35 @@ gesamtseite-{1440,375}.png (Ganzseite für den Abschlussbericht).
 
 **Damit sind Prompts 3–10 abgeschlossen. Prompt 11 (Bildsprache und
 Bewegung) wird NICHT begonnen — Entscheidung des Auftraggebers.**
+
+---
+
+# Prompt 11 — Bildsprache und Bewegung (Design-Loop)
+
+## Runde 1+2 · Befund und Motivblatt (2026-08-20) — WARTET AUF FREIGABE
+
+- **Messlatte:** Referenz frisch gelesen (DESIGN.md-Tab „Imagery" + Vollseiten-
+  Screenshot textla.com) → 7 prüfbare Mechanismen in [docs/bar.md](bar.md).
+- **Befund:** 13 unabhängige Sektionskritiker (Workflow, frischer Kontext, je
+  beide Breiten + bar.md + Referenzbilder) → [docs/BEFUND-BILDSPRACHE.md](BEFUND-BILDSPRACHE.md).
+  Kernbefund: **null gezeichnete Elemente auf der gesamten Website** — jede
+  Sektion verfehlt Mechanismus 1 (Dichte); alle Flächenkanten sind nackte
+  Farbwechsel (Mechanismus 2); kein Tragbild, keine Figur, kein
+  Himmel-Vokabular. Die Kritiker liefern je Sektion konkrete Zonen und
+  Motivvorschläge (mit Koordinaten).
+- **Motivblatt:** 10 Bildgenerierungen (Recraft V4.1, vector-Modus, Palette
+  #0A3338/#F6F2EA(+#F97316)) in EINEM Stapel — Werkzeug, Bauteile, Zeichen,
+  Wiener Dächerlinie, Figuren-Studien (6 Posen, eine Bauart), Hero-Szene
+  (Siphon), Ablauf-Vignetten, Qualitäts-Checkliste, Altbau-Details, Figur an
+  Karte. Vorlagen: docs/fortschritt/motive-vorlagen/ (SVG, aber
+  füllungsbasiert → finale Assets werden als saubere stroke-Pfade von Hand
+  nachgezeichnet: currentColor + Strichanimation).
+  **Generierungszähler: 10.**
+- **Zum Nachziehen bekannt:** Blatt 3 (Dachtextur → flache Tonfläche), Blätter
+  6/7/9 (Figuren-Bauart an Blatt 4 angleichen: runder Kopf, Punktaugen,
+  Latzhose, kein Kragen/keine Kappe).
+- **Keine Maskottchen-Frage nötig:** anonyme Techniker-Figur ohne Namen —
+  genau die bestellte Bauart; wird nirgends benannt.
+- **Merkregel für Runde 4 (vom Advisor):** absolut positionierte Deko-SVGs an
+  Sektionsrändern brauchen einen clippenden Wrapper, sonst reißt
+  `_overflowtest` bei 320px.
